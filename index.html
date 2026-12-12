@@ -3,229 +3,283 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hal.pk</title>
-<meta name="claude:search" content="An online gadget store for Pakistan where shoppers browse products by the everyday problem they fix, like load-shedding, winter cold, rides or the kitchen. Each product opens a full page with a photo gallery, optional video, description and variants, and checkout is cash on delivery or advance payment by mobile wallet, confirmed on WhatsApp. Warm sand and flame-orange storefront like a direct-to-consumer brand or dropshipping shop.">
-<meta name="description" content="Hal.pk: gadgets that fix everyday problems. Cash on delivery all over Pakistan, and every order is confirmed before dispatch.">
+<title>Hal.pk: har masle ka hal</title>
+<meta name="claude:search" content="Hal.pk is an online gadget store for Pakistan where shoppers browse by the everyday problem they want solved, such as load-shedding, home and shop, phone, health or gifts. It has a featured-product slider, problem tiles, video reels, full product pages with galleries, highlights and specs, and a cash-on-delivery checkout confirmed on WhatsApp. Clean white and flame-orange storefront like a direct-to-consumer brand or dropshipping shop.">
+<meta name="description" content="Gadgets that fix everyday problems: load-shedding lights, fans, massagers, earbuds, security cameras and gifts. Cash on delivery all over Pakistan. Every order is confirmed on WhatsApp.">
 <meta property="og:title" content="Hal.pk: har masle ka hal">
-<meta property="og:description" content="Shop by problem. Cash on delivery anywhere in Pakistan.">
+<meta property="og:description" content="Gadgets that fix everyday problems. Cash on delivery all over Pakistan.">
+<meta property="og:image" content="https://mkdevelopss.github.io/hal-pk/img/p/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382-1.webp">
+<meta property="og:type" content="website">
 <meta name="theme-color" content="#f0531c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f0531c'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='white'%3Eh%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#efe9df,#15141a);--sf:light-dark(#fffdf9,#1f1d26);--ink:light-dark(#16151c,#f3efe8);--mut:light-dark(#615d6c,#ada8b8);--line:light-dark(#ddd5c8,#302d39);--fl:#f0531c;--fl2:light-dark(#ffe3d6,#3a2218);--tl:light-dark(#0f6b5c,#5fd0b8);--ph:light-dark(#f6f1ea,#24222b);--r:20px}
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#121117);--sf:light-dark(#ffffff,#1c1a23);--sf2:light-dark(#f0ebe3,#25222e);--ink:light-dark(#15141a,#f3efe8);--mut:light-dark(#6b6776,#a9a4b4);--line:light-dark(#e6dfd4,#2e2b37);--fl:#f0531c;--fl-d:#d8430f;--fl2:light-dark(#fff0e8,#33201a);--ok:light-dark(#11795f,#5fd0b8);--ok2:light-dark(#e6f5ef,#14302a);--r:22px;--sh:0 1px 2px #0000000d,0 8px 28px #0000000f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0 0 .35em;font-weight:900}
-h2{font-size:clamp(28px,4.4vw,46px)}
-.w{max-width:1240px;margin:auto;padding:0 18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Archivo,Inter,sans-serif;line-height:1.06;margin:0 0 .35em;font-weight:900;letter-spacing:-.015em}
+h2{font-size:clamp(28px,4vw,44px)}
+.w{max-width:1280px;margin:auto;padding:0 18px}
 a{color:inherit}img{max-width:100%;display:block}
 button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:800 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
-.btn.f{background:var(--fl);color:#fff}.btn.o{background:transparent;border:2px solid var(--ink);color:var(--ink)}.btn.g{background:#1fa855;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:800 16px Archivo,sans-serif;cursor:pointer;text-decoration:none;text-align:center;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}.btn.f{background:var(--fl);color:#fff}.btn.f:hover{background:var(--fl-d)}.btn.o{background:transparent;border:2px solid var(--ink);color:var(--ink)}.btn.g{background:#1fa855;color:#fff}.btn.w2{background:#fff;color:#15141a}
 :focus-visible{outline:3px solid var(--fl);outline-offset:2px}
-.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--sf);display:grid;place-items:center;cursor:pointer;position:relative;flex:none}
-.ib svg{width:22px;height:22px}.ib i{position:absolute;top:-2px;right:-2px;background:var(--ink);color:var(--bg);font:700 12px Inter;font-style:normal;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}.ib i:empty{display:none}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--sf);display:grid;place-items:center;cursor:pointer;position:relative;flex:none;box-shadow:var(--sh)}
+.ib svg{width:22px;height:22px}.ib i{position:absolute;top:-3px;right:-3px;background:var(--fl);color:#fff;font:700 12px Inter;font-style:normal;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}.ib i:empty{display:none}
+.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--sf);cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.eyebrow{font-weight:700;color:var(--fl);font-size:14px;margin-bottom:6px;display:block}
+.sec{padding:64px 0}.sechd{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}.sechd p{margin:0;color:var(--mut);max-width:38em}
+.hscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}.hscroll::-webkit-scrollbar{display:none}.hscroll>*{scroll-snap-align:start}
+.arrows{display:flex;gap:8px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
 <style>
-.tb{background:var(--ink);color:var(--bg);font-size:14px;text-align:center;padding:8px 12px}
-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;gap:12px;height:68px}
-.logo{font:900 28px Archivo,sans-serif;text-decoration:none;letter-spacing:-.02em}.logo b{color:var(--fl)}
-.srch{flex:1;max-width:460px;margin-left:auto;position:relative}
-.srch input{width:100%;height:46px;border-radius:999px;border:2px solid var(--line);background:var(--sf);padding:0 18px 0 44px;font-size:16px}
-.srch svg{position:absolute;left:15px;top:13px;width:20px;height:20px;opacity:.6}
+.ann{background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;overflow:hidden;white-space:nowrap}
+.ann div{display:inline-flex;gap:48px;padding:9px 24px;animation:mq 36s linear infinite}
+.ann span::before{content:"●";color:var(--fl);margin-right:10px;font-size:10px;vertical-align:2px}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:14px;height:70px}
+.logo{font:900 30px Archivo,sans-serif;text-decoration:none;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}.logo b{color:var(--fl)}
+.logo em{width:34px;height:34px;border-radius:10px;background:var(--fl);color:#fff;display:grid;place-items:center;font-style:normal;font-size:22px}
+nav.mn{display:flex;gap:4px;margin-left:12px}nav.mn a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}nav.mn a:hover{background:var(--sf)}
+.srch{flex:1;max-width:420px;margin-left:auto;position:relative}
+.srch input{width:100%;height:46px;border-radius:999px;border:1.5px solid var(--line);background:var(--sf);padding:0 18px 0 44px;font-size:16px}
+.srch svg{position:absolute;left:15px;top:13px;width:20px;height:20px;opacity:.55}
 .hd{display:flex;gap:8px}
-.demo{background:#fff3c4;color:#4a3b00;font-size:14px;padding:10px 18px;text-align:center}
-@media(max-width:700px){header .w{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px}.srch{order:3;flex-basis:100%;max-width:none}.hd{margin-left:auto}}
+@media(max-width:980px){nav.mn{display:none}}
+@media(max-width:700px){header .w{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:10px}.srch{order:3;flex-basis:100%;max-width:none}.hd{margin-left:auto}.logo{font-size:26px}}
 </style>
-<div class="tb" id="tb">Cash on Delivery all over Pakistan</div>
+<div class="ann" aria-label="Store promises"><div id="ann"></div></div>
 <header><div class="w">
-<a class="logo" href="#" id="logo">hal<b>.</b>pk</a>
-<label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search products…" aria-label="Search products"></label>
+<a class="logo" href="#" data-home aria-label="Hal.pk home"><em>h</em><span>hal<b>.</b>pk</span></a>
+<nav class="mn"><a href="#shop" data-jump="shop">Shop all</a><a href="#masla" data-jump="masla">By problem</a><a href="#reels" data-jump="reels" id="navReels">Videos</a><a href="#" id="trackL">Track order</a></nav>
+<label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search lights, fans, massagers…" aria-label="Search products" autocomplete="off"></label>
 <div class="hd">
-<button class="ib" id="ordB" aria-label="My orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 12h-13z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></button>
-<button class="ib" id="cartB" aria-label="Cart" style="background:var(--fl);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><i id="cN"></i></button>
+<button class="ib" id="ordB" aria-label="My orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></button>
+<button class="ib" id="cartB" aria-label="Cart" style="background:var(--fl);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 4h2l2.4 11h10.2L20 8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><i id="cN" style="background:var(--ink);color:var(--bg)"></i></button>
 </div>
 </div></header>
 
 <main id="home">
 <style>
-.hero{padding:28px 0 44px}
-.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px;align-items:center}
-.hero h1{font-size:clamp(46px,7.6vw,100px);letter-spacing:-.035em;line-height:.92}.hero h1 b{color:var(--fl)}
-.hero p{font-size:19px;color:var(--mut);max-width:30em;margin:14px 0 24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;max-width:520px}
-.hstats div{border-top:3px solid var(--ink);padding-top:8px;font-size:14px;color:var(--mut)}.hstats b{display:block;font:900 21px Archivo,sans-serif;color:var(--ink)}
-.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.mosaic a{background:var(--sf);border-radius:var(--r);overflow:hidden;position:relative;text-decoration:none;aspect-ratio:1}
-.mosaic a:first-child{grid-row:span 2;aspect-ratio:auto}
-.mosaic img{width:100%;height:100%;object-fit:cover}
-.mosaic span{position:absolute;left:10px;bottom:10px;right:10px;background:var(--sf);border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px;line-height:1.25}
-.mosaic span b{color:var(--fl);display:block}
-@media(max-width:820px){.hero .w{grid-template-columns:1fr}.mosaic{order:-1}}
+.hero{padding:22px 0 10px}
+.slides{position:relative;border-radius:30px;overflow:hidden;background:var(--sf);box-shadow:var(--sh)}
+.slide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;min-height:min(560px,78vh);position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.slide.on{opacity:1;position:relative;pointer-events:auto}
+.slide .tx{padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;gap:14px;z-index:1}
+.slide h1{font-size:clamp(36px,5.4vw,72px);line-height:.95;letter-spacing:-.035em;margin:0}
+.slide p{margin:0;font-size:18px;color:var(--mut);max-width:28em}
+.slide .pr{display:flex;align-items:baseline;gap:10px;font:900 30px Archivo,sans-serif}.slide .pr small{font:600 14px Inter;color:var(--ok);background:var(--ok2);padding:4px 10px;border-radius:999px}
+.slide .cta{display:flex;gap:10px;flex-wrap:wrap}
+.slide .ph{height:100%;min-height:340px;position:relative;background:radial-gradient(circle at 50% 55%,var(--fl2),transparent 70%)}
+.slide .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dots{position:absolute;left:clamp(24px,5vw,64px);bottom:20px;display:flex;gap:6px;z-index:2}
+.dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots i{display:block;width:28px;height:5px;border-radius:3px;background:var(--line);overflow:hidden;position:relative}
+.dots button[aria-current=true] i::after{content:"";position:absolute;inset:0;background:var(--fl);animation:fill 6s linear forwards}
+@keyframes fill{from{transform:translateX(-100%)}to{transform:none}}
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.trust>div{background:var(--sf);border-radius:18px;padding:16px;display:flex;gap:12px;align-items:center;box-shadow:var(--sh)}
+.trust>div>svg{width:34px;height:34px;flex:none;color:var(--fl)}.trust b{display:block;font:800 16px Archivo,sans-serif}.trust span{font-size:13px;color:var(--mut)}
+@media(max-width:820px){.slide{grid-template-columns:1fr;min-height:0}.slide .ph{order:-1;min-height:0;aspect-ratio:1.1}.slide .tx{padding:22px 22px 70px}.slide p{font-size:16px}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust>div{padding:12px}}
 </style>
 <section class="hero"><div class="w">
-<div>
-<h1 id="tagH">Har masle ka <b>hal.</b></h1>
-<p>Light chali gayi? Haath thand se jam gaye? Phone mar gaya bike pe? Pick your problem and get the gadget that fixes it. Pay cash when it reaches your door.</p>
-<div class="cta"><a class="btn f" href="#masla">Shop by problem</a><a class="btn o" href="#shop">See all products</a></div>
-<div class="hstats"><div><b>COD</b>pay at your door</div><div><b>2–5 days</b>anywhere in PK</div><div><b>7 days</b>free replacement</div></div>
+<div class="slides" id="slides" aria-roledescription="carousel"></div>
+<div class="trust">
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6 9.5v.01M18 15.5v.01"/></svg><div><b>Cash on Delivery</b><span>Pay when it arrives</span></div></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><div><b>All over Pakistan</b><span id="trDel">2–5 working days</span></div></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg><div><b>7-day replacement</b><span>If it arrives faulty</span></div></div>
+<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10.5c.5 2 2 3.5 4.5 4.5l1.3-1.2 2 1-1 2c-4 0-8-4-8-8l2-1 1 2z"/></svg><div><b>We confirm first</b><span>On WhatsApp, before dispatch</span></div></div>
 </div>
-<div class="mosaic" id="mosaic"></div>
 </div></section>
 
 <style>
-#masla{padding:52px 0;background:var(--ink);color:var(--bg)}
-.ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:20px}
-.m{background:transparent;border:2px solid #8882;border-radius:var(--r);padding:18px;text-align:left;cursor:pointer;color:inherit;display:grid;gap:4px;min-height:120px;align-content:end}
-.m:hover,.m[aria-pressed=true]{background:var(--fl);border-color:var(--fl);color:#fff}
-.m b{font:900 21px Archivo,sans-serif}.m span{font-size:14px;opacity:.8}.m small{font-weight:700;opacity:.7}
+.mtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.mt{background:var(--sf);border:0;border-radius:var(--r);padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);transition:transform .2s}
+.mt:hover{transform:translateY(-3px)}
+.mt .th{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;aspect-ratio:1.5}
+.mt .th img{width:100%;height:100%;object-fit:cover;border-radius:12px;background:var(--sf2)}
+.mt .th img:first-child{grid-row:span 2}
+.mt b{font:900 22px Archivo,sans-serif}.mt span{font-size:14px;color:var(--mut)}.mt small{font-weight:700;color:var(--fl)}
+.mt[aria-pressed=true]{outline:3px solid var(--fl)}
 </style>
-<section id="masla"><div class="w">
-<h2>What's the masla?</h2>
-<p style="opacity:.8;max-width:36em;margin:0">Don't scroll through a thousand random products. Pick your problem, and we'll only show what fixes it.</p>
-<div class="ms" id="ms"></div>
+<section class="sec" id="masla" style="padding-top:48px"><div class="w">
+<div class="sechd"><div><span class="eyebrow">Shop by problem</span><h2>What's the masla?</h2></div><p>Pick your everyday problem, and we'll show only the gadgets that fix it.</p></div>
+<div class="mtiles" id="mtiles"></div>
 </div></section>
 
 <style>
-.shop{padding:52px 0}
-.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.chip{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--sf);cursor:pointer;font-weight:600;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-select.s{min-height:42px;border-radius:999px;border:2px solid var(--line);background:var(--sf);padding:0 14px;font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
-.card{background:var(--sf);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative;text-decoration:none;transition:transform .2s}
-.card:hover{transform:translateY(-3px)}
-.card .im{position:relative;aspect-ratio:1;background:var(--ph)}
-.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
-.card .im img.c{object-fit:contain;padding:6%}
-.card .im img+img{opacity:0}.card:hover .im img+img{opacity:1}
-.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--sf);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 4px #0000000f,0 18px 40px #00000018}
+.card>a{text-decoration:none;display:flex;flex-direction:column;flex:1}
+.card .im{position:relative;aspect-ratio:1;background:var(--sf2);overflow:hidden}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s,transform .6s}
+.card .im img+img{opacity:0}.card:hover .im img+img{opacity:1}.card:hover .im img{transform:scale(1.03)}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{font-size:17px;margin:0;font-weight:800;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .pr{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:8px}
-.card .pr b{font:900 20px Archivo,sans-serif}.card .pr s{color:var(--mut);font-size:14px}
-.badge{position:absolute;top:10px;left:10px;background:var(--fl);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;z-index:2}
-.vid{position:absolute;bottom:10px;right:10px;background:#000a;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;z-index:2}
+.card .tg{font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
+.card .pr b{font:900 21px Archivo,sans-serif}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.tags span{font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--ok2);color:var(--ok)}
+.qa{position:absolute;right:12px;bottom:12px;z-index:2;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:var(--sh)}
+.qa svg{width:22px;height:22px}
+.badge{position:absolute;top:12px;left:12px;background:var(--fl);color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;z-index:2}
+.vid{position:absolute;top:12px;right:12px;background:#000b;color:#fff;font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;z-index:2}
+.hscroll .card{flex:0 0 min(270px,74vw)}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+select.s{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--sf);padding:0 14px;font-size:15px;font-weight:600}
 .empty{padding:40px;text-align:center;color:var(--mut);grid-column:1/-1}
-.more{display:flex;justify-content:center;margin-top:22px}
 </style>
-<section class="shop" id="shop"><div class="w">
-<div class="bar2"><h2 id="shopT" style="margin:0">All products</h2><select class="s" id="sort" aria-label="Sort"><option value="pop">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="new">Newest</option></select></div>
-<div class="chips" id="chips"></div>
-<div class="grid" id="grid" style="margin-top:16px"></div>
-<div class="more"><button class="btn o" id="moreB" hidden>Show more</button></div>
+<section class="sec" style="padding-top:0"><div class="w">
+<div class="sechd"><div><span class="eyebrow">Best sellers</span><h2>People are buying these</h2></div><div class="arrows"><button class="ib" data-scr="best" data-d="-1" aria-label="Scroll left">‹</button><button class="ib" data-scr="best" data-d="1" aria-label="Scroll right">›</button></div></div>
+<div class="hscroll" id="best"></div>
 </div></section>
 
 <style>
-.why{padding:56px 0;background:var(--sf)}
-.why .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:20px}
-.why .g div{border-top:4px solid var(--fl);padding-top:14px}
-.why h3{font-size:20px}.why p{margin:0;color:var(--mut)}
-.pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.pay span{background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px}
+#reels{background:var(--ink);color:var(--bg)}
+.reel{flex:0 0 min(250px,64vw);border-radius:22px;overflow:hidden;position:relative;aspect-ratio:9/14;background:#000}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel .ov2{position:absolute;inset:auto 0 0 0;padding:14px;background:linear-gradient(transparent,#000d);color:#fff;display:flex;flex-direction:column;gap:8px}
+.reel b{font:800 16px Archivo,sans-serif}.reel .btn{min-height:42px;font-size:14px}
+#reels .ib{background:#ffffff1a;color:#fff;box-shadow:none}
 </style>
-<section class="why"><div class="w">
-<h2>Why order from us</h2>
-<div class="g" id="whyG"></div>
+<section class="sec" id="reels" hidden><div class="w">
+<div class="sechd"><div><span class="eyebrow">Watch it work</span><h2>See it before you buy</h2></div><p style="color:#fff9">Real product videos from our suppliers.</p></div>
+<div class="hscroll" id="reelR"></div>
+</div></section>
+
+<section class="sec" id="shop"><div class="w">
+<div class="bar2"><div><span class="eyebrow">Full catalogue</span><h2 id="shopT" style="margin:0">All products</h2></div><select class="s" id="sort" aria-label="Sort"><option value="pop">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="new">Newest</option></select></div>
+<div class="chips" id="chips"></div>
+<div class="chips" id="budget" style="margin-top:4px"></div>
+<div class="grid" id="grid" style="margin-top:14px"></div>
+<div style="display:flex;justify-content:center;margin-top:22px"><button class="btn o" id="moreB" hidden>Show more</button></div>
+</div></section>
+
+<style>
+.how{background:var(--sf)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.steps div{background:var(--bg);border-radius:20px;padding:20px;position:relative}
+.steps b{font:900 44px Archivo,sans-serif;color:var(--fl);display:block;line-height:1}
+.steps h3{font-size:19px;margin:10px 0 4px}.steps p{margin:0;color:var(--mut);font-size:15px}
+.pay{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}.pay span{background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px}
+</style>
+<section class="sec how"><div class="w">
+<div class="sechd"><div><span class="eyebrow">How it works</span><h2>Order in 1 minute. Pay at your door.</h2></div></div>
+<div class="steps"><div><b>1</b><h3>Pick your fix</h3><p>Add products to your cart. No account needed.</p></div><div><b>2</b><h3>Enter your address</h3><p>Just your name, mobile and address.</p></div><div><b>3</b><h3>We confirm on WhatsApp</h3><p>We send your order details and confirm before we dispatch.</p></div><div><b>4</b><h3>Pay the rider</h3><p>Pay cash when the parcel reaches you, in 2–5 working days.</p></div></div>
 <div class="pay" id="payL"></div>
 </div></section>
 
 <style>
-.faq{padding:56px 0}
-details{border-bottom:2px solid var(--line);padding:14px 0}
-summary{font:800 19px Archivo,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
-summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--fl);font-size:28px}details[open] summary::after{content:"–"}
-details p{margin:6px 0 0;color:var(--mut);max-width:62em}
+details.fq{border-bottom:1.5px solid var(--line);padding:14px 0}
+details.fq summary{font:800 19px Archivo,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center}
+details.fq summary::-webkit-details-marker{display:none}details.fq summary::after{content:"+";color:var(--fl);font-size:28px;flex:none}details.fq[open] summary::after{content:"–"}
+details.fq p{margin:6px 0 0;color:var(--mut);max-width:62em}
 </style>
-<section class="faq"><div class="w" style="max-width:880px"><h2>Questions</h2><div id="faqG"></div></div></section>
+<section class="sec"><div class="w" style="max-width:880px"><span class="eyebrow">Help</span><h2>Questions</h2><div id="faqG"></div></div></section>
 </main>
 
 <style>
-#pv{padding:20px 0 60px}
+#pv{padding:18px 0 80px}
 .crumb{font-size:14px;color:var(--mut);margin-bottom:14px;display:flex;gap:6px;flex-wrap:wrap}.crumb a{color:var(--mut)}
-.pg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
-.gal{position:sticky;top:84px}
-.gmain{background:var(--sf);border-radius:24px;overflow:hidden;position:relative}
-.gmain .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.gmain .row::-webkit-scrollbar{display:none}
+.pg{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:40px;align-items:start}
+.gal{position:sticky;top:90px}
+.gmain{background:var(--sf);border-radius:26px;overflow:hidden;position:relative;box-shadow:var(--sh)}
+.gmain .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.gmain .row::-webkit-scrollbar{display:none}
 .gmain .row>*{flex:none;width:100%;aspect-ratio:1;scroll-snap-align:start;object-fit:contain;background:var(--sf)}
-.gmain .row iframe,.gmain .row video{border:0;background:#000}
-.gnav{position:absolute;top:50%;transform:translateY(-50%);left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none}
-.gnav button{pointer-events:auto;background:var(--sf);box-shadow:0 4px 14px #0002}
-.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px}
-.thumbs button{flex:none;width:72px;height:72px;border-radius:14px;border:2px solid transparent;background:var(--sf);padding:0;cursor:pointer;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:12px}
+.gmain .row video,.gmain .row iframe{border:0;background:#000;object-fit:contain}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}.gnav button{pointer-events:auto}
+.gcount{position:absolute;bottom:12px;right:12px;background:#000a;color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.thumbs{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.thumbs button{flex:none;width:76px;height:76px;border-radius:14px;border:2px solid transparent;background:var(--sf);padding:0;cursor:pointer;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:12px}
 .thumbs button[aria-current=true]{border-color:var(--fl)}.thumbs img{width:100%;height:100%;object-fit:cover}
-.pin{display:flex;flex-direction:column;gap:14px}
-.pin h1{font-size:clamp(28px,3.6vw,42px);margin:0}
-.pin .ml{display:flex;gap:6px;flex-wrap:wrap}
-.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.price b{font:900 36px Archivo,sans-serif}.price s{color:var(--mut);font-size:18px}.price em{font-style:normal;background:var(--fl2);color:var(--fl);font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px}
+.pin{display:flex;flex-direction:column;gap:16px}
+.pin h1{font-size:clamp(28px,3.4vw,42px);margin:0}
+.pin .tagl{font-size:18px;color:var(--mut);margin:-6px 0 0}
+.price{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.price b{font:900 38px Archivo,sans-serif}
+.price span{font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;background:var(--ok2);color:var(--ok)}
+.hl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hl li{display:flex;gap:10px;align-items:flex-start}.hl li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--fl2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0531c' stroke-width='3'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:1px}
 .vars{display:flex;flex-wrap:wrap;gap:8px}
-.vars button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--sf);cursor:pointer;font-weight:600}
-.vars button[aria-pressed=true]{border-color:var(--fl);background:var(--fl2)}
-.qrow{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
-.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:999px;background:var(--sf)}
-.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}.qty span{min-width:26px;text-align:center;font-weight:700}
-.qrow .btn{flex:1 1 160px}
-.info{display:grid;gap:8px;background:var(--sf);border-radius:18px;padding:16px;font-size:15px}
-.info div{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.info b{min-width:6.5em}
-.info select{min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:0 8px}
-.desc{line-height:1.65}.desc img{border-radius:14px;margin:10px 0}.desc ul{padding-left:20px}
+.vars button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--sf);cursor:pointer;font-weight:600}.vars button[aria-pressed=true]{border-color:var(--fl);background:var(--fl2)}
+.qrow{display:flex;gap:10px;flex-wrap:wrap}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;background:var(--sf)}
+.qty button{width:46px;height:46px;border:0;background:none;font-size:20px;cursor:pointer}.qty span{min-width:26px;text-align:center;font-weight:700}
+.qrow .btn{flex:1 1 170px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mini div{background:var(--sf);border-radius:14px;padding:10px;text-align:center;font-size:13px;font-weight:600}.mini b{display:block;font:800 15px Archivo,sans-serif}
+.eta{background:var(--sf);border-radius:16px;padding:14px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px}
+.eta select{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 8px;font-weight:600}
+details.ac{background:var(--sf);border-radius:16px;padding:0 16px}
+details.ac summary{font:800 17px Archivo,sans-serif;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px}
+details.ac summary::-webkit-details-marker{display:none}details.ac summary::after{content:"+";color:var(--fl);font-size:24px}details.ac[open] summary::after{content:"–"}
+details.ac>div{padding:0 0 16px;line-height:1.65}
+.specs{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}.specs td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}.specs td:first-child{color:var(--mut);width:42%;padding-right:12px}
 .share{display:flex;gap:8px;flex-wrap:wrap}
-.rel{margin-top:52px}
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px;display:none;gap:10px;align-items:center}
-.sticky b{font:900 20px Archivo,sans-serif;flex:1}
-@media(max-width:820px){.pg{grid-template-columns:1fr;gap:20px}.gal{position:static}#pv.on~.sticky,.sticky.on{display:flex}}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--sf);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;align-items:center;box-shadow:0 -8px 24px #0000001a}
+.sticky img{width:44px;height:44px;border-radius:10px;object-fit:cover}.sticky div{flex:1;line-height:1.2}.sticky b{font:900 19px Archivo,sans-serif;display:block}.sticky small{color:var(--mut);font-size:12px}
+@media(max-width:860px){.pg{grid-template-columns:1fr;gap:18px}.gal{position:static}.sticky.on{display:flex}#pv{padding-bottom:110px}}
 </style>
 <main id="pv" hidden><div class="w" id="pvW"></div></main>
-<div class="sticky" id="pSticky"><b id="psP"></b><button class="btn f" id="psB">Add to cart</button></div>
+<div class="sticky" id="pSticky"><img id="psI" alt=""><div><b id="psP"></b><small>Cash on Delivery</small></div><button class="btn f" id="psB">Add to cart</button></div>
 
 <style>
-footer{background:var(--ink);color:var(--bg);padding:48px 0 100px}
-footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px}
-footer h4{font-size:17px}footer p,footer a{font-size:15px;opacity:.85;margin:3px 0;display:block}
+footer{background:var(--ink);color:var(--bg);padding:56px 0 110px;margin-top:0}
+footer .w{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+footer h4{font-size:16px}footer p,footer a{font-size:15px;opacity:.8;margin:4px 0;display:block;text-decoration:none}footer a:hover{opacity:1}
+@media(max-width:760px){footer .w{grid-template-columns:1fr 1fr}footer .w>div:first-child{grid-column:1/-1}}
+.wa{position:fixed;left:16px;bottom:18px;z-index:24;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px #0004}
+.wa svg{width:32px;height:32px}
+body.pv .wa{bottom:90px}
 </style>
 <footer><div class="w">
-<div><div class="logo" style="font-size:34px">hal<b>.</b>pk</div><p>Gadgets that fix everyday problems. Cash on delivery all over Pakistan.</p></div>
-<div><h4>Help</h4><p>WhatsApp: <span id="wt"></span></p><p>10am – 10pm, every day</p><a href="#" id="ordL">Track my orders</a></div>
-<div><h4>Policies</h4><p id="polD"></p><p>Replacement within 7 days if an item arrives faulty or damaged.</p></div>
-<div><h4>Store owner</h4><a href="admin.html">Admin: import products & see orders</a></div>
+<div><a class="logo" href="#" data-home style="color:var(--bg)"><em>h</em><span>hal<b>.</b>pk</span></a><p style="max-width:26em;margin-top:10px">Gadgets that fix everyday problems in Pakistan. Cash on delivery to every city, and every order is confirmed on WhatsApp.</p></div>
+<div><h4>Shop</h4><a href="#masla" data-jump="masla">Shop by problem</a><a href="#shop" data-jump="shop">All products</a><a href="#reels" data-jump="reels">Product videos</a></div>
+<div><h4>Help</h4><a id="ftWa" target="_blank" rel="noopener"></a><a href="#" id="trackL2">Track my order</a><p>10am – 10pm, every day</p></div>
+<div><h4>Policies</h4><p id="polD"></p><p>7-day replacement if an item arrives faulty or damaged.</p></div>
 </div></footer>
+<a class="wa" id="waF" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.7-.4z"/></svg></a>
 
 <style>
-.ov{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;pointer-events:none;transition:.25s}.ov.on{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;right:0;bottom:0;width:min(450px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;visibility:hidden}
+.ov{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:.25s}.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;visibility:hidden}
 .dr.on{transform:none;visibility:visible}
 .dh{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}.dh h3{margin:0;font-size:24px}
 .db{flex:1;overflow-y:auto;padding:16px 18px}
-.df{padding:14px 18px;border-top:1px solid var(--line);background:var(--sf)}
-.li{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.li img{width:68px;height:68px;object-fit:cover;border-radius:14px;background:var(--ph)}
+.df{padding:14px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--sf)}
+.li{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li img{width:70px;height:70px;object-fit:cover;border-radius:14px;background:var(--sf2)}
 .li b{font:800 15px Archivo,sans-serif;display:block}.li small{color:var(--mut)}
-.li .qty button{width:34px;height:34px;font-size:17px}
-.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--tl);transition:.3s}
-.tot{display:flex;justify-content:space-between;margin:3px 0}.tot.big{font:900 21px Archivo,sans-serif}
+.li .qty button{width:36px;height:36px;font-size:17px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 8px}.prog i{display:block;height:100%;background:var(--ok);transition:.3s}
+.tot{display:flex;justify-content:space-between;margin:3px 0}.tot.big{font:900 22px Archivo,sans-serif;margin-top:6px}
 .frm{display:grid;gap:12px}
 .frm label{display:grid;gap:5px;font-weight:600;font-size:14px}
-.frm input,.frm textarea,.frm select{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--sf);padding:11px 13px;font-size:16px}
+.frm input,.frm textarea,.frm select{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--sf);padding:12px 14px;font-size:16px}
 .r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .frm .tg{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px}.tg input{width:22px;height:22px;min-height:0;accent-color:var(--fl)}
 .pm{display:grid;gap:8px}
-.pm label{display:flex;align-items:flex-start;gap:12px;border:2px solid var(--line);border-radius:14px;padding:12px;background:var(--sf);cursor:pointer;font-weight:500}
-.pm label:has(input:checked){border-color:var(--fl)}.pm input{width:20px;height:20px;min-height:0;accent-color:var(--fl);margin-top:2px}
+.pm label{display:flex;align-items:flex-start;gap:12px;border:2px solid var(--line);border-radius:16px;padding:14px;background:var(--sf);cursor:pointer;font-weight:500}
+.pm label:has(input:checked){border-color:var(--fl);background:var(--fl2)}.pm input{width:20px;height:20px;min-height:0;accent-color:var(--fl);margin-top:2px}
 .pm b{display:block;font:800 16px Archivo,sans-serif}.pm small{color:var(--mut)}
-.acc{background:var(--fl2);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:6px}
+.acc{background:var(--sf);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px}
 .err{color:#d32f2f;font-size:14px;margin:0;min-height:1.2em}
-.ok{background:light-dark(#e3f4ec,#123126);border-radius:18px;padding:18px;display:grid;gap:10px}
+.ok{background:var(--ok2);border-radius:20px;padding:20px;display:grid;gap:12px}
+.ups{background:var(--sf);border-radius:16px;padding:12px;margin-top:14px;display:flex;gap:12px;align-items:center}
+.ups img{width:56px;height:56px;border-radius:12px;object-fit:cover}.ups div{flex:1;font-size:14px}.ups b{display:block}
 @media(max-width:400px){.r2{grid-template-columns:1fr}}
-.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:50;opacity:0;transition:.25s;font-weight:600;pointer-events:none;max-width:90vw}.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;z-index:50;opacity:0;transition:.25s;font-weight:600;pointer-events:none;max-width:92vw;display:flex;gap:10px;align-items:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div class="ov" id="ov"></div>
 <aside class="dr" id="cart" aria-label="Cart"><div class="dh"><h3 id="cartT">Your cart</h3><button class="ib" data-close aria-label="Close">✕</button></div><div class="db" id="cartBd"></div><div class="df" id="cartF"></div></aside>
@@ -234,138 +288,165 @@ footer h4{font-size:17px}footer p,footer a{font-size:15px;opacity:.85;margin:3px
 
 <script>
 {
-const MASLA=[{id:"ls",n:"Load-shedding",d:"Light, fan and phone power when the light goes",k:/emergency|rechargeable light|lamp|torch|flashlight|power ?bank|solar|bulb|ups|fan|led light/i},
- {id:"th",n:"Thand",d:"For winter mornings, cold rooms and rides",k:/warmer|heater|winter|thermal|lint|blanket|electric kettle|heat/i},
- {id:"rd",n:"Ride & travel",d:"For bike, car and travel",k:/bike|car|holder|mount|travel|helmet|vacuum|portable/i},
- {id:"kt",n:"Kitchen & home",d:"Faster chai, cooking and cleaning",k:/kitchen|chopper|blender|beater|frother|coffee|cutter|cleaning|organizer|vacuum|lunch/i},
- {id:"ph",n:"Phone & creator",d:"Better calls, videos and Reels",k:/earbud|earphone|headphone|mic|ring light|tripod|charger|cable|watch|selfie|speaker|camera|phone/i},
- {id:"hl",n:"Health & care",d:"Massagers, grooming and self-care",k:/massag|trimmer|shaver|hair|beauty|skin|scalp|foot|nail|facial/i},
- {id:"gf",n:"Gifts",d:"Useful gifts people actually use",k:/gift|watch|earbud|massag|frame|lamp|perfume/i}];
+const MASLA=[{id:"ls",n:"Load-shedding",d:"Light, air and power when the light goes",k:/emergency|rechargeable light|lamp|torch|flashlight|power ?bank|solar|bulb|fan|led light|headlamp/i},
+ {id:"kt",n:"Home & shop",d:"Smart helpers for your home, shop and kitchen",k:/kitchen|chopper|blender|camera|socket|detector|cleaning|organizer|vacuum|security/i},
+ {id:"ph",n:"Phone & tech",d:"Better calls, music and phone use",k:/earbud|earphone|headphone|mic|ring light|tripod|charger|cable|watch|speaker|phone/i},
+ {id:"hl",n:"Health & care",d:"Massagers and self-care at home",k:/massag|trimmer|shaver|beauty|skin|scalp|foot|facial|mask/i},
+ {id:"rd",n:"Ride & travel",d:"For bike, car and the road",k:/bike|car|holder|mount|travel|headlamp/i},
+ {id:"th",n:"Thand",d:"Stay warm this winter",k:/warmer|heater|winter|thermal|blanket/i},
+ {id:"gf",n:"Gifts",d:"Gifts people actually use",k:/gift|frame|massag|lamp|earbud/i}];
 const BIG=["Lahore","Karachi","Islamabad","Rawalpindi","Faisalabad","Gujranwala","Multan","Peshawar"];
 const CITIES=[...BIG,"Sialkot","Hyderabad","Quetta","Bahawalpur","Sargodha","Sahiwal","Gujrat","Abbottabad","Sukkur","Mardan","Okara","Kasur","Sheikhupura","Jhelum","Rahim Yar Khan","Dera Ghazi Khan","Mirpur","Muzaffarabad","Other city"];
+const BUD=[[0,1000,"Under Rs 1,000"],[0,2000,"Under Rs 2,000"],[2000,3500,"Rs 2,000–3,500"],[3500,1e9,"Rs 3,500+"]];
 const $=s=>document.getElementById(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("hal_"+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem("hal_"+k,JSON.stringify(v))}catch(_){}}};
-let CFG={},P=[],cart=store.get("cart2",{}),orders=store.get("orders",[]),form=store.get("form",{}),rv=store.get("rv",[]);
-let fM="all",shown=24,step="cart",gift=false,cur=null,curV=0,curQ=1;
-const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)};
+let CFG={},P=[],cart=store.get("cart2",{}),orders=store.get("orders",[]),form=store.get("form",{});
+let fM="all",fB=-1,shown=20,step="cart",gift=false,cur=null,curV=0,curQ=1,slideI=0,slideT;
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1900)};
 const ev=(n,d)=>{try{window.fbq&&fbq("track",n,d)}catch(_){}};
 const byId=id=>P.find(p=>p.id==id);
+const nm=p=>p.name||p.title;
 const img0=p=>(p.images&&p.images[0])||"";
-const contain=u=>"";
-const maslaOf=p=>p.masla&&p.masla.length?p.masla:MASLA.filter(m=>m.k.test(p.title+" "+(p.type||"")+" "+(p.tags||[]).join(" "))).map(m=>m.id);
+const maslaOf=p=>p.masla&&p.masla.length?p.masla:MASLA.filter(m=>m.k.test(p.title+" "+(p.type||""))).map(m=>m.id);
 const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);return m&&m[1]};
-const clean=h=>{const d=new DOMParser().parseFromString(String(h||""),"text/html");const ok=/^(P|BR|UL|OL|LI|B|STRONG|I|EM|H3|H4|H5|SPAN|DIV|IMG|TABLE|TR|TD|TH|TBODY)$/;
- d.body.querySelectorAll("script,style,iframe,object,embed,form,svg").forEach(n=>n.remove());d.body.querySelectorAll("*").forEach(n=>{if(!ok.test(n.tagName)){n.replaceWith(...n.childNodes);return}[...n.attributes].forEach(a=>{if(!(n.tagName=="IMG"&&a.name=="src"&&/^https:/.test(a.value)))n.removeAttribute(a.name)});if(n.tagName=="IMG")n.setAttribute("loading","lazy")});return d.body.innerHTML};
+const isVid=u=>/\.(mp4|webm|mov)(\?|$)/i.test(u||"");
+const addIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>';
+function parseDesc(h){const d=new DOMParser().parseFromString(String(h||""),"text/html");const lines=[...d.body.querySelectorAll("p,li")].map(n=>n.textContent.replace(/\*\*/g,"").replace(/^[•\-?\s]+/,"").trim()).filter(Boolean);
+ const specs=[],text=[];let box="";
+ for(const l of lines){if(/^(note|product code)\s*:/i.test(l)||/^highlights$|^short description:?$|^key features:?$/i.test(l))continue;
+  const m=l.match(/^([A-Za-z][\w /()&-]{1,28}):\s*(.+)$/);
+  if(m&&m[2].length<90){if(/package includes/i.test(m[1]))box=m[2];else specs.push([m[1],m[2]])}else text.push(l)}
+ return{specs,text,box}}
 
 async function load(){
  try{CFG=await (await fetch("config.json",{cache:"no-store"})).json()}catch(_){CFG={}}
  try{P=await (await fetch("products.json",{cache:"no-store"})).json()}catch(_){P=[]}
  CFG={store:"Hal.pk",whatsapp:"923001234567",freeOver:2400,delivery:199,advance:{enabled:false},...CFG};
- P=P.filter(p=>p&&p.id&&p.title&&!p.hidden);P.forEach((p,i)=>{p._i=i;p._m=maslaOf(p)});
+ if(CFG.advance){CFG.advance.methods=(CFG.advance.methods||[]).filter(m=>m.number&&!/X{3}|IBAN or/i.test(m.number));CFG.advance.enabled=CFG.advance.enabled&&CFG.advance.methods.length>0}
+ P=P.filter(p=>p&&p.id&&p.title&&!p.hidden&&p.images&&p.images.length);P.forEach((p,i)=>{p._i=i;p._m=maslaOf(p)});
  if(CFG.pixel)try{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CFG.pixel);fbq('track','PageView')}catch(_){}
  init();
 }
+const featured=()=>[...P.filter(p=>p.featured),...P.filter(p=>!p.featured)];
 function init(){
- $("wt").textContent="+"+CFG.whatsapp;
+ const adv=CFG.advance&&CFG.advance.enabled,wa=`https://wa.me/${CFG.whatsapp}`;
+ const ann=["Cash on Delivery all over Pakistan",`Free delivery over ${rs(CFG.freeOver)}`,"7-day replacement","Every order confirmed on WhatsApp",adv?`${CFG.advance.discountPct}% off with advance payment`:"2–5 day delivery"];
+ $("ann").innerHTML=[...ann,...ann].map(a=>`<span>${a}</span>`).join("");
+ $("waF").href=wa+"?text="+encodeURIComponent("Assalam o Alaikum, I want to ask about a product on Hal.pk");$("ftWa").href=wa;$("ftWa").textContent="WhatsApp: +"+CFG.whatsapp;
  $("polD").textContent=`Delivery: free over ${rs(CFG.freeOver)}, otherwise ${rs(CFG.delivery)}.`;
+ // slider
+ const sl=featured().slice(0,4);
+ $("slides").innerHTML=sl.map((p,i)=>`<div class="slide ${i?"":"on"}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${sl.length}"><div class="tx"><span class="eyebrow">${esc((MASLA.find(m=>m.id==p._m[0])||{n:"Top pick"}).n)} · Top pick</span><h1>${esc(nm(p))}</h1><p>${esc(p.tag||"")}</p><div class="pr">${rs(p.price)}<small>Cash on Delivery</small></div><div class="cta"><a class="btn f" href="#p-${encodeURIComponent(p.id)}">Shop now</a><button class="btn o" data-add="${esc(p.id)}">Add to cart</button></div></div><div class="ph"><img src="${esc(img0(p))}" alt="${esc(nm(p))}" ${i?'loading="lazy"':'fetchpriority="high"'}></div></div>`).join("")+`<div class="dots">${sl.map((_,i)=>`<button data-sl="${i}" aria-label="Slide ${i+1}" aria-current="${!i}"><i></i></button>`).join("")}</div>`;
+ const go2=i=>{slideI=(i+sl.length)%sl.length;document.querySelectorAll(".slide").forEach((s,j)=>s.classList.toggle("on",j==slideI));document.querySelectorAll("[data-sl]").forEach((b,j)=>{b.setAttribute("aria-current",j==slideI);const n=b.firstChild;b.replaceChild(n.cloneNode(),n)});clearTimeout(slideT);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)slideT=setTimeout(()=>go2(slideI+1),6000)};
+ $("slides").onclick=e=>{const b=e.target.closest("[data-sl]");if(b)go2(+b.dataset.sl)};
+ let sx=0;$("slides").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});$("slides").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go2(slideI+(dx<0?1:-1))});
+ if(sl.length)go2(0);
+ // masla tiles
  const used=MASLA.filter(m=>P.some(p=>p._m.includes(m.id)));
- $("ms").innerHTML=used.map(m=>`<button class="m" data-m="${m.id}" aria-pressed="false"><small>${P.filter(p=>p._m.includes(m.id)).length} products</small><b>${m.n}</b><span>${m.d}</span></button>`).join("");
+ $("mtiles").innerHTML=used.map(m=>{const ps=P.filter(p=>p._m.includes(m.id));return `<button class="mt" data-m="${m.id}" aria-pressed="false"><div class="th">${ps.slice(0,3).map(p=>`<img src="${esc(img0(p))}" alt="" loading="lazy">`).join("")}</div><small>${ps.length} product${ps.length>1?"s":""}</small><b>${m.n}</b><span>${m.d}</span></button>`}).join("");
  $("chips").innerHTML=[{id:"all",n:"All"},...used].map(m=>`<button class="chip" data-m="${m.id}" aria-pressed="${m.id=="all"}">${m.n}</button>`).join("");
- const feat=[...P.filter(p=>p.featured),...P.filter(p=>!p.featured)].slice(0,3);
- $("mosaic").innerHTML=feat.map(p=>`<a href="#p-${encodeURIComponent(p.id)}"><img src="${esc(img0(p))}"${contain(img0(p))} alt="${esc(p.title)}"><span>${esc(p.title.slice(0,34))}<b>${rs(p.price)}</b></span></a>`).join("");
- const adv=CFG.advance&&CFG.advance.enabled;
- $("whyG").innerHTML=[["We confirm before we ship","Every order gets a WhatsApp message or call first, so there are no surprises at the door."],["Pay your way","Cash on delivery everywhere."+(adv?` Or pay in advance by ${CFG.advance.methods.map(m=>m.name).join(", ")} and save ${CFG.advance.discountPct}%.`:"")],["Real photos, real details","Every product page shows its real photos, its description and, where we have one, a video."],["7-day replacement","If an item arrives faulty or damaged, we replace it for free."]].map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join("");
- $("payL").innerHTML=["Cash on Delivery",...(adv?CFG.advance.methods.map(m=>m.name):[])].map(x=>`<span>${esc(x)}</span>`).join("");
- $("faqG").innerHTML=[["Do I pay anything before delivery?","No, unless you choose to. Cash on delivery is available on every order."+(adv?` If you pay in advance by ${CFG.advance.methods.map(m=>m.name).join(" / ")}, you get ${CFG.advance.discountPct}% off.`:"")],
- ["How long does delivery take?","Usually 2–3 working days in big cities and 3–5 days elsewhere. Each product page shows an estimate for your city."],
- ["How much is delivery?",`It's free on orders over ${rs(CFG.freeOver)}. Below that, it's ${rs(CFG.delivery)} anywhere in Pakistan.`],
+ $("budget").innerHTML=BUD.map((b,i)=>`<button class="chip" data-b="${i}" aria-pressed="false">${b[2]}</button>`).join("");
+ $("best").innerHTML=featured().slice(0,10).map(card).join("");
+ const vids=P.filter(p=>isVid(p.video));$("reels").hidden=!vids.length;$("navReels").hidden=!vids.length;
+ $("reelR").innerHTML=vids.map(p=>`<div class="reel"><video data-src="${esc(p.video)}" muted loop playsinline preload="none" poster="${esc(img0(p))}" aria-label="${esc(nm(p))} video"></video><div class="ov2"><b>${esc(nm(p))}</b><a class="btn f" href="#p-${encodeURIComponent(p.id)}">${rs(p.price)} · Shop</a></div></div>`).join("");
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
+ document.querySelectorAll(".reel video").forEach(v=>io.observe(v));
+ $("payL").innerHTML=`<b style="margin-right:4px">Pay with:</b>`+["Cash on Delivery",...(adv?CFG.advance.methods.map(m=>m.name):[])].map(x=>`<span>${esc(x)}</span>`).join("");
+ $("faqG").innerHTML=[["Do I pay anything before delivery?","No. Cash on delivery is available on every order."+(adv?` If you'd rather pay in advance by ${CFG.advance.methods.map(m=>m.name).join(" / ")}, you get ${CFG.advance.discountPct}% off.`:"")],
+ ["How long does delivery take?","2–3 working days in big cities and 3–5 days elsewhere. Each product page shows an estimate for your city."],
+ ["How much is delivery?",`It's free on orders over ${rs(CFG.freeOver)}. Below that, it's a flat ${rs(CFG.delivery)} anywhere in Pakistan.`],
+ ["How do I know my order is confirmed?","After you order, you send us the details on WhatsApp in one tap. We reply to confirm, then dispatch, and share tracking when it ships."],
  ["What if something arrives broken?","Send us a photo or video on WhatsApp within 7 days and we'll replace it."],
- ["Can I send a gift to someone?","Yes. Turn on 'Send as a gift' at checkout and add their details."],
- ["Do you take cards, Apple Pay or Google Pay?","Not yet. Card and wallet payments online need a bank payment gateway, which we're setting up. For now, pay by cash on delivery"+(adv?" or by mobile-wallet transfer.":".")]].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+ ["Can I send a gift to someone?","Yes. Turn on 'Send as a gift' at checkout and add their name and number."],
+ ["Do you take cards, Apple Pay or Google Pay?","Not yet. For now it's cash on delivery"+(adv?" or a mobile-wallet transfer.":".")]].map(f=>`<details class="fq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
  renderGrid();sync();route();
 }
-function card(p){const i2=p.images&&p.images[1];const off=p.compare>p.price?Math.round((1-p.price/p.compare)*100):0;
- return `<a class="card" href="#p-${encodeURIComponent(p.id)}">${off?`<span class="badge">-${off}%</span>`:p.featured?`<span class="badge">Top pick</span>`:""}
- <div class="im"><img src="${esc(img0(p))}"${contain(img0(p))} alt="${esc(p.title)}" loading="lazy">${i2?`<img src="${esc(i2)}"${contain(i2)} alt="" loading="lazy">`:""}${p.video?'<span class="vid">▶ Video</span>':""}</div>
- <div class="bd"><h3>${esc(p.title)}</h3><div class="pr"><b>${rs(p.price)}</b>${off?`<s>${rs(p.compare)}</s>`:""}</div></div></a>`}
+function card(p){const i2=p.images[1];const free=p.price>=CFG.freeOver;
+ return `<article class="card">${p.featured?`<span class="badge">Top pick</span>`:""}${isVid(p.video)||ytId(p.video)?'<span class="vid">▶ Video</span>':""}<a href="#p-${encodeURIComponent(p.id)}">
+ <div class="im"><img src="${esc(img0(p))}" alt="${esc(nm(p))}" loading="lazy">${i2?`<img src="${esc(i2)}" alt="" loading="lazy">`:""}</div>
+ <div class="bd"><h3>${esc(nm(p))}</h3>${p.tag?`<span class="tg">${esc(p.tag)}</span>`:""}<div class="tags"><span>COD</span>${free?"<span>Free delivery</span>":""}</div><div class="pr"><b>${rs(p.price)}</b></div></div></a>
+ <button class="qa" data-add="${esc(p.id)}" aria-label="Add ${esc(nm(p))} to cart">${addIco}</button></article>`}
 function list(){const q=$("q").value.trim().toLowerCase();
- let l=P.filter(p=>(fM=="all"||p._m.includes(fM))&&(!q||(p.title+" "+(p.type||"")+" "+(p.tags||[]).join(" ")).toLowerCase().includes(q)));
+ let l=P.filter(p=>(fM=="all"||p._m.includes(fM))&&(fB<0||(p.price>=BUD[fB][0]&&p.price<BUD[fB][1]))&&(!q||(nm(p)+" "+p.title+" "+(p.tag||"")+" "+(p.hl||[]).join(" ")).toLowerCase().includes(q)));
  const s=$("sort").value;l.sort((a,b)=>s=="lo"?a.price-b.price:s=="hi"?b.price-a.price:s=="new"?b._i-a._i:(b.featured-a.featured)||a._i-b._i);return l}
 function renderGrid(){const l=list();
- $("grid").innerHTML=l.length?l.slice(0,shown).map(card).join(""):`<p class="empty">${P.length?"Nothing matches that. Try another word or pick a problem above.":"New stock is being added right now. Check back in a few minutes, or ask us on WhatsApp."}</p>`;
- $("moreB").hidden=l.length<=shown;$("moreB").textContent=`Show more (${l.length-shown} left)`}
-function setM(id,scroll){fM=id;shown=24;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==id));
+ $("grid").innerHTML=l.length?l.slice(0,shown).map(card).join(""):`<p class="empty">${P.length?"Nothing matches that. Try another word, or clear the filters.":"New stock is being added. Check back soon, or ask us on WhatsApp."}</p>`;
+ $("moreB").hidden=l.length<=shown;$("moreB").textContent=`Show more (${l.length-shown} more)`}
+function setM(id,scroll){fM=id;shown=20;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==id));
  const m=MASLA.find(x=>x.id==id);$("shopT").textContent=m?`Fixes for: ${m.n}`:"All products";renderGrid();if(scroll)$("shop").scrollIntoView({behavior:"smooth"})}
-$("q").addEventListener("input",()=>{if(location.hash.startsWith("#p-"))go("");fM="all";shown=24;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m=="all"));$("shopT").textContent=$("q").value?`Results for "${$("q").value}"`:"All products";renderGrid()});
+$("q").addEventListener("input",()=>{if(!$("pv").hidden)go("");fM="all";shown=20;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m=="all"));$("shopT").textContent=$("q").value?`Results for "${$("q").value}"`:"All products";renderGrid()});
 $("q").addEventListener("keydown",e=>{if(e.key=="Enter")$("shop").scrollIntoView({behavior:"smooth"})});
-$("sort").onchange=renderGrid;$("moreB").onclick=()=>{shown+=24;renderGrid()};
+$("sort").onchange=renderGrid;$("moreB").onclick=()=>{shown+=20;renderGrid()};
 
-// routing
-function go(h){if(h)location.hash=h;else{try{history.pushState(null,"",location.pathname+location.search)}catch(_){location.hash=""}route()}}
+function go(h){if(h)location.hash=h;else{try{history.pushState(null,"",location.pathname+location.search)}catch(_){}route()}}
 function route(){const h=decodeURIComponent(location.hash);
  if(h.startsWith("#p-")&&byId(h.slice(3))){showP(byId(h.slice(3)));return}
- $("pv").hidden=true;$("home").hidden=false;$("pSticky").classList.remove("on");
- if(h=="#masla"||h=="#shop")setTimeout(()=>$(h.slice(1)).scrollIntoView(),0)}
+ $("pv").hidden=true;$("home").hidden=false;$("pSticky").classList.remove("on");document.body.classList.remove("pv");document.title="Hal.pk: har masle ka hal";
+ document.querySelectorAll("#pv video").forEach(v=>v.pause());
+ if(["#masla","#shop","#reels"].includes(h))setTimeout(()=>$(h.slice(1)).scrollIntoView(),0)}
 window.addEventListener("hashchange",route);
-$("logo").onclick=e=>{e.preventDefault();go("");scrollTo(0,0)};
 
 const eta=c=>BIG.includes(c)?"2–3 working days":c=="Other city"?"3–6 working days":"3–5 working days";
-function vPrice(p){const v=p.variants&&p.variants[curV];return v&&v.price?v.price:p.price}
-function showP(p){cur=p;curV=0;curQ=1;rv=[p.id,...rv.filter(x=>x!=p.id)].slice(0,10);store.set("rv",rv);
- $("home").hidden=true;$("pv").hidden=false;scrollTo(0,0);document.title=p.title+" | "+CFG.store;
- const media=[...(p.images||[]).map(u=>({t:"i",u})),...(p.video?[{t:"v",u:p.video}]:[])];
- const vHtml=m=>{const y=ytId(m.u);return y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}" title="Product video" allow="encrypted-media;picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video src="${esc(m.u)}" controls playsinline preload="metadata"></video>`};
- const off=p.compare>p.price?Math.round((1-p.price/p.compare)*100):0;
- const rel=P.filter(x=>x.id!=p.id&&x._m.some(m=>p._m.includes(m))).slice(0,8);
- const mN=p._m.map(id=>MASLA.find(m=>m.id==id)).filter(Boolean);
- $("pvW").innerHTML=`<nav class="crumb"><a href="#" data-home>Home</a> / ${mN[0]?`<a href="#shop" data-m2="${mN[0].id}">${mN[0].n}</a> / `:""}<span>${esc(p.title)}</span></nav>
- <div class="pg"><div class="gal"><div class="gmain"><div class="row" id="gR">${media.map((m,i)=>m.t=="i"?`<img src="${esc(m.u)}" alt="${esc(p.title)}, photo ${i+1}"${i?' loading="lazy"':""}>`:vHtml(m)).join("")}</div>
- ${media.length>1?`<div class="gnav"><button class="ib" data-gs="-1" aria-label="Previous photo">‹</button><button class="ib" data-gs="1" aria-label="Next photo">›</button></div>`:""}</div>
+const vPrice=p=>{const v=p.variants&&p.variants[curV];return v&&v.price?v.price:p.price};
+function showP(p){cur=p;curV=0;curQ=1;
+ $("home").hidden=true;$("pv").hidden=false;document.body.classList.add("pv");scrollTo(0,0);document.title=nm(p)+" | Hal.pk";
+ const media=[...p.images.map(u=>({t:"i",u})),...(p.video?[{t:"v",u:p.video}]:[])];
+ const vHtml=m=>{const y=ytId(m.u);return y?`<iframe src="https://www.youtube-nocookie.com/embed/${y}" title="Product video" allow="encrypted-media;picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video src="${esc(m.u)}" controls playsinline preload="metadata" poster="${esc(img0(p))}"></video>`};
+ const D=parseDesc(p.desc),specs=p.specs?Object.entries(p.specs):D.specs,box=p.box||D.box;
+ const rel=P.filter(x=>x.id!=p.id&&x._m.some(m=>p._m.includes(m))).slice(0,10);
+ const mN=p._m.map(id=>MASLA.find(m=>m.id==id)).filter(Boolean);const free=p.price>=CFG.freeOver,adv=CFG.advance&&CFG.advance.enabled;
+ $("pvW").innerHTML=`<nav class="crumb"><a href="#" data-home>Home</a> / ${mN[0]?`<a href="#shop" data-m2="${mN[0].id}">${mN[0].n}</a> / `:""}<span>${esc(nm(p))}</span></nav>
+ <div class="pg"><div class="gal"><div class="gmain"><div class="row" id="gR">${media.map((m,i)=>m.t=="i"?`<img src="${esc(m.u)}" alt="${esc(nm(p))}, photo ${i+1}"${i?' loading="lazy"':""}>`:vHtml(m)).join("")}</div>
+ ${media.length>1?`<div class="gnav"><button class="ib" data-gs="-1" aria-label="Previous">‹</button><button class="ib" data-gs="1" aria-label="Next">›</button></div><span class="gcount" id="gC">1 / ${media.length}</span>`:""}</div>
  ${media.length>1?`<div class="thumbs" id="gT">${media.map((m,i)=>`<button data-g="${i}" aria-label="Show ${m.t=="v"?"video":"photo "+(i+1)}" aria-current="${!i}">${m.t=="i"?`<img src="${esc(m.u)}" alt="" loading="lazy">`:"▶ Video"}</button>`).join("")}</div>`:""}</div>
- <div class="pin"><div class="ml">${mN.map(m=>`<a class="chip" href="#shop" data-m2="${m.id}">${m.n}</a>`).join("")}</div>
- <h1>${esc(p.title)}</h1>
- <div class="price"><b id="pP">${rs(vPrice(p))}</b>${off?`<s>${rs(p.compare)}</s><em>Save ${off}%</em>`:""}</div>
+ <div class="pin"><div class="share">${mN.map(m=>`<a class="chip" href="#shop" data-m2="${m.id}">${m.n}</a>`).join("")}</div>
+ <h1>${esc(nm(p))}</h1>${p.tag?`<p class="tagl">${esc(p.tag)}</p>`:""}
+ <div class="price"><b id="pP">${rs(vPrice(p))}</b><span>Cash on Delivery</span>${free?"<span>Free delivery</span>":""}</div>
+ ${p.hl&&p.hl.length?`<ul class="hl">${p.hl.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}
  ${p.variants&&p.variants.length>1?`<div><div style="font-weight:700;margin-bottom:6px">${esc(p.optName||"Option")}</div><div class="vars" id="pV">${p.variants.map((v,i)=>`<button data-v="${i}" aria-pressed="${!i}">${esc(v.name)}</button>`).join("")}</div></div>`:""}
  <div class="qrow"><div class="qty"><button data-pq="-1" aria-label="Less">−</button><span id="pQ">1</span><button data-pq="1" aria-label="More">+</button></div><button class="btn f" id="pAdd">Add to cart</button></div>
- <button class="btn" id="pBuy">Buy now · Cash on Delivery</button>
- <div class="info"><div><b>Delivery</b><select id="pCity" aria-label="Your city">${CITIES.map(c=>`<option ${c==(form.c||"Lahore")?"selected":""}>${c}</option>`).join("")}</select><span id="pEta">${eta(form.c||"Lahore")}</span></div>
- <div><b>Payment</b><span>Cash on delivery${CFG.advance&&CFG.advance.enabled?` · or ${CFG.advance.discountPct}% off with advance payment`:""}</span></div>
- <div><b>Returns</b><span>7-day replacement if faulty</span></div></div>
- <div class="share"><a class="chip" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, I have a question about: "+p.title)}">Ask on WhatsApp</a><button class="chip" id="pShare">Share this product</button></div>
- <div class="desc">${clean(p.desc)||`<p>${esc(p.title)}</p>`}</div></div></div>
- ${rel.length?`<section class="rel"><h2>Also fixes this masla</h2><div class="grid">${rel.map(card).join("")}</div></section>`:""}`;
- const sync2=()=>{$("pP").textContent=rs(vPrice(p)*curQ);$("pQ").textContent=curQ;$("psP").textContent=rs(vPrice(p)*curQ)};sync2();
- $("pSticky").classList.add("on");
- const gR=$("gR");gR.addEventListener("scroll",()=>{const i=Math.round(gR.scrollLeft/gR.clientWidth);document.querySelectorAll("#gT [data-g]").forEach(b=>b.setAttribute("aria-current",+b.dataset.g==i))},{passive:true});
+ <button class="btn" id="pBuy">Buy now · Pay on delivery</button>
+ <div class="mini"><div><b>COD</b>Pay at door</div><div><b>7 days</b>Replacement</div><div><b>Confirmed</b>On WhatsApp</div></div>
+ <div class="eta">Delivery to <select id="pCity" aria-label="Your city">${CITIES.map(c=>`<option ${c==(form.c||"Lahore")?"selected":""}>${c}</option>`).join("")}</select><b id="pEta">${eta(form.c||"Lahore")}</b></div>
+ <details class="ac" open><summary>Description</summary><div>${D.text.length?D.text.map(t=>`<p style="margin:0 0 8px">${esc(t)}</p>`).join(""):`<p style="margin:0 0 8px">${esc(p.tag||nm(p))}</p>`}${specs.length?`<table class="specs">${specs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`:""}</div></details>
+ ${box?`<details class="ac"><summary>In the box</summary><div>${esc(box)}</div></details>`:""}
+ <details class="ac"><summary>Delivery & returns</summary><div>Delivery anywhere in Pakistan in 2–5 working days. ${free?"Free delivery on this item.":`Free over ${rs(CFG.freeOver)}, otherwise ${rs(CFG.delivery)}.`} If it arrives faulty or damaged, message us within 7 days with a photo or video and we'll replace it.</div></details>
+ <details class="ac"><summary>Payment</summary><div>Cash on delivery: pay the rider when your parcel arrives.${adv?` Or pay in advance by ${CFG.advance.methods.map(m=>esc(m.name)).join(", ")} and get ${CFG.advance.discountPct}% off.`:""}</div></details>
+ <div class="share"><a class="chip" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, I have a question about: "+nm(p)+"\n"+location.href)}">Ask on WhatsApp</a><button class="chip" id="pShare">Share with a friend</button></div>
+ <p style="font-size:13px;color:var(--mut);margin:0">Photos are from our supplier. Colour can vary slightly.</p></div></div>
+ ${rel.length?`<section style="margin-top:56px"><div class="sechd"><div><span class="eyebrow">Also fixes this masla</span><h2>You might also need</h2></div></div><div class="hscroll">${rel.map(card).join("")}</div></section>`:""}`;
+ const s2=()=>{$("pP").textContent=rs(vPrice(p)*curQ);$("pQ").textContent=curQ;$("psP").textContent=rs(vPrice(p)*curQ)};s2();$("pvW")._sync=s2;
+ $("psI").src=img0(p);$("pSticky").classList.add("on");
+ const gR=$("gR");gR.addEventListener("scroll",()=>{const i=Math.round(gR.scrollLeft/gR.clientWidth);document.querySelectorAll("#gT [data-g]").forEach(b=>b.setAttribute("aria-current",+b.dataset.g==i));if($("gC"))$("gC").textContent=`${i+1} / ${media.length}`},{passive:true});
  $("pCity").onchange=e=>{$("pEta").textContent=eta(e.target.value)};
  $("pAdd").onclick=$("psB").onclick=()=>add(p.id,curV,curQ);
  $("pBuy").onclick=()=>{add(p.id,curV,curQ,true);step="form";openCart(true)};
- $("pShare").onclick=async()=>{const u=location.href;try{if(navigator.share){await navigator.share({title:p.title,url:u});return}await navigator.clipboard.writeText(u);toast("Link copied")}catch(_){toast("Copy this page's link from the address bar")}};
- $("pvW")._sync=sync2;ev("ViewContent",{value:p.price,currency:"PKR"});
+ $("pShare").onclick=async()=>{const u=location.href;try{if(navigator.share){await navigator.share({title:nm(p),text:p.tag||"",url:u});return}}catch(_){return}location.href="https://wa.me/?text="+encodeURIComponent(nm(p)+" – "+rs(p.price)+", cash on delivery\n"+u)};
+ ev("ViewContent",{value:p.price,currency:"PKR"});
 }
 
-// cart: key = id|variantIndex
 const lines=()=>Object.entries(cart).map(([k,q])=>{const [id,vi]=k.split("|"),p=byId(id);if(!p)return null;const v=p.variants&&p.variants[+vi];
- return{k,q,p,n:p.title,vn:v&&p.variants.length>1?v.name:"",unit:(v&&v.price)||p.price,sku:(v&&v.sku)||p.sku||"",img:img0(p)}}).filter(Boolean);
+ return{k,q,p,n:nm(p),vn:v&&p.variants.length>1?v.name:"",unit:(v&&v.price)||p.price,sku:(v&&v.sku)||p.sku||"",img:img0(p)}}).filter(Boolean);
 const sub=()=>lines().reduce((s,l)=>s+l.unit*l.q,0);
 const count=()=>lines().reduce((s,l)=>s+l.q,0);
-function add(id,vi=0,q=1,silent){const k=id+"|"+vi;cart[k]=(cart[k]||0)+q;store.set("cart2",cart);sync();if(!silent)toast("Added to cart");ev("AddToCart",{value:(byId(id).price)*q,currency:"PKR"})}
+function add(id,vi=0,q=1,silent){const k=id+"|"+vi;cart[k]=(cart[k]||0)+q;store.set("cart2",cart);sync();if(!silent)toast("✓ Added to cart");ev("AddToCart",{value:byId(id).price*q,currency:"PKR"});const b=$("cartB");b.animate&&b.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],{duration:350})}
 function setQ(k,q){if(q<=0)delete cart[k];else cart[k]=q;store.set("cart2",cart);sync();renderCart()}
-function sync(){const n=count();$("cN").textContent=n||"";const left=CFG.freeOver-sub();
- $("tb").textContent=n&&left>0?`Add ${rs(left)} more for FREE delivery`:n?"You've unlocked FREE delivery":`Cash on Delivery all over Pakistan · Free delivery over ${rs(CFG.freeOver||0)}`}
+function sync(){$("cN").textContent=count()||""}
 const delOf=s=>s>=CFG.freeOver||!s?0:CFG.delivery;
 function renderCart(){if(step=="done")return;const ls=lines(),s=sub(),del=delOf(s),adv=CFG.advance&&CFG.advance.enabled;
  $("cartT").textContent=step=="cart"?"Your cart":"Checkout";
- if(!ls.length){$("cartBd").innerHTML=`<div style="text-align:center;padding:40px 10px"><h3>Your cart is empty</h3><p style="color:var(--mut)">Start with the problem you want fixed.</p><a class="btn f" href="#masla" data-close>Shop by problem</a></div>`;$("cartF").innerHTML="";return}
+ if(!ls.length){$("cartBd").innerHTML=`<div style="text-align:center;padding:40px 10px"><h3>Your cart is empty</h3><p style="color:var(--mut)">Start with the problem you want fixed.</p><a class="btn f" href="#masla" data-close data-jump="masla">Shop by problem</a></div>`;$("cartF").innerHTML="";return}
  const pay=step=="form"&&document.querySelector("input[name=pay]:checked");const pv=pay?pay.value:(form.pay||"cod");
  const disc=adv&&pv!="cod"?Math.round(s*CFG.advance.discountPct/100):0;
- const sum=`<div style="font-size:14px">${s>=CFG.freeOver?"Free delivery unlocked":`Add <b>${rs(CFG.freeOver-s)}</b> more for free delivery`}</div><div class="prog"><i style="width:${Math.min(100,s/CFG.freeOver*100)}%"></i></div>
- <div class="tot"><span>Subtotal</span><span>${rs(s)}</span></div>${disc?`<div class="tot" style="color:var(--tl)"><span>Advance payment discount</span><span>−${rs(disc)}</span></div>`:""}<div class="tot"><span>Delivery</span><span>${del?rs(del):"FREE"}</span></div><div class="tot big"><span>Total</span><span>${rs(s-disc+del)}</span></div>`;
+ const sum=`<div style="font-size:14px;font-weight:600">${s>=CFG.freeOver?"🎉 Free delivery unlocked":`Add <b>${rs(CFG.freeOver-s)}</b> more for free delivery`}</div><div class="prog"><i style="width:${Math.min(100,s/CFG.freeOver*100)}%"></i></div>
+ <div class="tot"><span>Subtotal</span><span>${rs(s)}</span></div>${disc?`<div class="tot" style="color:var(--ok)"><span>Advance payment discount</span><span>−${rs(disc)}</span></div>`:""}<div class="tot"><span>Delivery</span><span>${del?rs(del):"FREE"}</span></div><div class="tot big"><span>Total</span><span>${rs(s-disc+del)}</span></div>`;
  if(step=="cart"){
-  $("cartBd").innerHTML=ls.map(l=>`<div class="li"><img src="${esc(l.img)}" alt=""><div><b>${esc(l.n)}</b>${l.vn?`<small>${esc(l.vn)}</small><br>`:""}<div class="qty"><button data-q="${esc(l.k)}" data-d="-1" aria-label="Less">−</button><span>${l.q}</span><button data-q="${esc(l.k)}" data-d="1" aria-label="More">+</button></div></div><b>${rs(l.unit*l.q)}</b></div>`).join("");
-  $("cartF").innerHTML=sum+`<button class="btn f" style="width:100%;margin-top:10px" id="toCo">Checkout</button>`;
+  const inCart=new Set(ls.map(l=>l.p.id));const up=s<CFG.freeOver?P.filter(p=>!inCart.has(p.id)&&p.price>=CFG.freeOver-s).sort((a,b)=>a.price-b.price)[0]||P.filter(p=>!inCart.has(p.id)).sort((a,b)=>a.price-b.price)[0]:null;
+  $("cartBd").innerHTML=ls.map(l=>`<div class="li"><img src="${esc(l.img)}" alt=""><div><b>${esc(l.n)}</b>${l.vn?`<small>${esc(l.vn)}</small><br>`:""}<div class="qty" style="margin-top:6px"><button data-q="${esc(l.k)}" data-d="-1" aria-label="Less">−</button><span>${l.q}</span><button data-q="${esc(l.k)}" data-d="1" aria-label="More">+</button></div></div><b>${rs(l.unit*l.q)}</b></div>`).join("")
+   +(up?`<div class="ups"><img src="${esc(img0(up))}" alt=""><div><b>${esc(nm(up))}</b>${rs(up.price)}${up.price>=CFG.freeOver-s?" · unlocks free delivery":""}</div><button class="ib" data-add="${esc(up.id)}" aria-label="Add">${addIco}</button></div>`:"");
+  $("cartF").innerHTML=sum+`<button class="btn f" style="width:100%;margin-top:10px" id="toCo">Checkout · Cash on Delivery</button>`;
  }else{
   const f=form;
   $("cartBd").innerHTML=`<form class="frm" id="coF" novalidate>
@@ -375,55 +456,58 @@ function renderCart(){if(step=="done")return;const ls=lines(),s=sub(),del=delOf(
   <label>Full address<textarea id="fA" rows="2" autocomplete="street-address" placeholder="House, street, area, nearest landmark">${esc(f.a)}</textarea></label>
   <div><div style="font-weight:700;font-size:14px;margin-bottom:6px">Payment</div><div class="pm">
   <label><input type="radio" name="pay" value="cod" ${pv=="cod"?"checked":""}><div><b>Cash on Delivery</b><small>Pay the rider when your parcel arrives.</small></div></label>
-  ${adv?CFG.advance.methods.map((m,i)=>`<label><input type="radio" name="pay" value="a${i}" ${pv=="a"+i?"checked":""}><div><b>${esc(m.name)} · ${CFG.advance.discountPct}% off</b><small>Pay in advance and send us the screenshot on WhatsApp.</small>${pv=="a"+i?`<div class="acc">${esc(m.title)}: <b style="display:inline">${esc(m.number)}</b></div>`:""}</div></label>`).join(""):""}
+  ${adv?CFG.advance.methods.filter(m=>m.number&&!/X{3}|IBAN or/i.test(m.number)).map((m,i)=>`<label><input type="radio" name="pay" value="a${CFG.advance.methods.indexOf(m)}" ${pv=="a"+CFG.advance.methods.indexOf(m)?"checked":""}><div><b>${esc(m.name)} · ${CFG.advance.discountPct}% off</b><small>Pay in advance and send us the screenshot on WhatsApp.</small>${pv=="a"+CFG.advance.methods.indexOf(m)?`<div class="acc">${esc(m.title)}: <b style="display:inline">${esc(m.number)}</b></div>`:""}</div></label>`).join(""):""}
   </div></div>
   <label class="tg"><input type="checkbox" id="fG" ${gift?"checked":""}> Send as a gift to someone else</label>
   <div id="gB" class="frm" ${gift?"":"hidden"}><div class="r2"><label>Their name<input id="gN"></label><label>Their mobile<input id="gP" type="tel" placeholder="03xx xxxxxxx"></label></div><label>Gift message (optional)<input id="gM"></label></div>
   <label>Note for us (optional)<input id="fNt" placeholder="e.g. call after 5pm"></label>
   <p class="err" id="fE" role="alert"></p></form>`;
-  $("cartF").innerHTML=sum+`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" id="toCart">Back</button><button class="btn f" style="flex:1" id="place">Place order</button></div><p style="font-size:12px;color:var(--mut);margin:8px 0 0">We confirm every order on WhatsApp before it ships.</p>`;
+  $("cartF").innerHTML=sum+`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn o" id="toCart">Back</button><button class="btn f" style="flex:1" id="place">Place order</button></div><p style="font-size:12px;color:var(--mut);margin:8px 0 0;text-align:center">No advance payment needed. We confirm on WhatsApp before dispatch.</p>`;
   $("fG").onchange=e=>{gift=e.target.checked;$("gB").hidden=!gift};
   document.querySelectorAll("input[name=pay]").forEach(r=>r.onchange=()=>{saveForm();form.pay=r.value;renderCart()});
  }
 }
 function saveForm(){const v=id=>$(id)?$(id).value.trim():"";if($("fN"))form={...form,n:v("fN"),p:v("fP").replace(/[\s-]/g,""),c:v("fC"),a:v("fA")};store.set("form",form)}
 function place(){saveForm();const v=id=>$(id)?$(id).value.trim():"",gp=v("gP").replace(/[\s-]/g,""),okP=x=>/^(\+?92|0)?3\d{9}$/.test(x);
- let m="";if(form.n.length<2)m="Please enter your name.";else if(!okP(form.p))m="Please enter a valid mobile number, e.g. 0300 1234567.";else if(form.a.length<10)m="Please enter your full address so the rider can find you.";else if(gift&&(v("gN").length<2||!okP(gp)))m="Please add the gift receiver's name and mobile.";
+ let m="";if((form.n||"").length<2)m="Please enter your name.";else if(!okP(form.p||""))m="Please enter a valid mobile number, e.g. 0300 1234567.";else if((form.a||"").length<10)m="Please enter your full address so the rider can find you.";else if(gift&&(v("gN").length<2||!okP(gp)))m="Please add the gift receiver's name and mobile.";
  $("fE").textContent=m;if(m)return;
  const pv=document.querySelector("input[name=pay]:checked").value,adv=pv!="cod",meth=adv?CFG.advance.methods[+pv.slice(1)]:null;
  const ls=lines(),s=sub(),disc=adv?Math.round(s*CFG.advance.discountPct/100):0,del=delOf(s),total=s-disc+del,id="HAL-"+Date.now().toString(36).slice(-6).toUpperCase();
  const t=[`*New order ${id}*`,"",...ls.map(l=>`• ${l.q}× ${l.n}${l.vn?" ("+l.vn+")":""}${l.sku?" [SKU "+l.sku+"]":""}: ${rs(l.unit*l.q)}`),"",`Subtotal: ${rs(s)}`,disc?`Advance discount: -${rs(disc)}`:null,`Delivery: ${del?rs(del):"FREE"}`,`*Total: ${rs(total)}*`,`Payment: ${adv?meth.name+" (advance, I'll send the screenshot)":"Cash on Delivery"}`,"",`Name: ${form.n}`,`Mobile: ${form.p}`,`City: ${form.c}`,`Address: ${form.a}`];
  if(gift)t.push("",`GIFT for: ${v("gN")} (${gp})`,v("gM")?`Message: ${v("gM")}`:null);if(v("fNt"))t.push(`Note: ${v("fNt")}`);
- const msg=t.filter(x=>x!=null).join("\n"),url=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`;
+ const url=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t.filter(x=>x!=null).join("\n"))}`;
  if(CFG.sheetUrl)try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({id,date:new Date().toISOString(),name:form.n,phone:form.p,city:form.c,address:form.a,items:ls.map(l=>`${l.q}x ${l.n}${l.vn?" ("+l.vn+")":""}${l.sku?" ["+l.sku+"]":""}`).join("; "),total,payment:adv?meth.name:"COD",gift:gift?`${v("gN")} ${gp} ${v("gM")}`:"",note:v("fNt")})})}catch(_){}
  orders.unshift({id,d:new Date().toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"}),total,items:ls.map(l=>`${l.q}× ${l.n}`)});store.set("orders",orders.slice(0,20));
  ev("Purchase",{value:total,currency:"PKR"});cart={};store.set("cart2",cart);gift=false;sync();step="done";$("cartT").textContent="Order placed";
- $("cartBd").innerHTML=`<div class="ok"><h3 style="margin:0">Almost done ✅</h3><p style="margin:0">Your order <b>${id}</b> is ready. Tap below to send it to us on WhatsApp, and we'll confirm and dispatch it.</p>${adv?`<p style="margin:0">Pay <b>${rs(total)}</b> to ${esc(meth.name)}: <b>${esc(meth.number)}</b> (${esc(meth.title)}), then send the screenshot in the same chat.</p>`:""}<a class="btn g" href="${url}" target="_blank" rel="noopener">Send order on WhatsApp</a><p style="font-size:13px;margin:0;color:var(--mut)">If WhatsApp doesn't open, message us at +${CFG.whatsapp} with your order number.</p></div>`;
+ $("cartBd").innerHTML=`<div class="ok"><h3 style="margin:0">Almost done! ✅</h3><p style="margin:0">Your order <b>${id}</b> is ready. Tap below to send it to us on WhatsApp, and we'll confirm it and dispatch.</p>${adv?`<p style="margin:0">Pay <b>${rs(total)}</b> to ${esc(meth.name)}: <b>${esc(meth.number)}</b> (${esc(meth.title)}), then send the screenshot in the same chat.</p>`:""}<a class="btn g" href="${url}" target="_blank" rel="noopener">Send order on WhatsApp</a><p style="font-size:13px;margin:0;color:var(--mut)">If WhatsApp doesn't open, message +${CFG.whatsapp} with your order number.</p></div>`;
  $("cartF").innerHTML=`<button class="btn o" style="width:100%" data-close>Continue shopping</button>`;
- try{if(!/claude|usercontent/.test(location.hostname))window.open(url,"_blank")}catch(_){}
+ try{window.open(url,"_blank")}catch(_){}
 }
-function renderOrders(){$("ordsB").innerHTML=orders.length?orders.map(o=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.id)}</b><small>${esc(o.d)} · ${esc(o.items.join(", "))}</small><br><a class="chip" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, what's the status of my order "+o.id+"?")}">Ask status on WhatsApp</a></div><b>${rs(o.total)}</b></div>`).join(""):`<p style="color:var(--mut)">You haven't placed any orders on this phone yet.</p>`}
+function renderOrders(){$("ordsB").innerHTML=orders.length?orders.map(o=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.id)}</b><small>${esc(o.d)} · ${esc(o.items.join(", "))}</small><br><a class="chip" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, what's the status of my order "+o.id+"?")}">Ask status on WhatsApp</a></div><b>${rs(o.total)}</b></div>`).join(""):`<p style="color:var(--mut)">You haven't placed an order on this phone yet. For any order, message us on WhatsApp with your name and number.</p>`}
 function openD(id){document.querySelectorAll(".dr.on").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");$("ov").classList.add("on")}
 function closeAll(){document.querySelectorAll(".dr.on").forEach(d=>d.classList.remove("on"));$("ov").classList.remove("on");if(step=="done")step="cart"}
 function openCart(keep){if(!keep)step="cart";renderCart();openD("cart")}
 $("cartB").onclick=()=>openCart();$("ov").onclick=closeAll;
-$("ordB").onclick=$("ordL").onclick=e=>{e.preventDefault();renderOrders();openD("ords")};
-document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll()});
-document.addEventListener("click",e=>{const t=e.target.closest("[data-m],[data-m2],[data-home],[data-q],[data-close],[data-g],[data-gs],[data-v],[data-pq],#toCo,#toCart,#place");if(!t)return;
- if(t.dataset.m){setM(t.dataset.m,t.classList.contains("m"))}
+[$("ordB"),$("trackL"),$("trackL2")].forEach(b=>b.onclick=e=>{e.preventDefault();renderOrders();openD("ords")});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll();if(!$("pv").hidden&&$("gR")&&(e.key=="ArrowLeft"||e.key=="ArrowRight")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const b=document.querySelector(`[data-gs="${e.key=="ArrowLeft"?-1:1}"]`);b&&b.click()}});
+document.addEventListener("click",e=>{const t=e.target.closest("[data-add],[data-m],[data-m2],[data-b],[data-home],[data-jump],[data-scr],[data-q],[data-close],[data-g],[data-gs],[data-v],[data-pq],#toCo,#toCart,#place");if(!t)return;
+ if(t.dataset.add){e.preventDefault();add(t.dataset.add);if($("cart").classList.contains("on"))renderCart();return}
+ if(t.hasAttribute("data-close"))closeAll();
+ if(t.dataset.m){setM(t.dataset.m,t.classList.contains("mt"))}
  else if(t.dataset.m2){e.preventDefault();go("");setM(t.dataset.m2,true)}
+ else if(t.dataset.b!=null){fB=fB==+t.dataset.b?-1:+t.dataset.b;document.querySelectorAll("[data-b]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.b==fB));renderGrid()}
  else if(t.hasAttribute("data-home")){e.preventDefault();go("");scrollTo(0,0)}
+ else if(t.dataset.jump){e.preventDefault();if(!$("pv").hidden)go("");setTimeout(()=>$(t.dataset.jump).scrollIntoView({behavior:"smooth"}),0)}
+ else if(t.dataset.scr){const r=$(t.dataset.scr);r.scrollBy({left:r.clientWidth*.8*t.dataset.d,behavior:"smooth"})}
  else if(t.dataset.q){setQ(t.dataset.q,(cart[t.dataset.q]||0)+ +t.dataset.d)}
  else if(t.dataset.g!=null){const g=$("gR");g.scrollTo({left:g.clientWidth*t.dataset.g,behavior:"smooth"})}
  else if(t.dataset.gs){const g=$("gR"),n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth);g.scrollTo({left:g.clientWidth*((i+ +t.dataset.gs+n)%n),behavior:"smooth"})}
  else if(t.dataset.v!=null){curV=+t.dataset.v;document.querySelectorAll("#pV [data-v]").forEach(b=>b.setAttribute("aria-pressed",b==t));$("pvW")._sync()}
  else if(t.dataset.pq){curQ=Math.max(1,curQ+ +t.dataset.pq);$("pvW")._sync()}
- else if(t.hasAttribute("data-close"))closeAll();
  else if(t.id=="toCo"){step="form";renderCart();ev("InitiateCheckout",{value:sub(),currency:"PKR"})}
  else if(t.id=="toCart"){saveForm();step="cart";renderCart()}
  else if(t.id=="place")place();
 });
-document.addEventListener("keydown",e=>{if(!$("pv").hidden&&$("gR")&&(e.key=="ArrowLeft"||e.key=="ArrowRight")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const b=document.querySelector(`[data-gs="${e.key=="ArrowLeft"?-1:1}"]`);b&&b.click()}});
 load();
 }
 </script>

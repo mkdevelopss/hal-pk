@@ -178,6 +178,8 @@ def main():
              "images": imgs, "cost": d["cost"], "price": old.get("price") or sell(d["cost"]), "compare": old.get("compare", 0),
              "sku": f'MKZ-{d["pid"]}', "variants": old.get("variants", []), "masla": old.get("masla", []),
              "video": old.get("video") or d["video"], "featured": old.get("featured", False), "source": u}
+        for k in ("name", "tag", "hl", "specs", "box", "hidden"):
+            if k in old: p[k] = old[k]
         if pid in by: P[P.index(by[pid])] = p
         else: P.append(p)
         by[pid] = p; ok += 1

@@ -96,6 +96,13 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border
 <div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn o" value="cancel" formnovalidate>Cancel</button><button class="btn f" value="ok">Add</button></div></form></dialog>
 </section>
 
+<section data-tab="marketing" hidden>
+<style>.mk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.mk img{width:110px;height:110px;object-fit:cover;border-radius:14px}.mk pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:10px;font:13px/1.5 Inter,sans-serif;margin:6px 0;max-height:none}.mk .b{display:flex;gap:6px;flex-wrap:wrap}@media(max-width:560px){.mk{grid-template-columns:1fr}.mk img{width:100%;height:auto;aspect-ratio:1}}</style>
+<div class="card"><h2>Get your first customers (free)</h2>
+<ol style="margin:0;padding-left:20px;line-height:1.7"><li><b>Today:</b> post 3 products on your WhatsApp Status and in 3 family or friends groups. Use the captions below.</li><li><b>Every day:</b> post 1 product as a Reel/TikTok/Short. Film yourself using it, or use the product video. Say the price and "Cash on Delivery" in the first 3 seconds.</li><li><b>Facebook groups:</b> search "Lahore buy and sell", "Online shopping Pakistan" and your area's name, join 10 groups, and post 1 product a day in each (follow each group's rules).</li><li><b>Ask every buyer</b> for a voice note or photo review, then post it on your Status. Real reviews sell more than any ad.</li><li><b>Paid ads only after your first 5–10 orders.</b> Start at Rs 500/day on your best-selling product's video, as a "Click to WhatsApp" or "Sales" ad.</li></ol>
+<div class="g2" style="margin-top:12px"><label>Caption language<select id="mkL"><option value="ur">Roman Urdu</option><option value="en">English</option></select></label><label>Your store link<input id="mkU"></label></div></div>
+<div class="card"><h3>Ready-to-post captions</h3><div id="mkList"></div></div>
+</section>
 <section data-tab="settings" hidden>
 <div class="card"><h2>Store settings</h2><div class="g2" id="setG"></div></div>
 <div class="card"><h3>Advance payment (no gateway needed)</h3><p class="mut" style="margin-top:0">Customers pay by JazzCash, Easypaisa or bank/Raast and send you the screenshot on WhatsApp. Cash on delivery always stays available.</p>
@@ -133,9 +140,9 @@ const $=s=>document.getElementById(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem("haladm_"+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem("haladm_"+k,JSON.stringify(v))}catch(_){}}};
 let P=[],C={},imp=[],dirty=false;
-const TABS=[["import","Import"],["products","Products"],["settings","Settings"],["orders","Orders"],["publish","Publish"]];
+const TABS=[["import","Import"],["products","Products"],["marketing","Get customers"],["settings","Settings"],["orders","Orders"],["publish","Publish"]];
 $("tabs").innerHTML=TABS.map(([k,n],i)=>`<button role="tab" data-t="${k}" aria-selected="${!i}">${n}</button>`).join("");
-function tab(k){document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==k));document.querySelectorAll("section[data-tab]").forEach(s=>s.hidden=s.dataset.tab!=k);if(k=="products")renderP();if(k=="settings")renderS()}
+function tab(k){document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==k));document.querySelectorAll("section[data-tab]").forEach(s=>s.hidden=s.dataset.tab!=k);if(k=="products")renderP();if(k=="settings")renderS();if(k=="marketing")renderMk()}
 $("tabs").onclick=e=>{const b=e.target.closest("[data-t]");b&&tab(b.dataset.t)};
 const mark=()=>{dirty=true;$("dirty").hidden=false;ls.set("draftP",P);ls.set("draftC",C)};
 
@@ -253,6 +260,14 @@ $("lkGo").onclick=async()=>{const g=ls.get("gh",{});const links=$("lk").value.sp
  $("lkMsg").textContent="Starting…";try{await put(g,"import.txt","# added from admin "+new Date().toISOString()+"\n"+links.join("\n")+"\n");
  localStorage.removeItem("haladm_draftP");$("lkMsg").textContent=`Import started for ${links.length} link(s). In about 2 minutes, reload this page and the store.`;$("lkRuns").href=`https://github.com/${g.o}/${g.r}/actions`}catch(e){$("lkMsg").textContent=e.message}};
 {const g=ls.get("gh",{});if(g.o&&g.r)$("lkRuns").href=`https://github.com/${g.o}/${g.r}/actions`}
+
+function cap(p,u){const n=p.name||p.title,link=u+"#p-"+encodeURIComponent(p.id),hl=(p.hl||[]).slice(0,3),pr="Rs "+Number(p.price).toLocaleString("en-PK"),wa=C.whatsapp;
+ return $("mkL").value=="ur"?`${n} 🔥\n${p.tag||""}\n\n${hl.map(h=>"✅ "+h).join("\n")}\n\n💰 Sirf ${pr}\n🚚 Cash on Delivery: poore Pakistan mein\n🔁 7 din replacement agar kharab nikle\n\nOrder karein 👉 ${link}\nYa WhatsApp karein: +${wa}`
+ :`${n} 🔥\n${p.tag||""}\n\n${hl.map(h=>"✅ "+h).join("\n")}\n\n💰 Only ${pr}\n🚚 Cash on Delivery all over Pakistan\n🔁 7-day replacement if faulty\n\nOrder here 👉 ${link}\nOr WhatsApp: +${wa}`}
+function renderMk(){const u=$("mkU").value.trim()||new URL("./",location.href).href;
+ $("mkList").innerHTML=P.filter(p=>!p.hidden).map((p,i)=>{const t=cap(p,u),link=u+"#p-"+encodeURIComponent(p.id);return `<div class="mk"><img src="${esc((p.images||[])[0]||"")}" alt=""><div><b>${esc(p.name||p.title)}</b><pre id="cp${i}">${esc(t)}</pre><div class="b"><button class="btn s f" data-cp="${i}">Copy caption</button><a class="btn s o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Share on WhatsApp</a><a class="btn s o" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}">Share on Facebook</a><a class="btn s o" href="${esc((p.images||[])[0]||"")}" download>Save photo</a></div></div></div>`}).join("")}
+$("mkL").onchange=renderMk;$("mkU").oninput=renderMk;
+$("mkList").addEventListener("click",async e=>{const b=e.target.closest("[data-cp]");if(!b)return;const t=$("cp"+b.dataset.cp).textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copied ✓"}catch(_){const r=document.createRange();r.selectNodeContents($("cp"+b.dataset.cp));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Selected: copy it"}});
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 boot();
 }

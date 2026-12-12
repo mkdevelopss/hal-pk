@@ -12,10 +12,21 @@
   "compare": 0,
   "sku": "MKZ-790085",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "ls",
+   "rd"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/rechargeable-emergency-light-5/790085"
+  "source": "https://www.markaz.app/shop/product/rechargeable-emergency-light-5/790085",
+  "name": "COB Rechargeable Keychain Work Light",
+  "tag": "Pocket-size bright light for load-shedding, bikes and camping",
+  "hl": [
+   "Very bright COB light in a keychain size",
+   "Type-C charging, so no batteries to buy",
+   "Clip it to your keys, bag or bike",
+   "A handy torch for every light cut"
+  ]
  },
  {
   "id": "rechargeable-table-lamp-790495",
@@ -33,10 +44,21 @@
   "compare": 0,
   "sku": "MKZ-790495",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "gf",
+   "ls"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/rechargeable-table-lamp/790495"
+  "source": "https://www.markaz.app/shop/product/rechargeable-table-lamp/790495",
+  "name": "Crystal Touch Table Lamp, RGB + Remote",
+  "tag": "A crystal lamp that changes the whole mood of a room",
+  "hl": [
+   "Many RGB colours plus gradient modes (per supplier photos)",
+   "Touch control and remote included",
+   "Rechargeable, so it works without a wire",
+   "A gift that looks expensive"
+  ]
  },
  {
   "id": "solar-sensor-lamp-790503",
@@ -54,10 +76,21 @@
   "compare": 0,
   "sku": "MKZ-790503",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "ls",
+   "kt"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/solar-sensor-lamp/790503"
+  "source": "https://www.markaz.app/shop/product/solar-sensor-lamp/790503",
+  "name": "Solar Motion-Sensor Wall Lamp",
+  "tag": "Free light for gates, porches and walls: no wiring, no bill",
+  "hl": [
+   "Charges from sunlight during the day",
+   "Lights up when someone walks past (motion + light sensor)",
+   "3 lighting modes (per supplier)",
+   "Waterproof IP65 for outdoor walls"
+  ]
  },
  {
   "id": "rechargeable-led-headlamp-with-motion-sensor-790994",
@@ -76,21 +109,32 @@
   "compare": 0,
   "sku": "MKZ-790994",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "ls",
+   "rd"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/rechargeable-led-headlamp-with-motion-sensor/790994"
+  "source": "https://www.markaz.app/shop/product/rechargeable-led-headlamp-with-motion-sensor/790994",
+  "name": "Rechargeable LED Headlamp with Motion Sensor",
+  "tag": "Hands-free light for bikes, repairs and camping",
+  "hl": [
+   "Keeps both hands free",
+   "Wave your hand to switch it on or off",
+   "Rechargeable, so no batteries to buy",
+   "Adjustable head strap"
+  ]
  },
  {
   "id": "usb-rechargeable-portable-fan-for-home-office-100000153",
   "title": "USB Rechargeable Portable Fan for Home Office",
   "desc": "<p>Product Code: RN00153</p>",
   "images": [
+   "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-5.webp",
    "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-1.webp",
    "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-2.webp",
    "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-3.webp",
    "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-4.webp",
-   "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-5.webp",
    "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-6.webp"
   ],
   "cost": 3513.0,
@@ -98,10 +142,21 @@
   "compare": 0,
   "sku": "MKZ-100000153",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "ls",
+   "kt"
+  ],
   "video": "https://static.markaz.app/appContentVideos/789042007293/video_1.mp4",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/usb-rechargeable-portable-fan-for-home-office/100000153"
+  "source": "https://www.markaz.app/shop/product/usb-rechargeable-portable-fan-for-home-office/100000153",
+  "name": "Desk Fan with RGB Light, USB Rechargeable",
+  "tag": "A quiet fan with a light ring for your desk or bedside",
+  "hl": [
+   "3 fan speeds (per supplier)",
+   "5 light modes with an RGB ring",
+   "Quiet, so it won't disturb sleep",
+   "USB rechargeable for light cuts"
+  ]
  },
  {
   "id": "motion-sensor-light-socket-automatic-bulb-holder-for-home-788609",
@@ -120,10 +175,21 @@
   "compare": 0,
   "sku": "MKZ-788609",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "kt",
+   "ls"
+  ],
   "video": "https://static.markaz.app/pakistan/products/1787-197-MZ1787200104ZZJJTS-788609001-product-2.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/motion-sensor-light-socket-automatic-bulb-holder-for-home/788609"
+  "source": "https://www.markaz.app/shop/product/motion-sensor-light-socket-automatic-bulb-holder-for-home/788609",
+  "name": "Motion Sensor Bulb Holder (Auto ON/OFF)",
+  "tag": "Lights turn on when you walk in and off when you leave",
+  "hl": [
+   "Detects movement and switches the bulb on automatically",
+   "Turns off by itself and saves electricity",
+   "Fits a normal bulb socket, with no rewiring",
+   "For stairs, gates, garages and corridors"
+  ]
  },
  {
   "id": "rechargeable-led-torch-light-782460",
@@ -138,10 +204,20 @@
   "compare": 0,
   "sku": "MKZ-782460",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "ls",
+   "rd"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/rechargeable-led-torch-light/782460"
+  "source": "https://www.markaz.app/shop/product/rechargeable-led-torch-light/782460",
+  "name": "Rechargeable Pen Torch Light",
+  "tag": "A slim torch that fits any pocket",
+  "hl": [
+   "Pen-size and lightweight",
+   "Type-C rechargeable",
+   "Keep one in your bag, car or drawer"
+  ]
  },
  {
   "id": "a9-mini-camera-790501",
@@ -160,10 +236,21 @@
   "compare": 0,
   "sku": "MKZ-790501",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "kt",
+   "gf"
+  ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/a9-mini-camera/790501"
+  "source": "https://www.markaz.app/shop/product/a9-mini-camera/790501",
+  "name": "A9 Mini WiFi Security Camera",
+  "tag": "Watch your home, shop or baby live on your phone",
+  "hl": [
+   "Live view on your phone over WiFi",
+   "Tiny body that you can place almost anywhere",
+   "Mount or stand options (per supplier photos)",
+   "Good for shops, homes and offices"
+  ]
  },
  {
   "id": "a31-transparent-charging-case-tws-earbuds-with-digital-led-786885",
@@ -180,10 +267,20 @@
   "compare": 0,
   "sku": "MKZ-786885",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "ph",
+   "gf"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/a31-transparent-charging-case-tws-earbuds-with-digital-led/786885"
+  "source": "https://www.markaz.app/shop/product/a31-transparent-charging-case-tws-earbuds-with-digital-led/786885",
+  "name": "A31 Wireless Earbuds with Digital Display",
+  "tag": "Clear calls and music, with a battery % display on the case",
+  "hl": [
+   "Transparent case with a digital LED battery display",
+   "Wireless Bluetooth connection",
+   "Comfortable fit for daily use, the gym and travel"
+  ]
  },
  {
   "id": "3-axis-adjustable-magnetic-suction-cup-phone-holder-787324",
@@ -202,10 +299,21 @@
   "compare": 0,
   "sku": "MKZ-787324",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "ph",
+   "rd"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/3-axis-adjustable-magnetic-suction-cup-phone-holder/787324"
+  "source": "https://www.markaz.app/shop/product/3-axis-adjustable-magnetic-suction-cup-phone-holder/787324",
+  "name": "Magnetic Suction Phone Holder, 3-Axis",
+  "tag": "Hands-free phone viewing on any smooth surface",
+  "hl": [
+   "Strong magnet holds the phone",
+   "Rotates on 3 axes for any angle",
+   "Suction base for desks, tables and car dashboards",
+   "Folds flat when not in use"
+  ]
  },
  {
   "id": "handheld-led-uv-money-detector-fake-currency-note-checker-789745",
@@ -221,10 +329,19 @@
   "compare": 0,
   "sku": "MKZ-789745",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "kt"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/handheld-led-uv-money-detector-fake-currency-note-checker/789745"
+  "source": "https://www.markaz.app/shop/product/handheld-led-uv-money-detector-fake-currency-note-checker/789745",
+  "name": "UV Fake Note Checker + LED Torch",
+  "tag": "Check notes in a second, with a white torch built in",
+  "hl": [
+   "UV light shows security threads and watermarks",
+   "White LED torch for everyday use",
+   "Small enough for a shop counter or pocket"
+  ]
  },
  {
   "id": "led-frame-most-trending-size7x10-788287",
@@ -240,10 +357,19 @@
   "compare": 0,
   "sku": "MKZ-788287",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "gf"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/led-frame-most-trending-size7x10/788287"
+  "source": "https://www.markaz.app/shop/product/led-frame-most-trending-size7x10/788287",
+  "name": "LED Photo Frame 7×10\" (Gift)",
+  "tag": "Put your favourite photo in a glowing frame",
+  "hl": [
+   "LED light border that makes the photo glow",
+   "7×10 inch size, ready for a shelf or wall",
+   "A great gift for birthdays and anniversaries"
+  ]
  },
  {
   "id": "smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382",
@@ -262,10 +388,21 @@
   "compare": 0,
   "sku": "MKZ-790382",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "hl",
+   "gf"
+  ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas/790382"
+  "source": "https://www.markaz.app/shop/product/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas/790382",
+  "name": "Mini Massage Gun JY-760 (4 Heads)",
+  "tag": "Deep muscle relief for your back, legs and neck",
+  "hl": [
+   "4 replaceable massage heads",
+   "Deep-tissue massage after the gym or a long day",
+   "1200 mAh rechargeable battery (supplier spec)",
+   "450 g and compact, so it travels well"
+  ]
  },
  {
   "id": "heavy-duty-5-1-latest-edition-neck-face-lift-massager-789092",
@@ -283,10 +420,20 @@
   "compare": 0,
   "sku": "MKZ-789092",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "hl",
+   "gf"
+  ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/heavy-duty-5-1-latest-edition-neck-face-lift-massager/789092"
+  "source": "https://www.markaz.app/shop/product/heavy-duty-5-1-latest-edition-neck-face-lift-massager/789092",
+  "name": "4-in-1 Neck & Face Massager",
+  "tag": "An easy neck and face care routine at home",
+  "hl": [
+   "4 modes per supplier: LED, EMS, cleaning and warm",
+   "Cordless and rechargeable",
+   "Compact and travel-friendly"
+  ]
  },
  {
   "id": "scalp-massager-785148",
@@ -302,10 +449,20 @@
   "compare": 0,
   "sku": "MKZ-785148",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "hl",
+   "gf"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/scalp-massager/785148"
+  "source": "https://www.markaz.app/shop/product/scalp-massager/785148",
+  "name": "Electric Scalp Massager",
+  "tag": "Relaxes your head after long study or work days",
+  "hl": [
+   "Rechargeable and cordless",
+   "One-touch control",
+   "A relaxing gift for parents"
+  ]
  },
  {
   "id": "wooden-foot-massage-roller-for-relaxation-788037",
@@ -319,30 +476,47 @@
   "compare": 0,
   "sku": "MKZ-788037",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "hl"
+  ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/wooden-foot-massage-roller-for-relaxation/788037"
+  "source": "https://www.markaz.app/shop/product/wooden-foot-massage-roller-for-relaxation/788037",
+  "name": "Wooden Foot Massage Roller",
+  "tag": "Roll away tired feet after a long day",
+  "hl": [
+   "No battery and no charging",
+   "Use it under a desk or sofa",
+   "Simple, sturdy roller design"
+  ]
  },
  {
   "id": "colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173",
   "title": "Colorful Photon Led Beauty Mask Red Light Facial Mask Device Phototherapy Beauty Salon Mask Skin Rejuvenation Mask Beauty Device",
   "desc": "<p>Product Code: RN00173</p>",
   "images": [
+   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-5.webp",
    "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-1.webp",
-   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-2.webp",
-   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-3.webp",
-   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-4.webp",
-   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-5.webp"
+   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-2.webp"
   ],
   "cost": 3611.0,
   "price": 4899,
   "compare": 0,
   "sku": "MKZ-100000173",
   "variants": [],
-  "masla": [],
+  "masla": [
+   "hl",
+   "gf"
+  ],
   "video": "https://static.markaz.app/appContentVideos/647927888137/video_1.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/colorful-photon-led-beauty-mask-red-light-facial-mask-device-phototherapy-beauty-salon-mask-skin-rejuvenation-mask-beauty-device/100000173"
+  "source": "https://www.markaz.app/shop/product/colorful-photon-led-beauty-mask-red-light-facial-mask-device-phototherapy-beauty-salon-mask-skin-rejuvenation-mask-beauty-device/100000173",
+  "name": "7-Colour LED Face Mask",
+  "tag": "LED light colours for your home skin-care routine",
+  "hl": [
+   "Several LED colour modes (per supplier)",
+   "Wear it at home while you relax",
+   "Gift-ready box"
+  ]
  }
 ]
