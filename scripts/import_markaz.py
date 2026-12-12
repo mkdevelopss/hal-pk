@@ -79,13 +79,21 @@ def scrape(url):
     if nd:
         try: walk(json.loads(nd.group(1)), strings)
         except Exception: pass
-    blob = "\n".join(strings) + "\n" + doc.replace("\\/", "/").replace("\\u002F", "/")
+    page = doc.replace("\\/", "/").replace("\\u002F", "/")
+    cut = re.search(r"(related products|similar products|you may also like|more from|customers also|recommended for you|people also)", page, re.I)
+    if cut: page = page[:cut.start()]
+    blob = page
     host = urlparse(og).netloc if og else ""
     for u in IMG_RE.findall(blob):
         if any(b in u.lower() for b in ("logo", "icon", "favicon", "sprite", "placeholder", "avatar", "banner", "app-store", "play-store")): continue
         if host and urlparse(u).netloc != host and "product" not in u.lower(): continue
         imgs.append(u)
     vids = [v for v in VID_RE.findall(blob)]
+    # prefer photos stored next to the main (og) photo: other products' photos live elsewhere
+    if og:
+        base = og.rsplit("/", 1)[0]
+        near = [u for u in imgs if u and str(u).startswith(base)]
+        if len(near) >= 2: imgs = near
     seen, uniq = set(), []
     for u in imgs:
         if not u: continue
@@ -122,6 +130,32 @@ def expand(url):
     lim = int(os.environ.get("LIST_LIMIT", "24"))
     return [urljoin(url, l) for l in links[:lim]]
 
+def ahash(path):
+    im = Image.open(path).convert("L").resize((12, 12))
+    px = list(im.tobytes()); avg = sum(px) / len(px)
+    return int("".join("1" if v > avg else "0" for v in px), 2)
+
+def dedupe(P):
+    """Drop repeated photos inside a product, and photos that belong to another product
+    (kept where they appear earliest in that product's gallery)."""
+    seen = {}
+    for p in P:
+        for i, path in enumerate(p.get("images", [])):
+            if not path.startswith("img/p/") or not os.path.exists(path): continue
+            h = ahash(path)
+            match = next((k for k in seen if bin(k ^ h).count("1") <= 10), None)
+            if match is None: seen[h] = (p["id"], i, path); continue
+            pid, j, keep = seen[match]
+            if pid == p["id"] or j <= i: drop = path
+            else: drop = keep; seen[match] = (p["id"], i, path)
+            for q in P:
+                if drop in q["images"] and len(q["images"]) > 1: q["images"].remove(drop)
+    removed = 0
+    used = {u for p in P for u in p["images"]}
+    for f in os.listdir("img/p"):
+        if f"img/p/{f}" not in used: os.remove(f"img/p/{f}"); removed += 1
+    print(f"Removed {removed} duplicate or unrelated photos.")
+
 def main():
     raw = [l.strip() for l in open("import.txt") if l.strip() and not l.startswith("#")]
     urls = []
@@ -148,6 +182,7 @@ def main():
         else: P.append(p)
         by[pid] = p; ok += 1
         print(f'  ✓ {d["title"]} · cost {d["cost"]} → sell {p["price"]} · {len(imgs)} photos{" · video" if p["video"] else ""}')
+    dedupe(P)
     json.dump(P, open("products.json", "w"), ensure_ascii=False, indent=1)
     print(f"Imported {ok} of {len(urls)} links. Catalogue now has {len(P)} products.")
     if ok == 0: sys.exit(1)
