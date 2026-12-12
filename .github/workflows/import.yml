@@ -2,8 +2,13 @@ name: Import Markaz products
 on:
   push:
     paths: ["import.txt"]
+  schedule:
+    - cron: "17 22 * * *"   # daily price & stock sync, ~3:17 AM Pakistan time
   workflow_dispatch:
     inputs:
+      mode:
+        description: "import or sync"
+        default: "import"
       markup:
         description: "Markup on Markaz price (0.35 = 35%)"
         default: "0.35"
@@ -20,12 +25,13 @@ jobs:
       - run: pip install requests pillow
       - run: python scripts/import_markaz.py
         env:
+          MODE: ${{ github.event_name == 'schedule' && 'sync' || github.event.inputs.mode || 'import' }}
           MARKUP: ${{ github.event.inputs.markup || '0.35' }}
       - name: Commit
         run: |
           git config user.name "hal-import-bot"
           git config user.email "actions@users.noreply.github.com"
           git add products.json img/p
-          git diff --cached --quiet || git commit -m "Import products from Markaz"
+          git diff --cached --quiet || git commit -m "Update products from Markaz"
           git pull --rebase
           git push

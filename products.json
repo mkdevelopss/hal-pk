@@ -26,7 +26,8 @@
    "Type-C charging, so no batteries to buy",
    "Clip it to your keys, bag or bike",
    "A handy torch for every light cut"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "rechargeable-table-lamp-790495",
@@ -58,7 +59,8 @@
    "Touch control and remote included",
    "Rechargeable, so it works without a wire",
    "A gift that looks expensive"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "solar-sensor-lamp-790503",
@@ -90,7 +92,8 @@
    "Lights up when someone walks past (motion + light sensor)",
    "3 lighting modes (per supplier)",
    "Waterproof IP65 for outdoor walls"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "rechargeable-led-headlamp-with-motion-sensor-790994",
@@ -123,7 +126,8 @@
    "Wave your hand to switch it on or off",
    "Rechargeable, so no batteries to buy",
    "Adjustable head strap"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "usb-rechargeable-portable-fan-for-home-office-100000153",
@@ -156,7 +160,8 @@
    "5 light modes with an RGB ring",
    "Quiet, so it won't disturb sleep",
    "USB rechargeable for light cuts"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "motion-sensor-light-socket-automatic-bulb-holder-for-home-788609",
@@ -189,7 +194,8 @@
    "Turns off by itself and saves electricity",
    "Fits a normal bulb socket, with no rewiring",
    "For stairs, gates, garages and corridors"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "rechargeable-led-torch-light-782460",
@@ -217,7 +223,8 @@
    "Pen-size and lightweight",
    "Type-C rechargeable",
    "Keep one in your bag, car or drawer"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "a9-mini-camera-790501",
@@ -250,7 +257,8 @@
    "Tiny body that you can place almost anywhere",
    "Mount or stand options (per supplier photos)",
    "Good for shops, homes and offices"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "a31-transparent-charging-case-tws-earbuds-with-digital-led-786885",
@@ -280,7 +288,8 @@
    "Transparent case with a digital LED battery display",
    "Wireless Bluetooth connection",
    "Comfortable fit for daily use, the gym and travel"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "3-axis-adjustable-magnetic-suction-cup-phone-holder-787324",
@@ -313,7 +322,8 @@
    "Rotates on 3 axes for any angle",
    "Suction base for desks, tables and car dashboards",
    "Folds flat when not in use"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "handheld-led-uv-money-detector-fake-currency-note-checker-789745",
@@ -341,7 +351,8 @@
    "UV light shows security threads and watermarks",
    "White LED torch for everyday use",
    "Small enough for a shop counter or pocket"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "led-frame-most-trending-size7x10-788287",
@@ -369,7 +380,8 @@
    "LED light border that makes the photo glow",
    "7×10 inch size, ready for a shelf or wall",
    "A great gift for birthdays and anniversaries"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382",
@@ -402,7 +414,8 @@
    "Deep-tissue massage after the gym or a long day",
    "1200 mAh rechargeable battery (supplier spec)",
    "450 g and compact, so it travels well"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "heavy-duty-5-1-latest-edition-neck-face-lift-massager-789092",
@@ -433,7 +446,8 @@
    "4 modes per supplier: LED, EMS, cleaning and warm",
    "Cordless and rechargeable",
    "Compact and travel-friendly"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "scalp-massager-785148",
@@ -462,7 +476,8 @@
    "Rechargeable and cordless",
    "One-touch control",
    "A relaxing gift for parents"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "wooden-foot-massage-roller-for-relaxation-788037",
@@ -488,7 +503,8 @@
    "No battery and no charging",
    "Use it under a desk or sofa",
    "Simple, sturdy roller design"
-  ]
+  ],
+  "autoPrice": true
  },
  {
   "id": "colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173",
@@ -517,6 +533,7 @@
    "Several LED colour modes (per supplier)",
    "Wear it at home while you relax",
    "Gift-ready box"
-  ]
+  ],
+  "autoPrice": true
  }
 ]
