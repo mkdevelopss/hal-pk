@@ -1,0 +1,155 @@
+"""Import real products from Markaz product/listing links into products.json + img/p/.
+Reads links from import.txt (one per line). Runs in GitHub Actions."""
+import json, os, re, sys, html, io, math, time
+from urllib.parse import urljoin, urlparse
+import requests
+from PIL import Image
+
+MARKUP = float(os.environ.get("MARKUP", "0.35"))
+MAX_IMG = 6
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36",
+      "Accept-Language": "en-US,en;q=0.9"}
+S = requests.Session(); S.headers.update(UA)
+IMG_RE = re.compile(r'https?://[^\s"\'<>\\]+?\.(?:jpe?g|png|webp)(?:\?[^\s"\'<>\\]*)?', re.I)
+VID_RE = re.compile(r'https?://[^\s"\'<>\\]+?\.(?:mp4|m3u8)(?:\?[^\s"\'<>\\]*)?', re.I)
+
+def get(u):
+    for i in range(3):
+        try:
+            r = S.get(u, timeout=30)
+            if r.status_code == 200: return r
+            print("  HTTP", r.status_code, u)
+        except Exception as e: print("  err", e)
+        time.sleep(2)
+    return None
+
+def walk(o, out):
+    if isinstance(o, dict):
+        for v in o.values(): walk(v, out)
+    elif isinstance(o, list):
+        for v in o: walk(v, out)
+    elif isinstance(o, str): out.append(o)
+
+def ldjson(doc):
+    for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', doc, re.S):
+        try: d = json.loads(m.group(1).strip())
+        except Exception: continue
+        for x in (d if isinstance(d, list) else d.get("@graph", [d]) if isinstance(d, dict) else []):
+            if isinstance(x, dict) and "Product" in str(x.get("@type")): return x
+    return {}
+
+def meta(doc, prop):
+    m = re.search(r'<meta[^>]+(?:property|name)=["\']%s["\'][^>]+content=["\']([^"\']*)' % re.escape(prop), doc, re.I) or \
+        re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+(?:property|name)=["\']%s["\']' % re.escape(prop), doc, re.I)
+    return html.unescape(m.group(1)) if m else ""
+
+def num(x):
+    try: return float(re.sub(r"[^\d.]", "", str(x)))
+    except Exception: return 0.0
+
+def sell(cost):
+    if not cost: return 0
+    return max(99, math.ceil((cost * (1 + MARKUP) + 1) / 100) * 100 - 1)
+
+def scrape(url):
+    r = get(url)
+    if not r: return None
+    doc = r.text
+    ld = ldjson(doc)
+    pid = (re.search(r'/(\d{5,})/?$', urlparse(url).path) or re.search(r'(\d{5,})', url))
+    pid = pid.group(1) if pid else str(abs(hash(url)) % 10**8)
+    slug = urlparse(url).path.rstrip("/").split("/")[-2] if pid else "product"
+    title = ld.get("name") or meta(doc, "og:title") or (re.search(r"<title>(.*?)</title>", doc, re.S) or [None, ""])[1]
+    title = html.unescape(re.sub(r"\s*[|\-–]\s*Markaz.*$", "", str(title))).strip()
+    desc = ld.get("description") or meta(doc, "og:description") or meta(doc, "description")
+    offers = ld.get("offers") or {}
+    if isinstance(offers, list): offers = offers[0] if offers else {}
+    cost = num(offers.get("price") or offers.get("lowPrice") or meta(doc, "product:price:amount"))
+    if not cost:
+        m = re.search(r'(?:Rs\.?|PKR)\s*([\d,]{3,7})', doc)
+        cost = num(m.group(1)) if m else 0
+    imgs = []
+    li = ld.get("image")
+    for x in (li if isinstance(li, list) else [li] if li else []):
+        imgs.append(x.get("url") if isinstance(x, dict) else x)
+    og = meta(doc, "og:image")
+    if og: imgs.append(og)
+    strings = []
+    nd = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', doc, re.S)
+    if nd:
+        try: walk(json.loads(nd.group(1)), strings)
+        except Exception: pass
+    blob = "\n".join(strings) + "\n" + doc.replace("\\/", "/").replace("\\u002F", "/")
+    host = urlparse(og).netloc if og else ""
+    for u in IMG_RE.findall(blob):
+        if any(b in u.lower() for b in ("logo", "icon", "favicon", "sprite", "placeholder", "avatar", "banner", "app-store", "play-store")): continue
+        if host and urlparse(u).netloc != host and "product" not in u.lower(): continue
+        imgs.append(u)
+    vids = [v for v in VID_RE.findall(blob)]
+    seen, uniq = set(), []
+    for u in imgs:
+        if not u: continue
+        u = urljoin(url, html.unescape(u))
+        key = re.sub(r"[?#].*$", "", u)
+        key = re.sub(r"(_|-)?\d{2,4}x\d{2,4}", "", key)
+        if key in seen: continue
+        seen.add(key); uniq.append(u)
+    return {"pid": pid, "slug": slug, "title": title, "desc": desc, "cost": cost, "imgs": uniq, "video": vids[0] if vids else "", "url": url}
+
+def save_imgs(pid, urls):
+    out = []
+    os.makedirs("img/p", exist_ok=True)
+    for u in urls:
+        if len(out) >= MAX_IMG: break
+        r = get(u)
+        if not r: continue
+        try:
+            im = Image.open(io.BytesIO(r.content))
+            if min(im.size) < 250: continue
+            im = im.convert("RGB"); im.thumbnail((1000, 1000))
+            path = f"img/p/{pid}-{len(out)+1}.webp"
+            im.save(path, "WEBP", quality=80, method=4)
+            out.append(path)
+        except Exception as e: print("  bad image", u, e)
+    return out
+
+def expand(url):
+    if "/shop/product/" in url: return [url]
+    r = get(url)
+    if not r: return []
+    links = sorted(set(re.findall(r'href=["\'](/shop/product/[^"\']+)', r.text)), key=lambda x: x)
+    print(f"  listing {url}: {len(links)} products")
+    lim = int(os.environ.get("LIST_LIMIT", "24"))
+    return [urljoin(url, l) for l in links[:lim]]
+
+def main():
+    raw = [l.strip() for l in open("import.txt") if l.strip() and not l.startswith("#")]
+    urls = []
+    for u in raw: urls += expand(u)
+    P = json.load(open("products.json")) if os.path.exists("products.json") else []
+    P = [p for p in P if not p.get("demo")]
+    by = {p["id"]: p for p in P}
+    ok = 0
+    for u in dict.fromkeys(urls):
+        print("•", u)
+        d = scrape(u)
+        if not d or not d["title"]:
+            print("  skipped: no product data"); continue
+        pid = f'{d["slug"][:60]}-{d["pid"]}'
+        imgs = save_imgs(pid, d["imgs"])
+        if not imgs:
+            print("  skipped: no usable photos"); continue
+        old = by.get(pid, {})
+        p = {"id": pid, "title": d["title"], "desc": "".join(f"<p>{html.escape(x.strip())}</p>" for x in re.split(r"\n+", d["desc"] or "") if x.strip()),
+             "images": imgs, "cost": d["cost"], "price": old.get("price") or sell(d["cost"]), "compare": old.get("compare", 0),
+             "sku": f'MKZ-{d["pid"]}', "variants": old.get("variants", []), "masla": old.get("masla", []),
+             "video": old.get("video") or d["video"], "featured": old.get("featured", False), "source": u}
+        if pid in by: P[P.index(by[pid])] = p
+        else: P.append(p)
+        by[pid] = p; ok += 1
+        print(f'  ✓ {d["title"]} · cost {d["cost"]} → sell {p["price"]} · {len(imgs)} photos{" · video" if p["video"] else ""}')
+    json.dump(P, open("products.json", "w"), ensure_ascii=False, indent=1)
+    print(f"Imported {ok} of {len(urls)} links. Catalogue now has {len(P)} products.")
+    if ok == 0: sys.exit(1)
+
+if __name__ == "__main__": main()

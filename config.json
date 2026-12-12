@@ -1,0 +1,30 @@
+{
+ "store": "Hal.pk",
+ "tagline": "Har masle ka hal.",
+ "whatsapp": "923239949645",
+ "freeOver": 2400,
+ "delivery": 199,
+ "advance": {
+  "enabled": true,
+  "discountPct": 5,
+  "methods": [
+   {
+    "name": "JazzCash",
+    "title": "Account name",
+    "number": "03XX XXXXXXX"
+   },
+   {
+    "name": "Easypaisa",
+    "title": "Account name",
+    "number": "03XX XXXXXXX"
+   },
+   {
+    "name": "Bank / Raast",
+    "title": "Account title",
+    "number": "IBAN or Raast ID"
+   }
+  ]
+ },
+ "sheetUrl": "",
+ "pixel": ""
+}

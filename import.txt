@@ -1,0 +1,18 @@
+# One Markaz link per line: a product page, or a listing/category page (imports up to 24 products from it).
+https://www.markaz.app/shop/product/rechargeable-emergency-light-5/790085
+https://www.markaz.app/shop/product/rechargeable-table-lamp/790495
+https://www.markaz.app/shop/product/solar-sensor-lamp/790503
+https://www.markaz.app/shop/product/rechargeable-led-headlamp-with-motion-sensor/790994
+https://www.markaz.app/shop/product/usb-rechargeable-portable-fan-for-home-office/100000153
+https://www.markaz.app/shop/product/motion-sensor-light-socket-automatic-bulb-holder-for-home/788609
+https://www.markaz.app/shop/product/rechargeable-led-torch-light/782460
+https://www.markaz.app/shop/product/a9-mini-camera/790501
+https://www.markaz.app/shop/product/a31-transparent-charging-case-tws-earbuds-with-digital-led/786885
+https://www.markaz.app/shop/product/3-axis-adjustable-magnetic-suction-cup-phone-holder/787324
+https://www.markaz.app/shop/product/handheld-led-uv-money-detector-fake-currency-note-checker/789745
+https://www.markaz.app/shop/product/led-frame-most-trending-size7x10/788287
+https://www.markaz.app/shop/product/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas/790382
+https://www.markaz.app/shop/product/heavy-duty-5-1-latest-edition-neck-face-lift-massager/789092
+https://www.markaz.app/shop/product/scalp-massager/785148
+https://www.markaz.app/shop/product/wooden-foot-massage-roller-for-relaxation/788037
+https://www.markaz.app/shop/product/colorful-photon-led-beauty-mask-red-light-facial-mask-device-phototherapy-beauty-salon-mask-skin-rejuvenation-mask-beauty-device/100000173

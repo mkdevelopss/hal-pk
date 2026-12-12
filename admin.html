@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hal.pk admin</title>
+<meta name="claude:search" content="Store admin for a dropshipping shop: import a supplier's Shopify-format product CSV, such as a Markaz export, then edit prices, categories and videos, set payment and WhatsApp settings, read orders from a Google Sheet and publish to GitHub in one click. Plain sand-coloured dashboard with tabs.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe9df,#15141a);--sf:light-dark(#fffdf9,#1f1d26);--ink:light-dark(#16151c,#f3efe8);--mut:light-dark(#615d6c,#ada8b8);--line:light-dark(#ddd5c8,#302d39);--fl:#f0531c;--fl2:light-dark(#ffe3d6,#3a2218);--ok:light-dark(#0f6b5c,#5fd0b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Archivo,sans-serif;font-weight:900;line-height:1.1;margin:0 0 .4em}
+.w{max-width:1100px;margin:auto;padding:0 16px}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.f{background:var(--fl);color:#fff}.btn.o{background:transparent;border:2px solid var(--line);color:var(--ink)}.btn.s{min-height:36px;padding:0 12px;font-size:13px}
+:focus-visible{outline:3px solid var(--fl);outline-offset:2px}
+input,select,textarea{width:100%;min-height:42px;border-radius:10px;border:2px solid var(--line);background:var(--sf);padding:8px 11px;font-size:16px}
+label{display:grid;gap:4px;font-weight:600;font-size:13px}
+.card{background:var(--sf);border-radius:18px;padding:18px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.mut{color:var(--mut)}.note{background:var(--fl2);border-radius:12px;padding:12px 14px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--ink);color:var(--bg);padding:14px 0}header .w{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font:900 24px Archivo,sans-serif;text-decoration:none;color:inherit}.logo b{color:var(--fl)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px}
+nav.tabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--sf);cursor:pointer;font-weight:700}
+nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#dirty{font-size:13px;background:var(--fl);color:#fff;border-radius:999px;padding:4px 12px}
+</style>
+<header><div class="w"><a class="logo" href="./">hal<b>.</b>pk <span style="font:600 14px Inter;opacity:.7">admin</span></a><span id="dirty" hidden>Unpublished changes</span><a class="btn s f" href="./" target="_blank" rel="noopener">View store ↗</a></div></header>
+<div class="w">
+<nav class="tabs" role="tablist" id="tabs"></nav>
+
+<section data-tab="import">
+<style>
+.drop{border:3px dashed var(--line);border-radius:18px;padding:30px;text-align:center;cursor:pointer;background:var(--sf)}
+.drop.on{border-color:var(--fl);background:var(--fl2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:12px 0}
+.steps div{background:var(--bg);border-radius:12px;padding:12px}.steps b{color:var(--fl);display:block}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px;margin-top:12px}
+.pi{background:var(--bg);border-radius:14px;overflow:hidden;position:relative;font-size:13px;border:2px solid transparent}
+.pi.sel{border-color:var(--fl)}.pi img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--line)}
+.pi div{padding:8px}.pi b{display:block;font-size:14px}.pi input{position:absolute;top:8px;left:8px;width:22px;height:22px;min-height:0;accent-color:var(--fl)}
+</style>
+<div class="card" style="border:3px solid var(--fl)">
+<h2>Import from Markaz links (real photos)</h2>
+<p class="mut" style="margin-top:0">Paste Markaz product links, or a whole category page link, one per line. Your repo's import robot downloads the real photos, title, description and price (plus your markup), then adds them to the store in about 2 minutes. This needs your GitHub details in the Publish tab.</p>
+<textarea id="lk" rows="5" placeholder="https://www.markaz.app/shop/product/...&#10;https://www.markaz.app/shop/deals/electronics/under-3000"></textarea>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center"><button class="btn f" id="lkGo">Import these products</button><a class="btn o s" id="lkRuns" target="_blank" rel="noopener">See import progress ↗</a><span class="mut" id="lkMsg"></span></div></div>
+<div class="card">
+<h2>Or import a CSV file</h2>
+<p class="mut" style="margin-top:0">This works with Markaz's free "Export to my store" tool and with any supplier that exports a Shopify-format CSV. Real photos, descriptions, variants and SKUs all come across.</p>
+<div class="steps"><div><b>1</b>In the Markaz app or website, ♥ favourite the products you want to sell.</div><div><b>2</b>Open <a href="https://www.markaz.app/export-to-store" target="_blank" rel="noopener">markaz.app/export-to-store</a>, set your margin and download the Shopify CSV.</div><div><b>3</b>Drop that file below, choose the products, then press Publish.</div></div>
+<label class="drop" id="drop"><input type="file" id="file" accept=".csv,text/csv" hidden><span style="font:900 22px Archivo,sans-serif">Drop the CSV here</span><span class="mut">or tap to choose the file</span></label>
+</div>
+<div class="card" id="impBox" hidden>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between">
+<div><h3 id="impT" style="margin:0"></h3><span class="mut" id="impS"></span></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o s" id="selAll">Select all</button><button class="btn o s" id="selNone">Select none</button></div></div>
+<div class="g2" style="margin-top:12px">
+<label>Extra markup on top of the CSV price<select id="mk"><option value="0">None (the CSV already has my margin)</option><option value="10">+10%</option><option value="20">+20%</option><option value="30">+30%</option><option value="50">+50%</option><option value="80">+80%</option><option value="100">+100%</option></select></label>
+<label>Round prices<select id="rnd"><option value="99">To end in 99 (e.g. 1,499)</option><option value="50">To the nearest 50</option><option value="0">Don't round</option></select></label>
+<label>How to add them<select id="mode"><option value="merge">Add to my catalogue (update products that already exist)</option><option value="replace">Replace my whole catalogue</option></select></label>
+</div>
+<div class="pgrid" id="impG"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn f" id="impGo">Add selected to catalogue</button></div>
+</div>
+</section>
+
+<section data-tab="products" hidden>
+<style>
+.prow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.prow img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:var(--line)}
+.prow .f{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.mc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mc button{min-height:32px;padding:0 10px;border-radius:999px;border:2px solid var(--line);background:none;cursor:pointer;font-size:12px;font-weight:700}
+.mc button[aria-pressed=true]{background:var(--fl);border-color:var(--fl);color:#fff}
+.tgl{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:13px}.tgl label{display:flex;align-items:center;gap:6px}.tgl input{width:18px;height:18px;min-height:0;accent-color:var(--fl)}
+@media(max-width:640px){.prow .f{grid-template-columns:1fr 1fr}.prow .f label:first-child{grid-column:1/-1}}
+</style>
+<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">Catalogue <span class="mut" id="pc" style="font:600 16px Inter"></span></h2><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="pq" placeholder="Search…" style="width:200px"><button class="btn s" id="addMan">+ Add product manually</button></div></div>
+<p class="mut" style="margin:6px 0 0">Changes stay here until you press <b>Publish</b>. The problem chips decide which "masla" each product shows under. If you leave them all off, the store picks them automatically from the title.</p>
+<div id="plist"></div></div>
+<dialog id="manD" style="border:0;border-radius:18px;padding:0;width:min(560px,95vw);background:var(--sf);color:var(--ink)"><form method="dialog" class="card" style="margin:0;display:grid;gap:10px" id="manF">
+<h3>Add a product</h3><label>Title<input name="title" required></label><div class="g2"><label>Price (Rs)<input name="price" type="number" required></label><label>Compare-at price (optional)<input name="compare" type="number"></label></div>
+<label>Image links (one per line, https://…)<textarea name="images" rows="3"></textarea></label><label>Video link (YouTube or .mp4, optional)<input name="video"></label><label>Description<textarea name="desc" rows="3"></textarea></label><label>Supplier SKU (optional)<input name="sku"></label>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn o" value="cancel" formnovalidate>Cancel</button><button class="btn f" value="ok">Add</button></div></form></dialog>
+</section>
+
+<section data-tab="settings" hidden>
+<div class="card"><h2>Store settings</h2><div class="g2" id="setG"></div></div>
+<div class="card"><h3>Advance payment (no gateway needed)</h3><p class="mut" style="margin-top:0">Customers pay by JazzCash, Easypaisa or bank/Raast and send you the screenshot on WhatsApp. Cash on delivery always stays available.</p>
+<label style="display:flex;align-items:center;gap:8px;font-size:15px"><input type="checkbox" id="advOn" style="width:20px;height:20px;min-height:0"> Offer advance payment</label>
+<div class="g2" style="margin-top:10px"><label>Discount for advance payment (%)<input id="advD" type="number" min="0" max="30"></label></div>
+<div id="advM" style="display:grid;gap:10px;margin-top:10px"></div>
+<p class="note" style="margin-bottom:0"><b>Apple Pay, Google Pay and cards</b> need a bank payment gateway with a merchant account (for example Bank Alfalah's online gateway, which supports Apple Pay). Once you have one, its checkout button can be added here.</p></div>
+</section>
+
+<section data-tab="orders" hidden>
+<style>table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}pre{background:var(--bg);padding:12px;border-radius:12px;overflow-x:auto;font-size:12px;max-height:260px}</style>
+<div class="card"><h2>Orders inbox</h2><p class="mut" style="margin-top:0">Every order is sent to WhatsApp. If you connect a free Google Sheet, orders are also saved there and listed here.</p>
+<div class="g2"><label>Admin key (the KEY in your Google script)<input id="okey" type="password" autocomplete="off"></label></div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn f" id="oLoad">Load orders</button><span class="mut" id="oMsg" style="align-self:center"></span></div>
+<div class="scroll" style="margin-top:12px"><table id="oT"></table></div></div>
+<details class="card"><summary style="font-weight:800;cursor:pointer">Set up the free Google Sheet (5 minutes, once)</summary>
+<ol><li>Create a new Google Sheet, then open <b>Extensions → Apps Script</b>.</li><li>Delete what's there, paste the code below and change <code>KEY</code> to your own secret word.</li><li>Click <b>Deploy → New deployment → Web app</b>. Set "Execute as: Me" and "Who has access: Anyone", then Deploy and allow access.</li><li>Copy the web app URL into <b>Settings → Google Sheet URL</b> and publish.</li></ol>
+<button class="btn s o" id="cpS">Copy code</button><pre id="gs"></pre></details>
+</section>
+
+<section data-tab="publish" hidden>
+<div class="card"><h2>Publish to your live store</h2>
+<p class="mut" style="margin-top:0">This saves <code>products.json</code> and <code>config.json</code> to your GitHub repo, and your store updates within about a minute. You need a fine-grained GitHub token with <b>Contents: Read and write</b> for this repo only. It's saved on this device only.</p>
+<div class="g2"><label>GitHub user<input id="gO" placeholder="mkdevelopss"></label><label>Repository<input id="gR" placeholder="hal-pk"></label><label>Branch<input id="gB" placeholder="main"></label><label>Token<input id="gT" type="password" autocomplete="off" placeholder="github_pat_…"></label></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn f" id="pub">Publish now</button><button class="btn o" id="dl1">Download products.json</button><button class="btn o" id="dl2">Download config.json</button></div>
+<p id="pubMsg" style="font-weight:600"></p>
+<p class="mut" style="font-size:13px">No token? Download both files, then on GitHub open your repo → <b>Add file → Upload files</b> and drop them in. That does the same thing.</p></div>
+</section>
+</div>
+
+<script>
+{
+const MAS=[["ls","Load-shedding"],["th","Thand"],["rd","Ride"],["kt","Kitchen"],["ph","Phone"],["hl","Health"],["gf","Gifts"]];
+const $=s=>document.getElementById(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem("haladm_"+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem("haladm_"+k,JSON.stringify(v))}catch(_){}}};
+let P=[],C={},imp=[],dirty=false;
+const TABS=[["import","Import"],["products","Products"],["settings","Settings"],["orders","Orders"],["publish","Publish"]];
+$("tabs").innerHTML=TABS.map(([k,n],i)=>`<button role="tab" data-t="${k}" aria-selected="${!i}">${n}</button>`).join("");
+function tab(k){document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==k));document.querySelectorAll("section[data-tab]").forEach(s=>s.hidden=s.dataset.tab!=k);if(k=="products")renderP();if(k=="settings")renderS()}
+$("tabs").onclick=e=>{const b=e.target.closest("[data-t]");b&&tab(b.dataset.t)};
+const mark=()=>{dirty=true;$("dirty").hidden=false;ls.set("draftP",P);ls.set("draftC",C)};
+
+async function boot(){const dP=ls.get("draftP",null),dC=ls.get("draftC",null);
+ try{P=dP||await (await fetch("products.json",{cache:"no-store"})).json()}catch(_){P=dP||[]}
+ try{C=dC||await (await fetch("config.json",{cache:"no-store"})).json()}catch(_){C=dC||{}}
+ C={store:"Hal.pk",whatsapp:"",freeOver:2400,delivery:199,advance:{enabled:false,discountPct:5,methods:[]},sheetUrl:"",pixel:"",...C};
+ if(dP||dC){dirty=true;$("dirty").hidden=false}
+ const g=ls.get("gh",{});$("gO").value=g.o||"";$("gR").value=g.r||"";$("gB").value=g.b||"main";$("gT").value=g.t||"";$("okey").value=ls.get("okey","");
+}
+
+// CSV parser (handles quotes, commas and newlines inside quotes)
+function csv(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=""}else f+=c}
+ if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
+function fromShopify(text){const rows=csv(text.replace(/^\uFEFF/,""));const H=rows.shift().map(h=>h.trim().toLowerCase());
+ const col=(r,...names)=>{for(const n of names){const i=H.indexOf(n);if(i>-1&&r[i]!=null&&String(r[i]).trim()!=="")return String(r[i]).trim()}return""};
+ if(H.indexOf("handle")<0)throw new Error("This file has no 'Handle' column, so it isn't a Shopify-format CSV.");
+ const map=new Map();
+ for(const r of rows){const h=col(r,"handle");if(!h)continue;let p=map.get(h);
+  if(!p){p={id:h.toLowerCase().replace(/[^a-z0-9-]+/g,"-").slice(0,90),title:"",desc:"",images:[],price:0,compare:0,sku:"",variants:[],optName:"",type:"",tags:[],masla:[],video:"",featured:false,vendor:""};map.set(h,p)}
+  p.title=p.title||col(r,"title");p.desc=p.desc||col(r,"body (html)","body html","description");p.type=p.type||col(r,"type","product type");p.vendor=p.vendor||col(r,"vendor");
+  if(!p.tags.length){const t=col(r,"tags");if(t)p.tags=t.split(",").map(s=>s.trim()).filter(Boolean)}
+  p.optName=p.optName||col(r,"option1 name");
+  const img=col(r,"image src","image url");if(img&&!p.images.includes(img))p.images.push(img);
+  const vimg=col(r,"variant image");if(vimg&&!p.images.includes(vimg))p.images.push(vimg);
+  const pr=parseFloat(col(r,"variant price","price"));
+  if(!isNaN(pr)){const v={name:col(r,"option1 value")||"Default",price:pr,sku:col(r,"variant sku","sku"),compare:parseFloat(col(r,"variant compare at price","compare at price"))||0};
+   if(v.name!="Default Title"||!p.variants.length)p.variants.push(v)}
+ }
+ return [...map.values()].filter(p=>p.title).map(p=>{const v0=p.variants[0]||{};p.price=Math.min(...p.variants.map(v=>v.price).filter(x=>x>0))||v0.price||0;p.compare=v0.compare||0;p.sku=v0.sku||"";
+  p.variants=p.variants.filter(v=>v.name&&v.name!="Default Title");if(p.variants.length<2){p.variants=[]}return p})}
+function rnd(n){const r=$("rnd").value;n=Math.max(0,n);return r=="99"?Math.max(99,Math.ceil((n+1)/100)*100-1):r=="50"?Math.ceil(n/50)*50:Math.round(n)}
+const adj=n=>rnd(n*(1+ +$("mk").value/100));
+
+function readFile(f){const rd=new FileReader();rd.onload=()=>{try{imp=fromShopify(rd.result);imp.forEach(p=>p._sel=true);showImp()}catch(e){alert(e.message)}};rd.readAsText(f)}
+$("file").onchange=e=>e.target.files[0]&&readFile(e.target.files[0]);
+const dz=$("drop");["dragover","dragenter"].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add("on")}));["dragleave","drop"].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove("on")));
+dz.addEventListener("drop",e=>{e.preventDefault();const f=e.dataTransfer.files[0];f&&readFile(f)});
+function showImp(){$("impBox").hidden=false;$("impT").textContent=`${imp.length} products found`;$("impS").textContent=`${imp.filter(p=>p._sel).length} selected · ${imp.reduce((s,p)=>s+p.images.length,0)} photos`;
+ $("impG").innerHTML=imp.map((p,i)=>`<label class="pi ${p._sel?"sel":""}"><input type="checkbox" data-i="${i}" ${p._sel?"checked":""}><img src="${esc(p.images[0]||"")}" alt="" loading="lazy"><div><b>${esc(p.title.slice(0,60))}</b>Rs ${adj(p.price).toLocaleString()} · ${p.images.length} photos${p.variants.length?` · ${p.variants.length} options`:""}</div></label>`).join("")}
+$("impG").onchange=e=>{const i=e.target.dataset.i;if(i!=null){imp[i]._sel=e.target.checked;showImp()}};
+$("mk").onchange=$("rnd").onchange=()=>imp.length&&showImp();
+$("selAll").onclick=()=>{imp.forEach(p=>p._sel=true);showImp()};$("selNone").onclick=()=>{imp.forEach(p=>p._sel=false);showImp()};
+$("impGo").onclick=()=>{const sel=imp.filter(p=>p._sel).map(({_sel,...p})=>({...p,price:adj(p.price),compare:p.compare?adj(p.compare):0,variants:p.variants.map(v=>({...v,price:adj(v.price)}))}));
+ if(!sel.length)return alert("Select at least one product.");
+ if($("mode").value=="replace")P=sel;else{sel.forEach(n=>{const i=P.findIndex(p=>p.id==n.id);if(i>-1)P[i]={...P[i],...n,masla:P[i].masla,video:P[i].video||"",featured:P[i].featured};else P.push(n)})}
+ mark();alert(`${sel.length} products added. Check them under Products, then press Publish.`);tab("products")};
+
+// products list
+function renderP(){const q=($("pq").value||"").toLowerCase();$("pc").textContent=`(${P.length})`;
+ $("plist").innerHTML=P.map((p,i)=>({p,i})).filter(({p})=>!q||p.title.toLowerCase().includes(q)).map(({p,i})=>`<div class="prow" data-i="${i}"><img src="${esc((p.images||[])[0]||"")}" alt="">
+ <div><div class="f"><label>Title<input data-k="title" value="${esc(p.title)}"></label><label>Price (Rs)<input data-k="price" type="number" value="${p.price}"></label><label>Compare-at<input data-k="compare" type="number" value="${p.compare||""}"></label></div>
+ <label style="margin-top:6px">Video link (YouTube / TikTok / .mp4)<input data-k="video" value="${esc(p.video||"")}" placeholder="https://youtube.com/shorts/…"></label>
+ <div class="mc">${MAS.map(([k,n])=>`<button data-ms="${k}" aria-pressed="${(p.masla||[]).includes(k)}">${n}</button>`).join("")}</div>
+ <div class="tgl"><label><input type="checkbox" data-b="featured" ${p.featured?"checked":""}> Featured</label><label><input type="checkbox" data-b="hidden" ${p.hidden?"checked":""}> Hidden</label>${p.sku?`<span class="mut">SKU ${esc(p.sku)}</span>`:""}${p.cost?`<span class="mut">Markaz cost Rs ${p.cost} · profit Rs ${p.price-p.cost}</span>`:""}<button class="btn o s" data-del style="margin-left:auto">Delete</button></div></div></div>`).join("")||'<p class="mut">No products yet. Import some first.</p>'}
+$("pq").oninput=renderP;
+$("plist").addEventListener("change",e=>{const row=e.target.closest(".prow");if(!row)return;const p=P[row.dataset.i];
+ if(e.target.dataset.k){const k=e.target.dataset.k;p[k]=["price","compare"].includes(k)?+e.target.value||0:e.target.value.trim()}
+ if(e.target.dataset.b)p[e.target.dataset.b]=e.target.checked;mark()});
+$("plist").addEventListener("click",e=>{const row=e.target.closest(".prow");if(!row)return;const p=P[row.dataset.i];
+ const m=e.target.closest("[data-ms]");if(m){p.masla=p.masla||[];const k=m.dataset.ms;p.masla=p.masla.includes(k)?p.masla.filter(x=>x!=k):[...p.masla,k];m.setAttribute("aria-pressed",p.masla.includes(k));mark()}
+ if(e.target.closest("[data-del]")&&confirmDel(p)){ls.set("deleted",[...ls.get("deleted",[]),p.id]);P.splice(row.dataset.i,1);mark();renderP()}});
+const confirmDel=p=>window.confirm?(()=>{try{return confirm(`Delete "${p.title}"?`)}catch(_){return true}})():true;
+
+$("addMan").onclick=()=>{$("manF").reset();$("manD").showModal()};
+$("manD").addEventListener("close",()=>{if($("manD").returnValue!="ok")return;const f=new FormData($("manF"));const t=String(f.get("title")).trim();if(!t)return;
+ P.unshift({id:t.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,60)+"-"+Date.now().toString(36).slice(-4),title:t,price:+f.get("price")||0,compare:+f.get("compare")||0,images:String(f.get("images")).split(/\s+/).filter(u=>/^https:\/\//.test(u)),video:String(f.get("video")).trim(),desc:String(f.get("desc")).split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join(""),sku:String(f.get("sku")).trim(),variants:[],masla:[],featured:false});mark();renderP()});
+
+// settings
+const SET=[["store","Store name"],["whatsapp","WhatsApp number (92 + number, no 0, e.g. 923001234567)"],["freeOver","Free delivery over (Rs)","number"],["delivery","Delivery fee below that (Rs)","number"],["sheetUrl","Google Sheet URL (orders inbox, optional)"],["pixel","Meta Pixel ID (optional, for ads)"]];
+function renderS(){$("setG").innerHTML=SET.map(([k,n,t])=>`<label>${n}<input data-s="${k}" ${t?`type="${t}"`:""} value="${esc(C[k]??"")}"></label>`).join("");
+ const a=C.advance||(C.advance={enabled:false,discountPct:5,methods:[]});$("advOn").checked=!!a.enabled;$("advD").value=a.discountPct||0;
+ while(a.methods.length<3)a.methods.push({name:["JazzCash","Easypaisa","Bank / Raast"][a.methods.length],title:"",number:""});
+ $("advM").innerHTML=a.methods.map((m,i)=>`<div class="g2" data-mi="${i}"><label>Method<input data-mf="name" value="${esc(m.name)}"></label><label>Account name / title<input data-mf="title" value="${esc(m.title)}"></label><label>Number / IBAN / Raast ID<input data-mf="number" value="${esc(m.number)}"></label></div>`).join("")}
+$("setG").addEventListener("change",e=>{const k=e.target.dataset.s;if(k){C[k]=e.target.type=="number"?+e.target.value:e.target.value.trim().replace(k=="whatsapp"?/\D/g:/$^/,"");mark()}});
+$("advOn").onchange=e=>{C.advance.enabled=e.target.checked;mark()};$("advD").onchange=e=>{C.advance.discountPct=+e.target.value||0;mark()};
+$("advM").addEventListener("change",e=>{const r=e.target.closest("[data-mi]");if(r){C.advance.methods[r.dataset.mi][e.target.dataset.mf]=e.target.value.trim();mark()}});
+
+// orders
+const GS=`const KEY = 'change-this-secret';
+function sheet(){const s=SpreadsheetApp.getActive();let sh=s.getSheetByName('Orders');if(!sh){sh=s.insertSheet('Orders');sh.appendRow(['id','date','name','phone','city','address','items','total','payment','gift','note','status'])}return sh}
+function doPost(e){const d=JSON.parse(e.postData.contents);if(!d.id||!d.phone)return ContentService.createTextOutput('bad');
+  sheet().appendRow([d.id,d.date,d.name,"'"+d.phone,d.city,d.address,d.items,d.total,d.payment,d.gift,d.note,'New']);return ContentService.createTextOutput('ok')}
+function doGet(e){const out=o=>ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+  if(e.parameter.key!==KEY)return out({error:'Wrong key'});const sh=sheet();const v=sh.getDataRange().getValues();const h=v.shift();
+  if(e.parameter.set){const i=v.findIndex(r=>r[0]==e.parameter.set);if(i>-1)sh.getRange(i+2,12).setValue(e.parameter.status);return out({ok:true})}
+  return out(v.reverse().slice(0,500).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]]))))}`;
+$("gs").textContent=GS;$("cpS").onclick=async()=>{try{await navigator.clipboard.writeText(GS);$("cpS").textContent="Copied ✓"}catch(_){$("cpS").textContent="Select the code and copy it"}};
+async function loadO(){const u=C.sheetUrl,k=$("okey").value.trim();ls.set("okey",k);if(!u){$("oMsg").textContent="Add your Google Sheet URL in Settings first.";return}
+ $("oMsg").textContent="Loading…";try{const d=await (await fetch(`${u}?key=${encodeURIComponent(k)}`)).json();if(d.error)throw new Error(d.error);
+  $("oMsg").textContent=`${d.length} orders`;const ST=["New","Confirmed","Dispatched","Delivered","Returned","Cancelled"];
+  $("oT").innerHTML=`<tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>`+d.map(o=>`<tr><td><b>${esc(o.id)}</b><br><span class="mut">${esc(String(o.date).slice(0,10))}</span><br>${esc(o.payment)}</td><td>${esc(o.name)}<br><a href="https://wa.me/${esc(String(o.phone).replace(/^0/,"92").replace(/\D/g,""))}" target="_blank" rel="noopener">${esc(o.phone)}</a><br>${esc(o.city)}: ${esc(o.address)}${o.gift?`<br>Gift: ${esc(o.gift)}`:""}</td><td>${esc(o.items)}${o.note?`<br><i>${esc(o.note)}</i>`:""}</td><td>Rs ${esc(o.total)}</td><td><select data-oid="${esc(o.id)}">${ST.map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}
+ catch(e){$("oMsg").textContent="Couldn't load: "+e.message}}
+$("oLoad").onclick=loadO;
+$("oT").addEventListener("change",async e=>{const id=e.target.dataset.oid;if(!id)return;try{await fetch(`${C.sheetUrl}?key=${encodeURIComponent($("okey").value)}&set=${encodeURIComponent(id)}&status=${encodeURIComponent(e.target.value)}`);$("oMsg").textContent=`${id}: ${e.target.value}`}catch(_){$("oMsg").textContent="Status not saved"}});
+
+// publish
+const out=()=>({p:JSON.stringify(P.map(({_i,_m,...p})=>p),null,1),c:JSON.stringify(C,null,1)});
+function dl(name,txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=name;a.click()}
+$("dl1").onclick=()=>dl("products.json",out().p);$("dl2").onclick=()=>dl("config.json",out().c);
+const b64=s=>{const b=new TextEncoder().encode(s);let x="";for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(x)};
+async function put(g,path,content){const api=`https://api.github.com/repos/${g.o}/${g.r}/contents/${path}`,h={Authorization:`Bearer ${g.t}`,Accept:"application/vnd.github+json"};
+ let sha;const r0=await fetch(`${api}?ref=${g.b}`,{headers:h});if(r0.ok)sha=(await r0.json()).sha;else if(r0.status!=404)throw new Error(`GitHub said ${r0.status} for ${path}. Check the user, repo and token.`);
+ const r=await fetch(api,{method:"PUT",headers:h,body:JSON.stringify({message:`Update ${path} from admin`,content:b64(content),branch:g.b,...(sha?{sha}:{})})});
+ if(!r.ok)throw new Error(`GitHub said ${r.status} saving ${path}: ${(await r.json()).message||""}`)}
+$("pub").onclick=async()=>{const g={o:$("gO").value.trim(),r:$("gR").value.trim(),b:$("gB").value.trim()||"main",t:$("gT").value.trim()};ls.set("gh",g);
+ if(!g.o||!g.r||!g.t){$("pubMsg").textContent="Fill in user, repository and token first.";return}
+ $("pubMsg").textContent="Publishing…";try{try{const r=await fetch(`https://api.github.com/repos/${g.o}/${g.r}/contents/products.json?ref=${g.b}`,{headers:{Authorization:`Bearer ${g.t}`,Accept:"application/vnd.github.raw+json"}});if(r.ok){const rem=await r.json(),del=ls.get("deleted",[]);rem.forEach(x=>{if(!P.some(p=>p.id==x.id)&&!del.includes(x.id))P.push(x)})}}catch(_){}const o=out();await put(g,"products.json",o.p);await put(g,"config.json",o.c);dirty=false;$("dirty").hidden=true;localStorage.removeItem("haladm_draftP");localStorage.removeItem("haladm_draftC");
+  $("pubMsg").textContent=`Published ✓ ${P.length} products. Your store updates in about a minute.`}catch(e){$("pubMsg").textContent=e.message}};
+$("lkGo").onclick=async()=>{const g=ls.get("gh",{});const links=$("lk").value.split(/\s+/).filter(u=>/^https:\/\/(www\.)?markaz\.app\//.test(u));
+ if(!links.length){$("lkMsg").textContent="Paste at least one markaz.app link.";return}
+ if(!g.o||!g.r||!g.t){$("lkMsg").textContent="Fill in your GitHub details in the Publish tab first.";tab("publish");return}
+ $("lkMsg").textContent="Starting…";try{await put(g,"import.txt","# added from admin "+new Date().toISOString()+"\n"+links.join("\n")+"\n");
+ localStorage.removeItem("haladm_draftP");$("lkMsg").textContent=`Import started for ${links.length} link(s). In about 2 minutes, reload this page and the store.`;$("lkRuns").href=`https://github.com/${g.o}/${g.r}/actions`}catch(e){$("lkMsg").textContent=e.message}};
+{const g=ls.get("gh",{});if(g.o&&g.r)$("lkRuns").href=`https://github.com/${g.o}/${g.r}/actions`}
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+boot();
+}
+</script>
+</body>
+</html>

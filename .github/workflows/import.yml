@@ -1,0 +1,31 @@
+name: Import Markaz products
+on:
+  push:
+    paths: ["import.txt"]
+  workflow_dispatch:
+    inputs:
+      markup:
+        description: "Markup on Markaz price (0.35 = 35%)"
+        default: "0.35"
+permissions:
+  contents: write
+concurrency: import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pillow
+      - run: python scripts/import_markaz.py
+        env:
+          MARKUP: ${{ github.event.inputs.markup || '0.35' }}
+      - name: Commit
+        run: |
+          git config user.name "hal-import-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add products.json img/p
+          git diff --cached --quiet || git commit -m "Import products from Markaz"
+          git pull --rebase
+          git push
