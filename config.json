@@ -26,5 +26,14 @@
   ]
  },
  "sheetUrl": "",
- "pixel": ""
+ "pixel": "",
+ "codes": [
+  {
+   "code": "PEHLA10",
+   "pct": 10,
+   "min": 0,
+   "promo": true
+  }
+ ],
+ "goatcounter": ""
 }

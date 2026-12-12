@@ -149,7 +149,7 @@ def expand(url):
     if "/shop/product/" in url: return [(url, False)]
     r = get(url)
     if not r: return []
-    links = sorted(set(re.findall(r'href=["\'](/shop/product/[^"\']+)', r.text)), key=lambda x: x)
+    links = list(dict.fromkeys(re.findall(r'href=["\'](/shop/product/[^"\']+)', r.text)))
     print(f"  listing {url}: {len(links)} products")
     lim = int(os.environ.get("LIST_LIMIT", "24"))
     return [(urljoin(url, l), True) for l in links[:lim * 3]][: lim * 3]
@@ -205,6 +205,7 @@ def main():
     P = json.load(open("products.json")) if os.path.exists("products.json") else []
     P = [p for p in P if not p.get("demo")]
     by = {p["id"]: p for p in P}
+    blocked = set(json.load(open("blocked.json"))) if os.path.exists("blocked.json") else set()
     hashes = []
     for p in P:
         try: hashes.append(ahash(p["images"][0]))
@@ -215,6 +216,8 @@ def main():
         for u, listed in dict.fromkeys(expand(line)):
             if listed and got >= lim: break
             if any(p.get("source") == u for p in P) and listed: continue
+            m = re.search(r"/(\d{5,})/?$", u)
+            if m and m.group(1) in blocked: continue
             print("•", u)
             d = scrape(u)
             if not d or not d["title"]: print("  skipped: no product data"); continue

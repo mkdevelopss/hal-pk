@@ -105,6 +105,8 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border
 </section>
 <section data-tab="settings" hidden>
 <div class="card"><h2>Store settings</h2><div class="g2" id="setG"></div></div>
+<div class="card"><h3>Discount codes</h3><p class="mut" style="margin-top:0">One per line: <code>CODE, percent, minimum order</code>. Add <code>, promo</code> to show it in the store's top bar.</p><textarea id="codes" rows="4" placeholder="PEHLA10, 10, 0, promo"></textarea></div>
+<div class="card"><h3>Visitor stats (free)</h3><p class="mut" style="margin:0">1) Sign up free at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com</a> and choose a code, e.g. <b>halpk</b>. 2) Put that code in "Visitor stats" above and Publish. 3) See visitors, product views and orders at <b>halpk.goatcounter.com</b>.</p></div>
 <div class="card"><h3>Advance payment (no gateway needed)</h3><p class="mut" style="margin-top:0">Customers pay by JazzCash, Easypaisa or bank/Raast and send you the screenshot on WhatsApp. Cash on delivery always stays available.</p>
 <label style="display:flex;align-items:center;gap:8px;font-size:15px"><input type="checkbox" id="advOn" style="width:20px;height:20px;min-height:0"> Offer advance payment</label>
 <div class="g2" style="margin-top:10px"><label>Discount for advance payment (%)<input id="advD" type="number" min="0" max="30"></label></div>
@@ -199,10 +201,10 @@ function renderP(){const q=($("pq").value||"").toLowerCase();$("pc").textContent
  <div><div class="f"><label>Title<input data-k="title" value="${esc(p.title)}"></label><label>Price (Rs)<input data-k="price" type="number" value="${p.price}"></label><label>Compare-at<input data-k="compare" type="number" value="${p.compare||""}"></label></div>
  <label style="margin-top:6px">Video link (YouTube / TikTok / .mp4)<input data-k="video" value="${esc(p.video||"")}" placeholder="https://youtube.com/shorts/…"></label>
  <div class="mc">${MAS.map(([k,n])=>`<button data-ms="${k}" aria-pressed="${(p.masla||[]).includes(k)}">${n}</button>`).join("")}</div>
- <div class="tgl"><label><input type="checkbox" data-b="featured" ${p.featured?"checked":""}> Featured</label><label><input type="checkbox" data-b="hidden" ${p.hidden?"checked":""}> Hidden</label>${p.sku?`<span class="mut">SKU ${esc(p.sku)}</span>`:""}${p.cost?`<span class="mut">Markaz cost Rs ${p.cost} · profit Rs ${p.price-p.cost}</span>`:""}<button class="btn o s" data-del style="margin-left:auto">Delete</button></div></div></div>`).join("")||'<p class="mut">No products yet. Import some first.</p>'}
+ <div class="tgl"><label><input type="checkbox" data-b="featured" ${p.featured?"checked":""}> Featured</label><label><input type="checkbox" data-b="hidden" ${p.hidden?"checked":""}> Hidden</label>${p.sku?`<span class="mut">SKU ${esc(p.sku)}</span>`:""}${p.hiddenReason?`<span style="color:#d32f2f;font-weight:700">Auto-hidden: ${esc(p.hiddenReason)}</span>`:""}${p.cost?`<span class="mut">Markaz cost Rs ${p.cost} · profit Rs ${p.price-p.cost}</span>`:""}<button class="btn o s" data-del style="margin-left:auto">Delete</button></div></div></div>`).join("")||'<p class="mut">No products yet. Import some first.</p>'}
 $("pq").oninput=renderP;
 $("plist").addEventListener("change",e=>{const row=e.target.closest(".prow");if(!row)return;const p=P[row.dataset.i];
- if(e.target.dataset.k){const k=e.target.dataset.k;p[k]=["price","compare"].includes(k)?+e.target.value||0:e.target.value.trim()}
+ if(e.target.dataset.k){const k=e.target.dataset.k;if(k=="price")p.autoPrice=false;p[k]=["price","compare"].includes(k)?+e.target.value||0:e.target.value.trim()}
  if(e.target.dataset.b)p[e.target.dataset.b]=e.target.checked;mark()});
 $("plist").addEventListener("click",e=>{const row=e.target.closest(".prow");if(!row)return;const p=P[row.dataset.i];
  const m=e.target.closest("[data-ms]");if(m){p.masla=p.masla||[];const k=m.dataset.ms;p.masla=p.masla.includes(k)?p.masla.filter(x=>x!=k):[...p.masla,k];m.setAttribute("aria-pressed",p.masla.includes(k));mark()}
@@ -214,12 +216,14 @@ $("manD").addEventListener("close",()=>{if($("manD").returnValue!="ok")return;co
  P.unshift({id:t.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,60)+"-"+Date.now().toString(36).slice(-4),title:t,price:+f.get("price")||0,compare:+f.get("compare")||0,images:String(f.get("images")).split(/\s+/).filter(u=>/^https:\/\//.test(u)),video:String(f.get("video")).trim(),desc:String(f.get("desc")).split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join(""),sku:String(f.get("sku")).trim(),variants:[],masla:[],featured:false});mark();renderP()});
 
 // settings
-const SET=[["store","Store name"],["whatsapp","WhatsApp number (92 + number, no 0, e.g. 923001234567)"],["freeOver","Free delivery over (Rs)","number"],["delivery","Delivery fee below that (Rs)","number"],["sheetUrl","Google Sheet URL (orders inbox, optional)"],["pixel","Meta Pixel ID (optional, for ads)"]];
+const SET=[["store","Store name"],["whatsapp","WhatsApp number (92 + number, no 0, e.g. 923001234567)"],["freeOver","Free delivery over (Rs)","number"],["delivery","Delivery fee below that (Rs)","number"],["sheetUrl","Google Sheet URL (orders inbox, optional)"],["pixel","Meta Pixel ID (optional, for ads)"],["goatcounter","Visitor stats: your GoatCounter code (e.g. halpk)"]];
 function renderS(){$("setG").innerHTML=SET.map(([k,n,t])=>`<label>${n}<input data-s="${k}" ${t?`type="${t}"`:""} value="${esc(C[k]??"")}"></label>`).join("");
+ $("codes").value=(C.codes||[]).map(c=>[c.code,c.pct,c.min||0].concat(c.promo?["promo"]:[]).join(", ")).join("\n");
  const a=C.advance||(C.advance={enabled:false,discountPct:5,methods:[]});$("advOn").checked=!!a.enabled;$("advD").value=a.discountPct||0;
  while(a.methods.length<3)a.methods.push({name:["JazzCash","Easypaisa","Bank / Raast"][a.methods.length],title:"",number:""});
  $("advM").innerHTML=a.methods.map((m,i)=>`<div class="g2" data-mi="${i}"><label>Method<input data-mf="name" value="${esc(m.name)}"></label><label>Account name / title<input data-mf="title" value="${esc(m.title)}"></label><label>Number / IBAN / Raast ID<input data-mf="number" value="${esc(m.number)}"></label></div>`).join("")}
 $("setG").addEventListener("change",e=>{const k=e.target.dataset.s;if(k){C[k]=e.target.type=="number"?+e.target.value:e.target.value.trim().replace(k=="whatsapp"?/\D/g:/$^/,"");mark()}});
+$("codes").onchange=()=>{C.codes=$("codes").value.split("\n").map(l=>l.split(",").map(x=>x.trim())).filter(x=>x[0]&&+x[1]>0).map(x=>({code:x[0].toUpperCase(),pct:+x[1],min:+x[2]||0,promo:x[3]=="promo"}));mark()};
 $("advOn").onchange=e=>{C.advance.enabled=e.target.checked;mark()};$("advD").onchange=e=>{C.advance.discountPct=+e.target.value||0;mark()};
 $("advM").addEventListener("change",e=>{const r=e.target.closest("[data-mi]");if(r){C.advance.methods[r.dataset.mi][e.target.dataset.mf]=e.target.value.trim();mark()}});
 
