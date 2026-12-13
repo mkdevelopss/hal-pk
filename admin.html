@@ -248,6 +248,15 @@ const GS=`const KEY = 'change-this-secret';      // your admin password for the 
 const MY_WHATSAPP = '';                         // e.g. +923239949645 (optional: instant WhatsApp alerts via CallMeBot)
 const CALLMEBOT_KEY = '';                       // the apikey CallMeBot sends you
 const EMAIL_ALERTS = true;                      // also email every order to your Gmail
+const SHEET_ID = '';                            // leave empty if you opened this from your sheet (Extensions → Apps Script)
+const OH=['id','date','name','phone','city','address','items','ids','total','payment','gift','note','status','tracking','cost'];
+const LH=['date','phone','name','city','items','total'];
+function book(){return SHEET_ID?SpreadsheetApp.openById(SHEET_ID):SpreadsheetApp.getActive()}
+function sheet(n,h){const s=book();let sh=s.getSheetByName(n);if(!sh){sh=s.insertSheet(n);sh.appendRow(h)}
+  const cur=sh.getRange(1,1,1,Math.max(1,sh.getLastColumn())).getValues()[0].filter(String);h.forEach(k=>{if(cur.indexOf(k)<0){cur.push(k);sh.getRange(1,cur.length).setValue(k)}});return [sh,cur]}
+function add(n,h,o){const [sh,cur]=sheet(n,h);sh.appendRow(cur.map(k=>o[k]===undefined?'':o[k]))}
+function rows(n,h){const [sh,cur]=sheet(n,h);const v=sh.getDataRange().getValues();v.shift();return [sh,cur,v]}
+const out=o=>ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 function waNum(p){p=String(p).replace(/\\D/g,'');return p.startsWith('0')?'92'+p.slice(1):p}
 function notify(d){
   const confirm='Assalam o Alaikum '+d.name+'! Hal.pk se aap ka order '+d.id+' mila hai:\\n'+d.items+'\\nTotal: Rs '+d.total+' ('+d.payment+')\\nAddress: '+d.address+', '+d.city+'\\n\\nConfirm karne ke liye YES likh dein. Shukriya!';
