@@ -1,14 +1,16 @@
 # Hal.pk
 
 <!-- mk-tour -->
-[![Hal.pk product tour](docs/walkthrough/tour.jpg)](https://muzammil-khalid.vercel.app/projects/hal-pk#walkthrough)
+[![Hal.pk walkthrough](docs/walkthrough/tour.jpg)](https://muzammil-khalid.vercel.app/cinema/hal)
 
-**[Watch the 20-second walkthrough](https://muzammil-khalid.vercel.app/projects/hal-pk#walkthrough)** · Sample data
+**[Watch the film · 1:09](https://muzammil-khalid.vercel.app/cinema/hal)**  ·  [Case study](https://muzammil-khalid.vercel.app/projects/hal-pk)  ·  [Pilot checklist](docs/walkthrough/acceptance.md)
 
-### Shop with delivery in mind
+Sort by the delivered cost of one item and see the lowest total after filters. The full checkout remains authoritative.
 
-Filter for free delivery, enter a maximum including delivery and save an item. Clear filters to return to the entire catalogue.
+```mermaid
+flowchart LR
+ A["Browse the catalogue"] --> B["Compare totals"] --> C["Review checkout"]
+```
 
-The cap applies to one item plus standard delivery. Combined orders and discount codes can change the checkout total.
-
+The film illustrates the core product. The latest controls are documented below and may postdate the recording.
 <!-- /mk-tour -->

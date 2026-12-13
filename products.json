@@ -1,16 +1,14 @@
 [
  {
-  "id": "rechargeable-emergency-light-5-790085",
+  "id": "H101",
   "title": "Rechargeable Emergency Light 5",
   "desc": "<p>Material: Plastic</p><p>Charging Ports: Type-C</p><p>Product Feature: Rechargeable, Type-C Charging Port, Essential Camping Gear</p><p>Color: Black</p><p>Package Includes: 2 x LED Search Light</p><p>066 Model Number</p><p>Battery Capacity: 400 mAh</p><p>Standby Time: 1 Hours</p><p>Voltage: 5 Volts</p><p>Watts: 5 Watt</p><p>Weight: 100 Gram</p><p>Length: 3 Cm</p><p>Width: 4 Cm</p><p>Height: 2 Inches</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ4002200004AT</p>",
   "images": [
-   "img/p/rechargeable-emergency-light-5-790085-1.webp",
-   "img/p/rechargeable-emergency-light-5-790085-2.webp"
+   "img/p/h101-1.webp",
+   "img/p/h101-2.webp"
   ],
-  "cost": 870.0,
   "price": 1199,
   "compare": 0,
-  "sku": "MKZ-790085",
   "variants": [],
   "masla": [
    "ls",
@@ -18,7 +16,6 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/rechargeable-emergency-light-5/790085",
   "name": "COB Rechargeable Keychain Work Light",
   "tag": "Pocket-size bright light for load-shedding, bikes and camping",
   "hl": [
@@ -27,23 +24,23 @@
    "Clip it to your keys, bag or bike",
    "A handy torch for every light cut"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H101",
+  "slug": "cob-rechargeable-keychain-work-light-h101"
  },
  {
-  "id": "rechargeable-table-lamp-790495",
+  "id": "H102",
   "title": "Rechargeable Table Lamp",
   "desc": "<p>Material: ABS Plastic</p><p>Color: White</p><p>Package Includes: 1 x Rechargeable Table Lamp</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ94300001477PMGTIM</p>",
   "images": [
-   "img/p/rechargeable-table-lamp-790495-1.webp",
-   "img/p/rechargeable-table-lamp-790495-2.webp",
-   "img/p/rechargeable-table-lamp-790495-3.webp",
-   "img/p/rechargeable-table-lamp-790495-4.webp",
-   "img/p/rechargeable-table-lamp-790495-6.webp"
+   "img/p/h102-1.webp",
+   "img/p/h102-2.webp",
+   "img/p/h102-3.webp",
+   "img/p/h102-4.webp",
+   "img/p/h102-5.webp"
   ],
-  "cost": 1499.0,
   "price": 2099,
   "compare": 0,
-  "sku": "MKZ-790495",
   "variants": [],
   "masla": [
    "gf",
@@ -51,7 +48,6 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/rechargeable-table-lamp/790495",
   "name": "Crystal Touch Table Lamp, RGB + Remote",
   "tag": "A crystal lamp that changes the whole mood of a room",
   "hl": [
@@ -60,23 +56,23 @@
    "Rechargeable, so it works without a wire",
    "A gift that looks expensive"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H102",
+  "slug": "crystal-touch-table-lamp-rgb-remote-h102"
  },
  {
-  "id": "solar-sensor-lamp-790503",
+  "id": "H103",
   "title": "Solar Sensor Lamp",
   "desc": "<p>Material: ABS Plastic</p><p>Color: Black</p><p>Package Includes: 1 x Solar Sensor Lamp</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ94300001482PMGTIM</p>",
   "images": [
-   "img/p/solar-sensor-lamp-790503-1.webp",
-   "img/p/solar-sensor-lamp-790503-2.webp",
-   "img/p/solar-sensor-lamp-790503-3.webp",
-   "img/p/solar-sensor-lamp-790503-4.webp",
-   "img/p/solar-sensor-lamp-790503-6.webp"
+   "img/p/h103-1.webp",
+   "img/p/h103-2.webp",
+   "img/p/h103-3.webp",
+   "img/p/h103-4.webp",
+   "img/p/h103-5.webp"
   ],
-  "cost": 1499.0,
   "price": 2099,
   "compare": 0,
-  "sku": "MKZ-790503",
   "variants": [],
   "masla": [
    "ls",
@@ -84,7 +80,6 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/solar-sensor-lamp/790503",
   "name": "Solar Motion-Sensor Wall Lamp",
   "tag": "Free light for gates, porches and walls: no wiring, no bill",
   "hl": [
@@ -93,24 +88,24 @@
    "3 lighting modes (per supplier)",
    "Waterproof IP65 for outdoor walls"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H103",
+  "slug": "solar-motion-sensor-wall-lamp-h103"
  },
  {
-  "id": "rechargeable-led-headlamp-with-motion-sensor-790994",
+  "id": "H104",
   "title": "Rechargeable LED Headlamp with Motion Sensor",
   "desc": "<p>Material: ABS Plastic</p><p>Color: Black</p><p>Package Includes: 1 x Head LED Light</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ16300000144WRSR</p>",
   "images": [
-   "img/p/rechargeable-led-headlamp-with-motion-sensor-790994-1.webp",
-   "img/p/rechargeable-led-headlamp-with-motion-sensor-790994-2.webp",
-   "img/p/rechargeable-led-headlamp-with-motion-sensor-790994-3.webp",
-   "img/p/rechargeable-led-headlamp-with-motion-sensor-790994-4.webp",
-   "img/p/rechargeable-led-headlamp-with-motion-sensor-790994-5.webp",
-   "img/p/rechargeable-led-headlamp-with-motion-sensor-790994-6.webp"
+   "img/p/h104-1.webp",
+   "img/p/h104-2.webp",
+   "img/p/h104-3.webp",
+   "img/p/h104-4.webp",
+   "img/p/h104-5.webp",
+   "img/p/h104-6.webp"
   ],
-  "cost": 1250.0,
   "price": 1699,
   "compare": 0,
-  "sku": "MKZ-790994",
   "variants": [],
   "masla": [
    "ls",
@@ -118,7 +113,6 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/rechargeable-led-headlamp-with-motion-sensor/790994",
   "name": "Rechargeable LED Headlamp with Motion Sensor",
   "tag": "Hands-free light for bikes, repairs and camping",
   "hl": [
@@ -127,32 +121,31 @@
    "Rechargeable, so no batteries to buy",
    "Adjustable head strap"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H104",
+  "slug": "rechargeable-led-headlamp-with-motion-sensor-h104"
  },
  {
-  "id": "usb-rechargeable-portable-fan-for-home-office-100000153",
+  "id": "H105",
   "title": "USB Rechargeable Portable Fan for Home Office",
   "desc": "<p>Product Code: RN00153</p>",
   "images": [
-   "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-5.webp",
-   "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-1.webp",
-   "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-2.webp",
-   "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-3.webp",
-   "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-4.webp",
-   "img/p/usb-rechargeable-portable-fan-for-home-office-100000153-6.webp"
+   "img/p/h105-1.webp",
+   "img/p/h105-2.webp",
+   "img/p/h105-3.webp",
+   "img/p/h105-4.webp",
+   "img/p/h105-5.webp",
+   "img/p/h105-6.webp"
   ],
-  "cost": 3513.0,
   "price": 4799,
   "compare": 0,
-  "sku": "MKZ-100000153",
   "variants": [],
   "masla": [
    "ls",
    "kt"
   ],
-  "video": "https://static.markaz.app/appContentVideos/789042007293/video_1.mp4",
+  "video": "vid/h105.mp4",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/usb-rechargeable-portable-fan-for-home-office/100000153",
   "name": "Desk Fan with RGB Light, USB Rechargeable",
   "tag": "A quiet fan with a light ring for your desk or bedside",
   "hl": [
@@ -161,32 +154,31 @@
    "Quiet, so it won't disturb sleep",
    "USB rechargeable for light cuts"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H105",
+  "slug": "desk-fan-with-rgb-light-usb-rechargeable-h105"
  },
  {
-  "id": "motion-sensor-light-socket-automatic-bulb-holder-for-home-788609",
+  "id": "H106",
   "title": "Motion Sensor Light Socket Automatic Bulb Holder for Home",
   "desc": "<p>Material: Plastic (Fire Safe)</p><p>Upgrade your lighting with this PIR Motion Sensor Light Socket featuring automatic ON/OFF control. The smart motion sensor detects human movement and turns the connected light bulb ON automatically, switching it OFF after inactivity. Ideal for home entrances, porches, garages, hallways, staircases, basements and corridors. This practical automatic lamp holder offers hands-free operation, convenient lighting and helps reduce unnecessary electricity usage. Perfect for modern home and security ligh</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ1787200104ZZJJTS</p>",
   "images": [
-   "img/p/motion-sensor-light-socket-automatic-bulb-holder-for-home-788609-1.webp",
-   "img/p/motion-sensor-light-socket-automatic-bulb-holder-for-home-788609-2.webp",
-   "img/p/motion-sensor-light-socket-automatic-bulb-holder-for-home-788609-3.webp",
-   "img/p/motion-sensor-light-socket-automatic-bulb-holder-for-home-788609-4.webp",
-   "img/p/motion-sensor-light-socket-automatic-bulb-holder-for-home-788609-5.webp",
-   "img/p/motion-sensor-light-socket-automatic-bulb-holder-for-home-788609-6.webp"
+   "img/p/h106-1.webp",
+   "img/p/h106-2.webp",
+   "img/p/h106-3.webp",
+   "img/p/h106-4.webp",
+   "img/p/h106-5.webp",
+   "img/p/h106-6.webp"
   ],
-  "cost": 1220.0,
   "price": 1699,
   "compare": 0,
-  "sku": "MKZ-788609",
   "variants": [],
   "masla": [
    "kt",
    "ls"
   ],
-  "video": "https://static.markaz.app/pakistan/products/1787-197-MZ1787200104ZZJJTS-788609001-product-2.mp4",
+  "video": "vid/h106.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/motion-sensor-light-socket-automatic-bulb-holder-for-home/788609",
   "name": "Motion Sensor Bulb Holder (Auto ON/OFF)",
   "tag": "Lights turn on when you walk in and off when you leave",
   "hl": [
@@ -195,20 +187,20 @@
    "Fits a normal bulb socket, with no rewiring",
    "For stairs, gates, garages and corridors"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H106",
+  "slug": "motion-sensor-bulb-holder-auto-on-off-h106"
  },
  {
-  "id": "rechargeable-led-torch-light-782460",
+  "id": "H107",
   "title": "Rechargeable LED Torch Light",
   "desc": "<p>Material: Plastic</p><p>Charging Ports: Type-C</p><p>Product Feature: Rechargeable</p><p>Color: White</p><p>Package Includes: 1 x LED Torch Light</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3501200075SIES</p>",
   "images": [
-   "img/p/rechargeable-led-torch-light-782460-1.webp",
-   "img/p/rechargeable-led-torch-light-782460-2.webp"
+   "img/p/h107-1.webp",
+   "img/p/h107-2.webp"
   ],
-  "cost": 1320.0,
   "price": 1799,
   "compare": 0,
-  "sku": "MKZ-782460",
   "variants": [],
   "masla": [
    "ls",
@@ -216,7 +208,6 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/rechargeable-led-torch-light/782460",
   "name": "Rechargeable Pen Torch Light",
   "tag": "A slim torch that fits any pocket",
   "hl": [
@@ -224,24 +215,24 @@
    "Type-C rechargeable",
    "Keep one in your bag, car or drawer"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H107",
+  "slug": "rechargeable-pen-torch-light-h107"
  },
  {
-  "id": "a9-mini-camera-790501",
+  "id": "H108",
   "title": "A9 mini Camera",
   "desc": "<p>Material: ABS Plastic</p><p>Color: Black</p><p>Package Includes: 1 x Camera</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ94300001480PMGTIM</p>",
   "images": [
-   "img/p/a9-mini-camera-790501-1.webp",
-   "img/p/a9-mini-camera-790501-2.webp",
-   "img/p/a9-mini-camera-790501-3.webp",
-   "img/p/a9-mini-camera-790501-4.webp",
-   "img/p/a9-mini-camera-790501-5.webp",
-   "img/p/a9-mini-camera-790501-6.webp"
+   "img/p/h108-1.webp",
+   "img/p/h108-2.webp",
+   "img/p/h108-3.webp",
+   "img/p/h108-4.webp",
+   "img/p/h108-5.webp",
+   "img/p/h108-6.webp"
   ],
-  "cost": 1399.0,
   "price": 1899,
   "compare": 0,
-  "sku": "MKZ-790501",
   "variants": [],
   "masla": [
    "kt",
@@ -249,7 +240,6 @@
   ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/a9-mini-camera/790501",
   "name": "A9 Mini WiFi Security Camera",
   "tag": "Watch your home, shop or baby live on your phone",
   "hl": [
@@ -258,22 +248,22 @@
    "Mount or stand options (per supplier photos)",
    "Good for shops, homes and offices"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H108",
+  "slug": "a9-mini-wifi-security-camera-h108"
  },
  {
-  "id": "a31-transparent-charging-case-tws-earbuds-with-digital-led-786885",
+  "id": "H109",
   "title": "A31 Transparent Charging Case TWS Earbuds with Digital LED",
   "desc": "<p>A31 Transparent Charging Case TWS Earbuds with Digital LED Display. Wireless Bluetooth connectivity, long battery life, comfortable ergonomic fit, and crystal clear sound quality. Perfect for daily use, gym, and travel.</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3459200013MIMT</p>",
   "images": [
-   "img/p/a31-transparent-charging-case-tws-earbuds-with-digital-led-786885-1.webp",
-   "img/p/a31-transparent-charging-case-tws-earbuds-with-digital-led-786885-2.webp",
-   "img/p/a31-transparent-charging-case-tws-earbuds-with-digital-led-786885-3.webp",
-   "img/p/a31-transparent-charging-case-tws-earbuds-with-digital-led-786885-4.webp"
+   "img/p/h109-1.webp",
+   "img/p/h109-2.webp",
+   "img/p/h109-3.webp",
+   "img/p/h109-4.webp"
   ],
-  "cost": 820.0,
   "price": 1199,
   "compare": 0,
-  "sku": "MKZ-786885",
   "variants": [],
   "masla": [
    "ph",
@@ -281,7 +271,6 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/a31-transparent-charging-case-tws-earbuds-with-digital-led/786885",
   "name": "A31 Wireless Earbuds with Digital Display",
   "tag": "Clear calls and music, with a battery % display on the case",
   "hl": [
@@ -289,24 +278,24 @@
    "Wireless Bluetooth connection",
    "Comfortable fit for daily use, the gym and travel"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H109",
+  "slug": "a31-wireless-earbuds-with-digital-display-h109"
  },
  {
-  "id": "3-axis-adjustable-magnetic-suction-cup-phone-holder-787324",
+  "id": "H110",
   "title": "3-Axis Adjustable Magnetic Suction Cup Phone Holder",
   "desc": "<p>3-Axis Adjustable Magnetic Suction Cup Phone Holder**</p><p>Enjoy convenient hands-free phone viewing with this adjustable magnetic phone holder. Its foldable design and multi-angle adjustment make it suitable for desks, tables and other smooth surfaces.</p><p>**Key Features:**</p><p>- Strong Magnetic Phone Holding Design</p><p>- 3-Axis Adjustable Viewing Angle</p><p>- 180° and 360° Rotation</p><p>- Foldable and Portable Design</p><p>- Suction Cup Base for Surface Mounting</p><p>- Locking Knob for Added Stability</p><p>- Adjustable for Comforta</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ2674200210OKS</p>",
   "images": [
-   "img/p/3-axis-adjustable-magnetic-suction-cup-phone-holder-787324-1.webp",
-   "img/p/3-axis-adjustable-magnetic-suction-cup-phone-holder-787324-2.webp",
-   "img/p/3-axis-adjustable-magnetic-suction-cup-phone-holder-787324-3.webp",
-   "img/p/3-axis-adjustable-magnetic-suction-cup-phone-holder-787324-4.webp",
-   "img/p/3-axis-adjustable-magnetic-suction-cup-phone-holder-787324-5.webp",
-   "img/p/3-axis-adjustable-magnetic-suction-cup-phone-holder-787324-6.webp"
+   "img/p/h110-1.webp",
+   "img/p/h110-2.webp",
+   "img/p/h110-3.webp",
+   "img/p/h110-4.webp",
+   "img/p/h110-5.webp",
+   "img/p/h110-6.webp"
   ],
-  "cost": 720.0,
   "price": 999,
   "compare": 0,
-  "sku": "MKZ-787324",
   "variants": [],
   "masla": [
    "ph",
@@ -314,7 +303,6 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/3-axis-adjustable-magnetic-suction-cup-phone-holder/787324",
   "name": "Magnetic Suction Phone Holder, 3-Axis",
   "tag": "Hands-free phone viewing on any smooth surface",
   "hl": [
@@ -323,28 +311,27 @@
    "Suction base for desks, tables and car dashboards",
    "Folds flat when not in use"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H110",
+  "slug": "magnetic-suction-phone-holder-3-axis-h110"
  },
  {
-  "id": "handheld-led-uv-money-detector-fake-currency-note-checker-789745",
+  "id": "H111",
   "title": "Handheld LED UV Money Detector Fake Currency Note Checker",
   "desc": "<p>Highlights / Short Description:</p><p>Accurate UV Counterfeit Detection: High-intensity ultraviolet (UV) LED light instantly reveals hidden security threads, watermarks, and fluorescent markings on banknotes.</p><p>Built-In White LED Flashlight: Dual-purpose bright white LED light allows clear watermark verification and doubles as an everyday emergency torch.</p><p>Compact &amp; Lightweight Design: Pocket-sized handheld body with a wrist strap makes it easy to carry and operate with one hand anywhere.</p><p>Works on Al</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200181BT</p>",
   "images": [
-   "img/p/handheld-led-uv-money-detector-fake-currency-note-checker-789745-1.webp",
-   "img/p/handheld-led-uv-money-detector-fake-currency-note-checker-789745-2.webp",
-   "img/p/handheld-led-uv-money-detector-fake-currency-note-checker-789745-4.webp"
+   "img/p/h111-1.webp",
+   "img/p/h111-2.webp",
+   "img/p/h111-3.webp"
   ],
-  "cost": 659.0,
   "price": 899,
   "compare": 0,
-  "sku": "MKZ-789745",
   "variants": [],
   "masla": [
    "kt"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/handheld-led-uv-money-detector-fake-currency-note-checker/789745",
   "name": "UV Fake Note Checker + LED Torch",
   "tag": "Check notes in a second, with a white torch built in",
   "hl": [
@@ -352,28 +339,27 @@
    "White LED torch for everyday use",
    "Small enough for a shop counter or pocket"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H111",
+  "slug": "uv-fake-note-checker-led-torch-h111"
  },
  {
-  "id": "led-frame-most-trending-size7x10-788287",
+  "id": "H112",
   "title": "LED Frame Most Trending, size7x10",
   "desc": "<p>LED Photo Frame – Most Trending Gift!</p><p>Make your special moments shine with our beautiful 7×10 Inches LED Photo Frame!</p><p>Perfect Gift for Every Occasion</p><p>- Beautiful LED Light Border</p><p>- Premium &amp; Elegant Design</p><p>- Personalized Photo Display</p><p>- Romantic &amp; Attractive Look</p><p>- Perfect for Birthday, Anniversary &amp; Special Moments</p><p>- Best Gift for Friends, Family &amp; Loved Ones</p><p>Size: 7 × 10 Inches</p><p>Turn your favorite memories into a beautiful glowing gift!</p><p>Order Now – Limited Stock Available!</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3922200001SGWHUS</p>",
   "images": [
-   "img/p/led-frame-most-trending-size7x10-788287-1.webp",
-   "img/p/led-frame-most-trending-size7x10-788287-2.webp",
-   "img/p/led-frame-most-trending-size7x10-788287-3.webp"
+   "img/p/h112-1.webp",
+   "img/p/h112-2.webp",
+   "img/p/h112-3.webp"
   ],
-  "cost": 2320.0,
   "price": 3199,
   "compare": 0,
-  "sku": "MKZ-788287",
   "variants": [],
   "masla": [
    "gf"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/led-frame-most-trending-size7x10/788287",
   "name": "LED Photo Frame 7×10\" (Gift)",
   "tag": "Put your favourite photo in a glowing frame",
   "hl": [
@@ -381,24 +367,24 @@
    "7×10 inch size, ready for a shelf or wall",
    "A great gift for birthdays and anniversaries"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H112",
+  "slug": "led-photo-frame-7-10-gift-h112"
  },
  {
-  "id": "smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382",
+  "id": "H113",
   "title": "Smart Fascia Massage Gun JY-760 | Deep Tissue Muscle Mas",
   "desc": "<p>•  Material: ABS Plastic</p><p>•  Product Feature: Mini</p><p>•  Color: Black, Grey, Golden</p><p>•  Package Includes: 1 x Massager Gun</p><p>•  Battery Capacity: 1200 mAh</p><p>•  Standby Time: 6 Hours</p><p>•  Voltage: 5 Volts</p><p>•  Watts: 20 Watt</p><p>•  Weight: 450 Gram</p><p>•  Length: 22 Cm</p><p>•  Width: 15 Cm</p><p>•  Height: 6 Cm</p><p>•  Pack Of 1</p><p>•  ? Model: JY-760</p><p>•  ? Deep Tissue Muscle Massage</p><p>•  ? 6 Adjustable Speed Levels</p><p>•  ? 4 Interchangeable Massage Heads</p><p>•  ? USB Rechargeable</p><p>•  ? Lightweight Design</p><p>•  ? Ergonomic Comfortable Grip</p><p>•  ? Low N</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3526200252GECS</p>",
   "images": [
-   "img/p/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382-1.webp",
-   "img/p/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382-2.webp",
-   "img/p/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382-3.webp",
-   "img/p/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382-4.webp",
-   "img/p/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382-5.webp",
-   "img/p/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382-6.webp"
+   "img/p/h113-1.webp",
+   "img/p/h113-2.webp",
+   "img/p/h113-3.webp",
+   "img/p/h113-4.webp",
+   "img/p/h113-5.webp",
+   "img/p/h113-6.webp"
   ],
-  "cost": 2500.0,
   "price": 3399,
   "compare": 0,
-  "sku": "MKZ-790382",
   "variants": [],
   "masla": [
    "hl",
@@ -406,7 +392,6 @@
   ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas/790382",
   "name": "Mini Massage Gun JY-760 (4 Heads)",
   "tag": "Deep muscle relief for your back, legs and neck",
   "hl": [
@@ -415,23 +400,23 @@
    "1200 mAh rechargeable battery (supplier spec)",
    "450 g and compact, so it travels well"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H113",
+  "slug": "mini-massage-gun-jy-760-4-heads-h113"
  },
  {
-  "id": "heavy-duty-5-1-latest-edition-neck-face-lift-massager-789092",
+  "id": "H114",
   "title": "Heavy Duty 5.1 Latest Edition Neck & Face Lift Massager",
   "desc": "<p>Material: ABS Plastic</p><p>Product Feature: Mini</p><p>Color: Black</p><p>Package Includes: 1 x Neck Massager</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200165BT</p>",
   "images": [
-   "img/p/heavy-duty-5-1-latest-edition-neck-face-lift-massager-789092-1.webp",
-   "img/p/heavy-duty-5-1-latest-edition-neck-face-lift-massager-789092-2.webp",
-   "img/p/heavy-duty-5-1-latest-edition-neck-face-lift-massager-789092-3.webp",
-   "img/p/heavy-duty-5-1-latest-edition-neck-face-lift-massager-789092-4.webp",
-   "img/p/heavy-duty-5-1-latest-edition-neck-face-lift-massager-789092-5.webp"
+   "img/p/h114-1.webp",
+   "img/p/h114-2.webp",
+   "img/p/h114-3.webp",
+   "img/p/h114-4.webp",
+   "img/p/h114-5.webp"
   ],
-  "cost": 1558.0,
   "price": 2199,
   "compare": 0,
-  "sku": "MKZ-789092",
   "variants": [],
   "masla": [
    "hl",
@@ -439,7 +424,6 @@
   ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/heavy-duty-5-1-latest-edition-neck-face-lift-massager/789092",
   "name": "4-in-1 Neck & Face Massager",
   "tag": "An easy neck and face care routine at home",
   "hl": [
@@ -447,21 +431,21 @@
    "Cordless and rechargeable",
    "Compact and travel-friendly"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H114",
+  "slug": "4-in-1-neck-face-massager-h114"
  },
  {
-  "id": "scalp-massager-785148",
+  "id": "H115",
   "title": "Scalp Massager",
   "desc": "<p>Material: Plastic</p><p>Color: White</p><p>Package Includes: 1 x Scalp Massager</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3599200036EECESP</p>",
   "images": [
-   "img/p/scalp-massager-785148-1.webp",
-   "img/p/scalp-massager-785148-2.webp",
-   "img/p/scalp-massager-785148-3.webp"
+   "img/p/h115-1.webp",
+   "img/p/h115-2.webp",
+   "img/p/h115-3.webp"
   ],
-  "cost": 2570.0,
   "price": 3499,
   "compare": 0,
-  "sku": "MKZ-785148",
   "variants": [],
   "masla": [
    "hl",
@@ -469,7 +453,6 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/scalp-massager/785148",
   "name": "Electric Scalp Massager",
   "tag": "Relaxes your head after long study or work days",
   "hl": [
@@ -477,26 +460,25 @@
    "One-touch control",
    "A relaxing gift for parents"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H115",
+  "slug": "electric-scalp-massager-h115"
  },
  {
-  "id": "wooden-foot-massage-roller-for-relaxation-788037",
+  "id": "H116",
   "title": "Wooden Foot Massage Roller for Relaxation",
   "desc": "<p>Material: Aluminium</p><p>Color: Beige</p><p>Package Includes: 1 x Foot Massager</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3550200008RA</p>",
   "images": [
-   "img/p/wooden-foot-massage-roller-for-relaxation-788037-1.webp"
+   "img/p/h116-1.webp"
   ],
-  "cost": 970.0,
   "price": 1399,
   "compare": 0,
-  "sku": "MKZ-788037",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/wooden-foot-massage-roller-for-relaxation/788037",
   "name": "Wooden Foot Massage Roller",
   "tag": "Roll away tired feet after a long day",
   "hl": [
@@ -504,29 +486,28 @@
    "Use it under a desk or sofa",
    "Simple, sturdy roller design"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H116",
+  "slug": "wooden-foot-massage-roller-h116"
  },
  {
-  "id": "colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173",
+  "id": "H117",
   "title": "Colorful Photon Led Beauty Mask Red Light Facial Mask Device Phototherapy Beauty Salon Mask Skin Rejuvenation Mask Beauty Device",
   "desc": "<p>Product Code: RN00173</p>",
   "images": [
-   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-5.webp",
-   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-1.webp",
-   "img/p/colorful-photon-led-beauty-mask-red-light-facial-mask-device-100000173-2.webp"
+   "img/p/h117-1.webp",
+   "img/p/h117-2.webp",
+   "img/p/h117-3.webp"
   ],
-  "cost": 3611.0,
   "price": 4899,
   "compare": 0,
-  "sku": "MKZ-100000173",
   "variants": [],
   "masla": [
    "hl",
    "gf"
   ],
-  "video": "https://static.markaz.app/appContentVideos/647927888137/video_1.mp4",
+  "video": "vid/h117.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/colorful-photon-led-beauty-mask-red-light-facial-mask-device-phototherapy-beauty-salon-mask-skin-rejuvenation-mask-beauty-device/100000173",
   "name": "7-Colour LED Face Mask",
   "tag": "LED light colours for your home skin-care routine",
   "hl": [
@@ -534,10 +515,12 @@
    "Wear it at home while you relax",
    "Gift-ready box"
   ],
-  "autoPrice": true
+  "autoPrice": true,
+  "code": "H117",
+  "slug": "7-colour-led-face-mask-h117"
  },
  {
-  "id": "1-4l-oil-filter-pot-with-stainless-steel-mesh-strainer-can-789740",
+  "id": "H118",
   "title": "1.4L Oil Filter Pot with Stainless Steel Mesh Strainer Can",
   "name": "1.4L Oil Filter Pot with Strainer",
   "tag": "Reuse frying oil cleanly: the mesh strainer catches every crumb",
@@ -548,25 +531,24 @@
   ],
   "desc": "<p>Keep your cooking oil clean and reusable with this High Quality 1.4L Fryer Oil Filter Pot. Designed with a strong carbon steel body and a stainless steel fine mesh strainer, this oil can effectively filters food particles from used oil, helping you save money and reduce waste.</p><p>The ergonomic handle ensures a comfortable grip, while the anti-drip spout allows smooth pouring without spills. Its compact 1.4-liter capacity makes it perfect for home kitchens, whether you are frying chicken, samosas,</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200177BT</p>",
   "images": [
-   "img/p/1-4l-oil-filter-pot-with-stainless-steel-mesh-strainer-can-789740-1.webp",
-   "img/p/1-4l-oil-filter-pot-with-stainless-steel-mesh-strainer-can-789740-2.webp",
-   "img/p/1-4l-oil-filter-pot-with-stainless-steel-mesh-strainer-can-789740-3.webp"
+   "img/p/h118-1.webp",
+   "img/p/h118-2.webp",
+   "img/p/h118-3.webp"
   ],
-  "cost": 1569.0,
   "price": 2199,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789740",
   "variants": [],
   "masla": [
    "kt"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/1-4l-oil-filter-pot-with-stainless-steel-mesh-strainer-can/789740"
+  "code": "H118",
+  "slug": "1-4l-oil-filter-pot-with-strainer-h118"
  },
  {
-  "id": "1300ml-ice-cream-bottle-789419",
+  "id": "H119",
   "title": "1300ml Ice Cream Bottle",
   "name": "1300ml Ice Cream Style Water Bottle",
   "tag": "A fun, big bottle that kids actually want to carry",
@@ -577,24 +559,23 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Package Includes: 1 x Water Bottle</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ94300001450PMGTIM</p>",
   "images": [
-   "img/p/1300ml-ice-cream-bottle-789419-1.webp"
+   "img/p/h119-1.webp"
   ],
-  "cost": 1269.0,
   "price": 1799,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789419",
   "variants": [],
   "masla": [
    "kt",
    "gf"
   ],
-  "video": "https://static.markaz.app/pakistan/products/943-175-MZ94300001450PMGTIM-789419001-product-1.mp4",
+  "video": "vid/h119.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/1300ml-ice-cream-bottle/789419"
+  "code": "H119",
+  "slug": "1300ml-ice-cream-style-water-bottle-h119"
  },
  {
-  "id": "2-in-1-manual-dumpling-samosa-maker-dough-press-machine-789749",
+  "id": "H120",
   "title": "2 in 1 Manual Dumpling & Samosa Maker Dough Press Machine",
   "name": "2-in-1 Samosa & Dumpling Maker",
   "tag": "Perfect samosas and dumplings without the mess",
@@ -605,27 +586,26 @@
   ],
   "desc": "<p>Key Highlights:</p><p>• 2-in-1 Dough Press &amp; Dumpling Mould: Press round pastry wrappers on one side and shape perfectly sealed dumplings, samosas, or gujiyas on the other in seconds.</p><p>• Fast &amp; Effortless Operation: No rolling pin skills needed—simply place dough, press flat, add filling, and fold to make uniform dumplings effortlessly.</p><p>• Tight &amp; Leak-Proof Sealing: Crimped wavy edges create a secure, tight seal so fillings never leak out during boiling, steaming, frying, or baking.</p><p>• Food-Grade &amp; Dura</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200185BT</p>",
   "images": [
-   "img/p/2-in-1-manual-dumpling-samosa-maker-dough-press-machine-789749-1.webp",
-   "img/p/2-in-1-manual-dumpling-samosa-maker-dough-press-machine-789749-2.webp",
-   "img/p/2-in-1-manual-dumpling-samosa-maker-dough-press-machine-789749-3.webp",
-   "img/p/2-in-1-manual-dumpling-samosa-maker-dough-press-machine-789749-4.webp",
-   "img/p/2-in-1-manual-dumpling-samosa-maker-dough-press-machine-789749-5.webp"
+   "img/p/h120-1.webp",
+   "img/p/h120-2.webp",
+   "img/p/h120-3.webp",
+   "img/p/h120-4.webp",
+   "img/p/h120-5.webp"
   ],
-  "cost": 569.0,
   "price": 799,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789749",
   "variants": [],
   "masla": [
    "kt"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/2-in-1-manual-dumpling-samosa-maker-dough-press-machine/789749"
+  "code": "H120",
+  "slug": "2-in-1-samosa-dumpling-maker-h120"
  },
  {
-  "id": "2-liter-fast-boil-electric-kettle-stainless-steel-788762",
+  "id": "H121",
   "title": "2 Liter Fast Boil Electric Kettle Stainless Steel",
   "name": "2L Fast-Boil Electric Kettle (Steel)",
   "tag": "Hot water for chai in minutes, no stove needed",
@@ -636,17 +616,15 @@
   ],
   "desc": "<p>•  Material: Stainless Steel</p><p>•  Number Of Pieces: 1 Pc</p><p>•  Product Feature: Simpler &amp; Faster</p><p>•  Color: Black</p><p>•  Package Includes: 1 x Electric Kettle</p><p>•  Capacity: 2 Liters</p><p>•  • Material: Stainless Steel</p><p>•  • Number Of Pieces: 1 Pc</p><p>•  • Product Feature: Fast Boil</p><p>•  • Color: Silver</p><p>•  • Package Includes: 1 x Electric Kettle</p><p>•  • Capacity: 2 Liters</p><p>•  • Note: There might be an error of 1-3 cm due to</p><p>•  Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences m</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3526200150GECS</p>",
   "images": [
-   "img/p/2-liter-fast-boil-electric-kettle-stainless-steel-788762-1.webp",
-   "img/p/2-liter-fast-boil-electric-kettle-stainless-steel-788762-2.webp",
-   "img/p/2-liter-fast-boil-electric-kettle-stainless-steel-788762-3.webp",
-   "img/p/2-liter-fast-boil-electric-kettle-stainless-steel-788762-4.webp",
-   "img/p/2-liter-fast-boil-electric-kettle-stainless-steel-788762-5.webp"
+   "img/p/h121-1.webp",
+   "img/p/h121-2.webp",
+   "img/p/h121-3.webp",
+   "img/p/h121-4.webp",
+   "img/p/h121-5.webp"
   ],
-  "cost": 2070.0,
   "price": 2799,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-788762",
   "variants": [],
   "masla": [
    "kt",
@@ -654,10 +632,11 @@
   ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/2-liter-fast-boil-electric-kettle-stainless-steel/788762"
+  "code": "H121",
+  "slug": "2l-fast-boil-electric-kettle-steel-h121"
  },
  {
-  "id": "200ml-duck-spray-oil-bottle-for-cooking-oil-sprayer-for-789683",
+  "id": "H122",
   "title": "200ml duck spray Oil Bottle for Cooking Oil Sprayer For",
   "name": "Oil Spray Bottle (200ml)",
   "tag": "Use less oil and cook healthier",
@@ -668,28 +647,27 @@
   ],
   "desc": "<p>￼Ab Khane Mein Tel Dalna Bilkul Asan Aur Healthy Ho Gaya Hai.</p><p>Ye Oil Spray Bottle Aap Ke Kitchen Ki Sab Se Pyari Cheez Ban Jaye Gi. Is Mein Aap Olive Oil, Ghee, Ya Koi Bhi Liquid Oil Bhar Sakti Hain. Har Baar Jab Aap Is Ko Dabain Gi, To Sirf 1/4 Teaspoon Oil Nikle Ga, Na Zyada Na Kam. Matlab Tel Bache Ga Bhi, Aur Khana Bhi Healthy Bane Ga.</p><p>Is Ka Nozzle Adjustable Hai, Aap Chahein To Halki Si Mist Banayein, Ya Seedha Stream. Air Fryer Mein, BBQ Par, Tikke Par, Salad Par, Roti Wale Taway Par, Ha</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ4106200005ALANCASE</p>",
   "images": [
-   "img/p/200ml-duck-spray-oil-bottle-for-cooking-oil-sprayer-for-789683-1.webp",
-   "img/p/200ml-duck-spray-oil-bottle-for-cooking-oil-sprayer-for-789683-2.webp",
-   "img/p/200ml-duck-spray-oil-bottle-for-cooking-oil-sprayer-for-789683-3.webp",
-   "img/p/200ml-duck-spray-oil-bottle-for-cooking-oil-sprayer-for-789683-4.webp",
-   "img/p/200ml-duck-spray-oil-bottle-for-cooking-oil-sprayer-for-789683-5.webp",
-   "img/p/200ml-duck-spray-oil-bottle-for-cooking-oil-sprayer-for-789683-6.webp"
+   "img/p/h122-1.webp",
+   "img/p/h122-2.webp",
+   "img/p/h122-3.webp",
+   "img/p/h122-4.webp",
+   "img/p/h122-5.webp",
+   "img/p/h122-6.webp"
   ],
-  "cost": 529.0,
   "price": 799,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789683",
   "variants": [],
   "masla": [
    "kt"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/200ml-duck-spray-oil-bottle-for-cooking-oil-sprayer-for/789683"
+  "code": "H122",
+  "slug": "oil-spray-bottle-200ml-h122"
  },
  {
-  "id": "2in1-electric-juicer-blender-790496",
+  "id": "H123",
   "title": "2in1 Electric Juicer Blender",
   "name": "2-in-1 Electric Juicer Blender",
   "tag": "Fresh juice and shakes at home",
@@ -700,27 +678,26 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Package Includes: 1 x Electric Juicer Blender</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ94300001478PMGTIM</p>",
   "images": [
-   "img/p/2in1-electric-juicer-blender-790496-1.webp",
-   "img/p/2in1-electric-juicer-blender-790496-2.webp",
-   "img/p/2in1-electric-juicer-blender-790496-3.webp",
-   "img/p/2in1-electric-juicer-blender-790496-4.webp",
-   "img/p/2in1-electric-juicer-blender-790496-6.webp"
+   "img/p/h123-1.webp",
+   "img/p/h123-2.webp",
+   "img/p/h123-3.webp",
+   "img/p/h123-4.webp",
+   "img/p/h123-5.webp"
   ],
-  "cost": 2199.0,
   "price": 2999,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-790496",
   "variants": [],
   "masla": [
    "kt"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/2in1-electric-juicer-blender/790496"
+  "code": "H123",
+  "slug": "2-in-1-electric-juicer-blender-h123"
  },
  {
-  "id": "4-in-1-adjustable-kitchen-knife-sharpener-manual-sharpening-789676",
+  "id": "H124",
   "title": "4 in 1 Adjustable Kitchen Knife Sharpener Manual Sharpening",
   "name": "4-in-1 Kitchen Knife Sharpener",
   "tag": "Make blunt knives sharp again in seconds",
@@ -731,27 +708,26 @@
   ],
   "desc": "<p>4-in-1 design for sharpening knives, scissors, and multiple blade types.</p><p>Features coarse and fine slots for effective sharpening and polishing.</p><p>Restores dull knives and blades to a razor-sharp edge.</p><p>Ergonomic handle ensures comfort and ease of use.</p><p>Non-slip base provides safety and stability during sharpening.￼￼￼￼￼</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ4106200004ALANCASE</p>",
   "images": [
-   "img/p/4-in-1-adjustable-kitchen-knife-sharpener-manual-sharpening-789676-1.webp",
-   "img/p/4-in-1-adjustable-kitchen-knife-sharpener-manual-sharpening-789676-3.webp",
-   "img/p/4-in-1-adjustable-kitchen-knife-sharpener-manual-sharpening-789676-4.webp",
-   "img/p/4-in-1-adjustable-kitchen-knife-sharpener-manual-sharpening-789676-5.webp",
-   "img/p/4-in-1-adjustable-kitchen-knife-sharpener-manual-sharpening-789676-6.webp"
+   "img/p/h124-1.webp",
+   "img/p/h124-2.webp",
+   "img/p/h124-3.webp",
+   "img/p/h124-4.webp",
+   "img/p/h124-5.webp"
   ],
-  "cost": 469.0,
   "price": 699,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789676",
   "variants": [],
   "masla": [
    "kt"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/4-in-1-adjustable-kitchen-knife-sharpener-manual-sharpening/789676"
+  "code": "H124",
+  "slug": "4-in-1-kitchen-knife-sharpener-h124"
  },
  {
-  "id": "400ml-bpa-free-glass-water-bottle-with-protective-shell-789739",
+  "id": "H125",
   "title": "400ml BPA Free Glass Water Bottle with Protective Shell",
   "name": "400ml Glass Water Bottle with Sleeve",
   "tag": "A glass bottle with a protective shell",
@@ -762,25 +738,24 @@
   ],
   "desc": "<p>The Nice BPA Free Glass Water Bottle (400ml) is a practical and stylish hydration solution for everyday use. Made from durable glass with a protective plastic shell, it ensures safety and long‑lasting performance. Its compact, handheld design makes it easy to carry to school, the gym, office, or while traveling.</p><p>Lightweight yet sturdy, this tumbler is BPA‑free, ensuring safe drinking without harmful chemicals. Perfect for both boys and girls, it combines convenience with modern design, making i</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200176BT</p>",
   "images": [
-   "img/p/400ml-bpa-free-glass-water-bottle-with-protective-shell-789739-1.webp",
-   "img/p/400ml-bpa-free-glass-water-bottle-with-protective-shell-789739-2.webp",
-   "img/p/400ml-bpa-free-glass-water-bottle-with-protective-shell-789739-3.webp"
+   "img/p/h125-1.webp",
+   "img/p/h125-2.webp",
+   "img/p/h125-3.webp"
   ],
-  "cost": 669.0,
   "price": 999,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789739",
   "variants": [],
   "masla": [
    "kt"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/400ml-bpa-free-glass-water-bottle-with-protective-shell/789739"
+  "code": "H125",
+  "slug": "400ml-glass-water-bottle-with-sleeve-h125"
  },
  {
-  "id": "1500w-1200w-electric-immersionwater-heating-electric-heater-789066",
+  "id": "H126",
   "title": "1500W/1200W  Electric ImmersionWater Heating Electric Heater",
   "name": "Electric Immersion Water Heater Rod",
   "tag": "Hot water for a bath when the geyser or gas fails",
@@ -791,16 +766,14 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: 1500W/1200W  Electric Immersion Rod For Water Heating, Foldable, Operates Smoothly, For Home Cinema, Portable, Waterproof, Easy To Use</p><p>Color: Off White</p><p>Package Includes: 1 x Electric Heater</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200158BT</p>",
   "images": [
-   "img/p/1500w-1200w-electric-immersionwater-heating-electric-heater-789066-1.webp",
-   "img/p/1500w-1200w-electric-immersionwater-heating-electric-heater-789066-2.webp",
-   "img/p/1500w-1200w-electric-immersionwater-heating-electric-heater-789066-3.webp",
-   "img/p/1500w-1200w-electric-immersionwater-heating-electric-heater-789066-4.webp"
+   "img/p/h126-1.webp",
+   "img/p/h126-2.webp",
+   "img/p/h126-3.webp",
+   "img/p/h126-4.webp"
   ],
-  "cost": 1569.0,
   "price": 2199,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789066",
   "variants": [],
   "masla": [
    "th",
@@ -808,10 +781,11 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/1500w-1200w-electric-immersionwater-heating-electric-heater/789066"
+  "code": "H126",
+  "slug": "electric-immersion-water-heater-rod-h126"
  },
  {
-  "id": "2in1-foldable-electric-mosquito-racket-bat-with-uv-light-789052",
+  "id": "H127",
   "title": "2in1 Foldable Electric Mosquito Racket Bat with UV Light",
   "name": "2-in-1 Mosquito Racket with UV Lamp",
   "tag": "Swat mosquitoes, or let the UV lamp catch them",
@@ -822,18 +796,16 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Color: White</p><p>Package Includes: 1 x Mosquito Mesh</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200154BT</p>",
   "images": [
-   "img/p/2in1-foldable-electric-mosquito-racket-bat-with-uv-light-789052-1.webp",
-   "img/p/2in1-foldable-electric-mosquito-racket-bat-with-uv-light-789052-2.webp",
-   "img/p/2in1-foldable-electric-mosquito-racket-bat-with-uv-light-789052-3.webp",
-   "img/p/2in1-foldable-electric-mosquito-racket-bat-with-uv-light-789052-4.webp",
-   "img/p/2in1-foldable-electric-mosquito-racket-bat-with-uv-light-789052-5.webp",
-   "img/p/2in1-foldable-electric-mosquito-racket-bat-with-uv-light-789052-6.webp"
+   "img/p/h127-1.webp",
+   "img/p/h127-2.webp",
+   "img/p/h127-3.webp",
+   "img/p/h127-4.webp",
+   "img/p/h127-5.webp",
+   "img/p/h127-6.webp"
   ],
-  "cost": 1869.0,
   "price": 2599,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789052",
   "variants": [],
   "masla": [
    "kt",
@@ -841,10 +813,11 @@
   ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/2in1-foldable-electric-mosquito-racket-bat-with-uv-light/789052"
+  "code": "H127",
+  "slug": "2-in-1-mosquito-racket-with-uv-lamp-h127"
  },
  {
-  "id": "affordable-and-accessible-solutions-heating-knee-pad-789041",
+  "id": "H128",
   "title": "Affordable And Accessible Solutions Heating Knee Pad",
   "name": "Heating Knee Pad",
   "tag": "Warm, soothing support for knees in winter",
@@ -855,14 +828,12 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Affordable And Accessible Solutions</p><p>Color: Black</p><p>Package Includes: 1 x Heating Knee Pad</p><p>Length: 4 Cm</p><p>Width: 5 Cm</p><p>Height: 3 Cm</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200150BT</p>",
   "images": [
-   "img/p/affordable-and-accessible-solutions-heating-knee-pad-789041-1.webp",
-   "img/p/affordable-and-accessible-solutions-heating-knee-pad-789041-2.webp"
+   "img/p/h128-1.webp",
+   "img/p/h128-2.webp"
   ],
-  "cost": 669.0,
   "price": 999,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789041",
   "variants": [],
   "masla": [
    "th",
@@ -871,10 +842,11 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/affordable-and-accessible-solutions-heating-knee-pad/789041"
+  "code": "H128",
+  "slug": "heating-knee-pad-h128"
  },
  {
-  "id": "affordable-and-accessible-solutions-muscle-strengthener-789073",
+  "id": "H129",
   "title": "Affordable And Accessible Solutions Muscle Strengthener",
   "name": "Muscle Strengthener Pad",
   "tag": "An easy home muscle workout aid",
@@ -885,25 +857,24 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Affordable And Accessible Solutions, Breathable And Hypoallergenic Materials For Sensitive Skin, Clinically-Proven Effectiveness For Specific Health Concerns, Compatible With Different Lifestyles, Compact And Lightweight For Travel Or Storage, Designed For Safety And Effectiveness</p><p>Color: Pink</p><p>Package Includes: 1 x Muscle Strengthener</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3445200160BT</p>",
   "images": [
-   "img/p/affordable-and-accessible-solutions-muscle-strengthener-789073-1.webp",
-   "img/p/affordable-and-accessible-solutions-muscle-strengthener-789073-2.webp",
-   "img/p/affordable-and-accessible-solutions-muscle-strengthener-789073-3.webp"
+   "img/p/h129-1.webp",
+   "img/p/h129-2.webp",
+   "img/p/h129-3.webp"
   ],
-  "cost": 690.0,
   "price": 999,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789073",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/affordable-and-accessible-solutions-muscle-strengthener/789073"
+  "code": "H129",
+  "slug": "muscle-strengthener-pad-h129"
  },
  {
-  "id": "digital-weight-scale-high-precision-electronic-body-weighi-788043",
+  "id": "H130",
   "title": "Digital Weight Scale – High Precision Electronic Body Weighi",
   "name": "Digital Weight Scale (Glass)",
   "tag": "Track your weight accurately at home",
@@ -914,26 +885,25 @@
   ],
   "desc": "<p>Material: Glass</p><p>Digital Weight Scale – High Precision</p><p>Description:</p><p>Keep track of your weight easily with this stylish Digital Weight Scale. Designed with a sleek black tempered glass platform and a clear blue LCD display for convenient weight measurement.</p><p>Features:</p><p>- Maximum Weight Capacity: 180 KG</p><p>- High Precision Sensors</p><p>- Large Blue LCD Display</p><p>- Durable Tempered Glass Platform</p><p>- Modern and Stylish Design</p><p>- Easy to Use</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3970200001MZCN</p>",
   "images": [
-   "img/p/digital-weight-scale-high-precision-electronic-body-weighi-788043-1.webp",
-   "img/p/digital-weight-scale-high-precision-electronic-body-weighi-788043-2.webp",
-   "img/p/digital-weight-scale-high-precision-electronic-body-weighi-788043-3.webp",
-   "img/p/digital-weight-scale-high-precision-electronic-body-weighi-788043-4.webp"
+   "img/p/h130-1.webp",
+   "img/p/h130-2.webp",
+   "img/p/h130-3.webp",
+   "img/p/h130-4.webp"
   ],
-  "cost": 1469.0,
   "price": 1999,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-788043",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/digital-weight-scale-high-precision-electronic-body-weighi/788043"
+  "code": "H130",
+  "slug": "digital-weight-scale-glass-h130"
  },
  {
-  "id": "120w-white-fast-charging-power-bank-with-digital-display-789377",
+  "id": "H131",
   "title": "120W White Fast Charging Power Bank with Digital Display",
   "name": "120W Fast Charging Power Bank (Digital Display)",
   "tag": "Fast charging for your phone through every light cut",
@@ -944,14 +914,12 @@
   ],
   "desc": "<p>120W White Super Fast Charging Power Bank with Digital Display</p><p>Upgrade your everyday charging experience with this stylish 120W White Power Bank. Designed with a modern white exterior, a sleek rectangular shape, and a digital battery display, this portable charger combines an attractive appearance with everyday convenience. It is a practical charging companion for home, office, travelling, and outdoor activities.</p><p>Premium and Elegant Design</p><p>Note: Please ensure to follow the instructions provided in the user manual for proper usage and safety precautions.</p><p>Product Code: MZ2674200223OKS</p>",
   "images": [
-   "img/p/120w-white-fast-charging-power-bank-with-digital-display-789377-1.webp",
-   "img/p/120w-white-fast-charging-power-bank-with-digital-display-789377-2.webp"
+   "img/p/h131-1.webp",
+   "img/p/h131-2.webp"
   ],
-  "cost": 3069.0,
   "price": 4199,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789377",
   "variants": [],
   "masla": [
    "ls",
@@ -960,10 +928,11 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/120w-white-fast-charging-power-bank-with-digital-display/789377"
+  "code": "H131",
+  "slug": "120w-fast-charging-power-bank-digital-display-h131"
  },
  {
-  "id": "2-earbuds-pro-2-wireless-anc-earbuds-super-bass-788915",
+  "id": "H132",
   "title": "2. Earbuds Pro 2 Wireless ANC Earbuds Super Bass",
   "name": "Earbuds Pro 2: ANC Wireless Earbuds",
   "tag": "Noise cancelling and deep bass at a budget price",
@@ -974,16 +943,14 @@
   ],
   "desc": "<p>Enjoy premium sound and sleek style with Earbuds Pro 2. Featuring Bluetooth 5.3, Active Noise Cancellation, Super Bass, and Clear Voice, they ensure all-day comfort. Built with durable white ABS plastic, the 360mAh battery offers 5-hour call time, 24-hour standby, and 5V/5W fast charge. Compact case included. Follow manual for safety. (341 characters)</p><p>Would you like a version with bullet points within the 350-character limit, or is this paragraph format good for your platform?</p><p>Note: Please ensure to follow the instructions provided in the user manual for proper usage and safety precautions.</p><p>Product Code: MZ3886200004GOMESP</p>",
   "images": [
-   "img/p/2-earbuds-pro-2-wireless-anc-earbuds-super-bass-788915-1.webp",
-   "img/p/2-earbuds-pro-2-wireless-anc-earbuds-super-bass-788915-2.webp",
-   "img/p/2-earbuds-pro-2-wireless-anc-earbuds-super-bass-788915-3.webp",
-   "img/p/2-earbuds-pro-2-wireless-anc-earbuds-super-bass-788915-4.webp"
+   "img/p/h132-1.webp",
+   "img/p/h132-2.webp",
+   "img/p/h132-3.webp",
+   "img/p/h132-4.webp"
   ],
-  "cost": 1120.0,
   "price": 1599,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-788915",
   "variants": [],
   "masla": [
    "ph",
@@ -991,10 +958,11 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/2-earbuds-pro-2-wireless-anc-earbuds-super-bass/788915"
+  "code": "H132",
+  "slug": "earbuds-pro-2-anc-wireless-earbuds-h132"
  },
  {
-  "id": "22-5w-magnetic-wireless-fast-charging-power-bank-788858",
+  "id": "H133",
   "title": "22.5W Magnetic Wireless Fast Charging Power Bank",
   "name": "22.5W Magnetic Wireless Power Bank",
   "tag": "Snaps onto your phone and charges without a wire",
@@ -1005,14 +973,12 @@
   ],
   "desc": "<p>22.5W Magnetic Wireless Fast Charging Power Bank</p><p>Keep your devices powered up wherever you go with this stylish and portable 22.5W Fast Charging Power Bank. Featuring a compact design, digital display and magnetic wireless charging functionality, it offers convenient charging for compatible smartphones. Its lightweight body makes it ideal for everyday use, travel and outdoor activities.</p><p>Key Features:</p><p>22.5W Fast Charging Support</p><p>Magnetic Wireless Charging Function</p><p>Digital Power Display</p><p>Note: Please ensure to follow the instructions provided in the user manual for proper usage and safety precautions.</p><p>Product Code: MZ2674200212OKS</p>",
   "images": [
-   "img/p/22-5w-magnetic-wireless-fast-charging-power-bank-788858-1.webp",
-   "img/p/22-5w-magnetic-wireless-fast-charging-power-bank-788858-2.webp"
+   "img/p/h133-1.webp",
+   "img/p/h133-2.webp"
   ],
-  "cost": 3369.0,
   "price": 4599,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-788858",
   "variants": [],
   "masla": [
    "ph",
@@ -1020,10 +986,11 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/22-5w-magnetic-wireless-fast-charging-power-bank/788858"
+  "code": "H133",
+  "slug": "22-5w-magnetic-wireless-power-bank-h133"
  },
  {
-  "id": "240w-180-degree-rotating-fast-charging-type-c-cable-789690",
+  "id": "H134",
   "title": "\"240W 180-Degree Rotating Fast Charging Type-C Cable",
   "name": "240W Fast Charging Type-C Cable with Stand",
   "tag": "A charging cable that's also a phone stand",
@@ -1034,23 +1001,22 @@
   ],
   "desc": "<p>Package Includes: 1 x Cable</p><p>⚡ 240W Ultra Fast Charging</p><p>🔋 Advanced E-Marker Smart Protection Chip</p><p>📱 Built-in Foldable Phone Stand</p><p>🎮 90° Elbow Design for Comfortable Gaming</p><p>💻 Supports Laptops, Tablets &amp; Smartphones</p><p>🚀 480Mbps High-Speed Data Transfer</p><p>🛡️ Overcharge, Overheat &amp; Overcurrent Protection</p><p>💪 Premium Braided Nylon Cable</p><p>🔄 Durable Reinforced Connectors</p><p>🎥 Perfect for Watching Videos While Charging</p><p>📞 Ideal for Video Calls &amp; Live Streaming</p><p>📦 Compact &amp; Travel-Friendly Design</p><p>Note: Please ensure to follow the instructions provided in the user manual for proper usage and safety precautions.</p><p>Product Code: MZ2266200058FFADSSES</p>",
   "images": [
-   "img/p/240w-180-degree-rotating-fast-charging-type-c-cable-789690-1.webp"
+   "img/p/h134-1.webp"
   ],
-  "cost": 770.0,
   "price": 1099,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789690",
   "variants": [],
   "masla": [
    "ph"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/240w-180-degree-rotating-fast-charging-type-c-cable/789690"
+  "code": "H134",
+  "slug": "240w-fast-charging-type-c-cable-with-stand-h134"
  },
  {
-  "id": "1-pc-durability-pump-for-bike-781424",
+  "id": "H135",
   "title": "1 Pc Durability Pump For Bike",
   "name": "Portable Bike Air Pump",
   "tag": "Never get stuck with a flat tyre again",
@@ -1061,25 +1027,24 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Durability, Compatibility, Ease of Installation, Adjustability, Long Lasting Material, For 70cc Bike</p><p>Available Sizes: Medium</p><p>Color: Black</p><p>Package Includes: 1 x Tire Pump</p><p>Length: 12 Inches</p><p>Width: 6 Inches</p><p>Height: 4 Inches</p><p>Note: There might be slight differences in color and finishing as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3535200002NRSS</p>",
   "images": [
-   "img/p/1-pc-durability-pump-for-bike-781424-1.webp",
-   "img/p/1-pc-durability-pump-for-bike-781424-2.webp",
-   "img/p/1-pc-durability-pump-for-bike-781424-3.webp"
+   "img/p/h135-1.webp",
+   "img/p/h135-2.webp",
+   "img/p/h135-3.webp"
   ],
-  "cost": 1570.0,
   "price": 2199,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-781424",
   "variants": [],
   "masla": [
    "rd"
   ],
-  "video": "https://static.markaz.app/pakistan/products/3535-192-MZ3535200002NRSS-781424001-product-2.mp4",
+  "video": "vid/h135.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/1-pc-durability-pump-for-bike/781424"
+  "code": "H135",
+  "slug": "portable-bike-air-pump-h135"
  },
  {
-  "id": "1-pc-durability-tire-inflator-783009",
+  "id": "H136",
   "title": "1 Pc Durability Tire Inflator",
   "name": "Digital Tyre Inflator",
   "tag": "Fill car and bike tyres at home, no petrol pump needed",
@@ -1090,27 +1055,26 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Durability, Easy Installation, Visibility, Compatibility, Adjustability, Compatible With: All Type Of Vehicles</p><p>Available Sizes: Medium</p><p>Color: Black</p><p>Package Includes: 1 x Tire Inflator</p><p>Length: 10 Inches</p><p>Width: 10 Inches</p><p>Height: 3 Inches</p><p>Note: There might be slight differences in color and finishing as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3535200003NRSS</p>",
   "images": [
-   "img/p/1-pc-durability-tire-inflator-783009-1.webp",
-   "img/p/1-pc-durability-tire-inflator-783009-2.webp",
-   "img/p/1-pc-durability-tire-inflator-783009-3.webp",
-   "img/p/1-pc-durability-tire-inflator-783009-4.webp",
-   "img/p/1-pc-durability-tire-inflator-783009-5.webp"
+   "img/p/h136-1.webp",
+   "img/p/h136-2.webp",
+   "img/p/h136-3.webp",
+   "img/p/h136-4.webp",
+   "img/p/h136-5.webp"
   ],
-  "cost": 4170.0,
   "price": 5699,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-783009",
   "variants": [],
   "masla": [
    "rd"
   ],
   "video": "",
   "featured": true,
-  "source": "https://www.markaz.app/shop/product/1-pc-durability-tire-inflator/783009"
+  "code": "H136",
+  "slug": "digital-tyre-inflator-h136"
  },
  {
-  "id": "1-pc-high-pressure-washer-gun-5-cell-battery-781202",
+  "id": "H137",
   "title": "1 Pc High-Pressure Washer Gun 5 cell battery",
   "name": "Cordless High-Pressure Washer Gun",
   "tag": "Wash your car or bike at home, without a pipe connection",
@@ -1121,27 +1085,26 @@
   ],
   "desc": "<p>Material: ABS</p><p>Number Of Pieces: 1 Pc</p><p>Color: Black</p><p>Package Includes: 1 x Car Tool Kit</p><p>Note: There might be slight differences in color and finishing as a result of varying lighting and monitor effects.</p><p>Product Code: MZ1155200288SEHB</p>",
   "images": [
-   "img/p/1-pc-high-pressure-washer-gun-5-cell-battery-781202-1.webp",
-   "img/p/1-pc-high-pressure-washer-gun-5-cell-battery-781202-2.webp",
-   "img/p/1-pc-high-pressure-washer-gun-5-cell-battery-781202-3.webp",
-   "img/p/1-pc-high-pressure-washer-gun-5-cell-battery-781202-4.webp"
+   "img/p/h137-1.webp",
+   "img/p/h137-2.webp",
+   "img/p/h137-3.webp",
+   "img/p/h137-4.webp"
   ],
-  "cost": 4069.0,
   "price": 5499,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-781202",
   "variants": [],
   "masla": [
    "rd",
    "kt"
   ],
-  "video": "https://static.markaz.app/pakistan/products/1155-51-MZ1155200288SEHB-781202001-product-3.mp4",
+  "video": "vid/h137.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/1-pc-high-pressure-washer-gun-5-cell-battery/781202"
+  "code": "H137",
+  "slug": "cordless-high-pressure-washer-gun-h137"
  },
  {
-  "id": "1-pc-weather-resistance-full-face-bike-mask-782433",
+  "id": "H138",
   "title": "1 Pc Weather Resistance Full Face Bike Mask",
   "name": "Full-Face Bike Mask (Winter)",
   "tag": "Keeps cold wind and dust off your face on the bike",
@@ -1152,14 +1115,12 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Weather Resistance</p><p>Available Sizes: Medium, Large, Small</p><p>Color: Black</p><p>Package Includes: 1 x Full Face Bike Mask</p><p>Length: 9 Inches</p><p>Width: 9 Inches</p><p>Height: 12 Inches</p><p>Note: There might be slight differences in color and finishing as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3610200001ZXSE</p>",
   "images": [
-   "img/p/1-pc-weather-resistance-full-face-bike-mask-782433-1.webp",
-   "img/p/1-pc-weather-resistance-full-face-bike-mask-782433-2.webp"
+   "img/p/h138-1.webp",
+   "img/p/h138-2.webp"
   ],
-  "cost": 1020.0,
   "price": 1399,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-782433",
   "variants": [],
   "masla": [
    "rd",
@@ -1167,10 +1128,11 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/1-pc-weather-resistance-full-face-bike-mask/782433"
+  "code": "H138",
+  "slug": "full-face-bike-mask-winter-h138"
  },
  {
-  "id": "10-in-1-bike-care-detailing-kit-781191",
+  "id": "H139",
   "title": "10-in-1 Bike Care & Detailing Kit",
   "name": "10-in-1 Bike Care & Detailing Kit",
   "tag": "Everything you need to make your bike shine",
@@ -1181,26 +1143,25 @@
   ],
   "desc": "<p>Material: Plastic</p><p>Number Of Pieces: 10 Pcs</p><p>Color: Black</p><p>Package Includes: 10 x Bike Kit</p><p>Note: There might be slight differences in color and finishing as a result of varying lighting and monitor effects.</p><p>Product Code: MZ1155200278SEHB</p>",
   "images": [
-   "img/p/10-in-1-bike-care-detailing-kit-781191-1.webp",
-   "img/p/10-in-1-bike-care-detailing-kit-781191-2.webp",
-   "img/p/10-in-1-bike-care-detailing-kit-781191-3.webp"
+   "img/p/h139-1.webp",
+   "img/p/h139-2.webp",
+   "img/p/h139-3.webp"
   ],
-  "cost": 1219.0,
   "price": 1699,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-781191",
   "variants": [],
   "masla": [
    "rd",
    "gf"
   ],
-  "video": "https://static.markaz.app/pakistan/products/1155-192-MZ1155200278SEHB-781191001-product-1.mp4",
+  "video": "vid/h139.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/10-in-1-bike-care-detailing-kit/781191"
+  "code": "H139",
+  "slug": "10-in-1-bike-care-detailing-kit-h139"
  },
  {
-  "id": "120db-7-tone-alarm-horn-for-car-truck-motorcycle-781192",
+  "id": "H140",
   "title": "120dB 7-Tone Alarm Horn for Car/Truck/Motorcycle",
   "name": "120dB 7-Tone Alarm Horn",
   "tag": "Loud 7-tone horn for car, truck or bike",
@@ -1211,25 +1172,24 @@
   ],
   "desc": "<p>Material: Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Color: Black</p><p>Package Includes: 1 x Bike Horn</p><p>Note: There might be slight differences in color and finishing as a result of varying lighting and monitor effects.</p><p>Product Code: MZ1155200279SEHB</p>",
   "images": [
-   "img/p/120db-7-tone-alarm-horn-for-car-truck-motorcycle-781192-1.webp",
-   "img/p/120db-7-tone-alarm-horn-for-car-truck-motorcycle-781192-2.webp",
-   "img/p/120db-7-tone-alarm-horn-for-car-truck-motorcycle-781192-3.webp"
+   "img/p/h140-1.webp",
+   "img/p/h140-2.webp",
+   "img/p/h140-3.webp"
   ],
-  "cost": 2769.0,
   "price": 3799,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-781192",
   "variants": [],
   "masla": [
    "rd"
   ],
-  "video": "https://static.markaz.app/pakistan/products/1155-192-MZ1155200279SEHB-781192001-product-2.mp4",
+  "video": "vid/h140.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/120db-7-tone-alarm-horn-for-car-truck-motorcycle/781192"
+  "code": "H140",
+  "slug": "120db-7-tone-alarm-horn-h140"
  },
  {
-  "id": "3-meter-skipping-rope-jump-rope-for-men-women-kids-772548",
+  "id": "H141",
   "title": "3 Meter Skipping Rope Jump Rope for Men Women Kids",
   "name": "3m Adjustable Skipping Rope",
   "tag": "Burn calories at home in 10 minutes a day",
@@ -1240,28 +1200,27 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Flexible, Adjustable, Safe</p><p>Color: Multicolor</p><p>Package Includes: 1 x Fitness Pull Rope</p><p>Capacity: 0.300 Kgs</p><p>Length: 20 Inches</p><p>Width: 5 Cm</p><p>Height: 5 Cm</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3147200041DAZZIN</p>",
   "images": [
-   "img/p/3-meter-skipping-rope-jump-rope-for-men-women-kids-772548-1.webp",
-   "img/p/3-meter-skipping-rope-jump-rope-for-men-women-kids-772548-2.webp",
-   "img/p/3-meter-skipping-rope-jump-rope-for-men-women-kids-772548-3.webp",
-   "img/p/3-meter-skipping-rope-jump-rope-for-men-women-kids-772548-4.webp",
-   "img/p/3-meter-skipping-rope-jump-rope-for-men-women-kids-772548-5.webp",
-   "img/p/3-meter-skipping-rope-jump-rope-for-men-women-kids-772548-6.webp"
+   "img/p/h141-1.webp",
+   "img/p/h141-2.webp",
+   "img/p/h141-3.webp",
+   "img/p/h141-4.webp",
+   "img/p/h141-5.webp",
+   "img/p/h141-6.webp"
   ],
-  "cost": 669.0,
   "price": 999,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-772548",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/3-meter-skipping-rope-jump-rope-for-men-women-kids/772548"
+  "code": "H141",
+  "slug": "3m-adjustable-skipping-rope-h141"
  },
  {
-  "id": "abflex-core-ab-fat-loss-workout-machine-home-gym-778383",
+  "id": "H142",
   "title": "ABFLEX Core & Ab Fat Loss Workout Machine Home Gym",
   "name": "ABFLEX Core & Ab Workout Machine",
   "tag": "A home gym for your core and abs",
@@ -1272,27 +1231,26 @@
   ],
   "desc": "<p>Material: Stainless Steel</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Safe, Portable, Durable, Flexible, Lightweight, Adjustable, Non-Slip Grip</p><p>Color: Orange</p><p>Package Includes: 1 x Waist Trimmer</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3502200009LNPAPELD</p>",
   "images": [
-   "img/p/abflex-core-ab-fat-loss-workout-machine-home-gym-778383-1.webp",
-   "img/p/abflex-core-ab-fat-loss-workout-machine-home-gym-778383-2.webp",
-   "img/p/abflex-core-ab-fat-loss-workout-machine-home-gym-778383-3.webp",
-   "img/p/abflex-core-ab-fat-loss-workout-machine-home-gym-778383-4.webp",
-   "img/p/abflex-core-ab-fat-loss-workout-machine-home-gym-778383-5.webp"
+   "img/p/h142-1.webp",
+   "img/p/h142-2.webp",
+   "img/p/h142-3.webp",
+   "img/p/h142-4.webp",
+   "img/p/h142-5.webp"
   ],
-  "cost": 4569.0,
   "price": 6199,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-778383",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/abflex-core-ab-fat-loss-workout-machine-home-gym/778383"
+  "code": "H142",
+  "slug": "abflex-core-ab-workout-machine-h142"
  },
  {
-  "id": "adjustable-hand-grip-strengthener-with-digital-counter-790576",
+  "id": "H143",
   "title": "Adjustable Hand Grip Strengthener with Digital Counter",
   "name": "Hand Grip Strengthener with Counter",
   "tag": "Build grip strength and count every rep",
@@ -1303,28 +1261,27 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Durable, Lightweight, Adjustable</p><p>Color: Multicolor</p><p>Package Includes: 1 x Hand Gripper</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ16300000143WRSR</p>",
   "images": [
-   "img/p/adjustable-hand-grip-strengthener-with-digital-counter-790576-1.webp",
-   "img/p/adjustable-hand-grip-strengthener-with-digital-counter-790576-2.webp",
-   "img/p/adjustable-hand-grip-strengthener-with-digital-counter-790576-3.webp",
-   "img/p/adjustable-hand-grip-strengthener-with-digital-counter-790576-4.webp",
-   "img/p/adjustable-hand-grip-strengthener-with-digital-counter-790576-5.webp",
-   "img/p/adjustable-hand-grip-strengthener-with-digital-counter-790576-6.webp"
+   "img/p/h143-1.webp",
+   "img/p/h143-2.webp",
+   "img/p/h143-3.webp",
+   "img/p/h143-4.webp",
+   "img/p/h143-5.webp",
+   "img/p/h143-6.webp"
   ],
-  "cost": 650.0,
   "price": 899,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-790576",
   "variants": [],
   "masla": [
    "hl"
   ],
-  "video": "https://static.markaz.app/pakistan/products/163-395-MZ16300000143WRSR-790576001-product-2.mp4",
+  "video": "vid/h143.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/adjustable-hand-grip-strengthener-with-digital-counter/790576"
+  "code": "H143",
+  "slug": "hand-grip-strengthener-with-counter-h143"
  },
  {
-  "id": "adjustable-home-fitness-pull-rope-for-women-691266",
+  "id": "H144",
   "title": "Adjustable Home Fitness Pull Rope for Women",
   "name": "Home Fitness Pull Rope",
   "tag": "A full-body workout with one rope",
@@ -1335,27 +1292,26 @@
   ],
   "desc": "<p>Looking for a smart, stylish way to stay fit at home? This premium quality adjustable fitness pull rope is perfect for Pakistani women who want to tone their core, legs, and back without needing a gym. Designed for comfort and durability, it’s ideal for daily home workouts and fits seamlessly into your busy lifestyle.</p><p>Made from high-grade ABS plastic, this pull rope is built to last through intense sessions. Its multicolor design adds a modern, stylish touch to your workout space. Whether you’re a beginner or an advanced user, the adjustable resistance lets you customize your routine for maximum results. The ergonomic handles and smooth rope ensure a comfortable grip and safe usage.</p><p>- Adjustable resistance for customizable workouts</p><p>- Durable ABS plastic construction for long-term use</p><p>- Stylish multicolor design to match any home decor</p><p>- Lightweight and portable for easy storage</p><p>- Perfect for home use, ideal for all fitness levels</p><p>- New arrival with best price in Pakistan</p>",
   "images": [
-   "img/p/adjustable-home-fitness-pull-rope-for-women-691266-1.webp",
-   "img/p/adjustable-home-fitness-pull-rope-for-women-691266-2.webp",
-   "img/p/adjustable-home-fitness-pull-rope-for-women-691266-4.webp",
-   "img/p/adjustable-home-fitness-pull-rope-for-women-691266-5.webp",
-   "img/p/adjustable-home-fitness-pull-rope-for-women-691266-6.webp"
+   "img/p/h144-1.webp",
+   "img/p/h144-2.webp",
+   "img/p/h144-3.webp",
+   "img/p/h144-4.webp",
+   "img/p/h144-5.webp"
   ],
-  "cost": 1069.0,
   "price": 1499,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-691266",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/adjustable-home-fitness-pull-rope-for-women/691266"
+  "code": "H144",
+  "slug": "home-fitness-pull-rope-h144"
  },
  {
-  "id": "adjustable-knee-support-775058",
+  "id": "H145",
   "title": "Adjustable Knee Support",
   "name": "Adjustable Knee Support (Pair)",
   "tag": "Support for knees in sport and daily walks",
@@ -1366,26 +1322,25 @@
   ],
   "desc": "<p>Material: Heavy Duty Carbon</p><p>Number Of Pieces: 2 Pcs</p><p>Product Feature: Adjustable, Safe, Durable, Padded</p><p>Color: Black</p><p>Package Includes: 250 x Knee Support</p><p>Capacity: 2 Kgs</p><p>Length: 8 Inches</p><p>Width: 4 Inches</p><p>Height: 4 Inches</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3277200002NURAXA</p>",
   "images": [
-   "img/p/adjustable-knee-support-775058-1.webp",
-   "img/p/adjustable-knee-support-775058-2.webp",
-   "img/p/adjustable-knee-support-775058-3.webp",
-   "img/p/adjustable-knee-support-775058-4.webp"
+   "img/p/h145-1.webp",
+   "img/p/h145-2.webp",
+   "img/p/h145-3.webp",
+   "img/p/h145-4.webp"
   ],
-  "cost": 770.0,
   "price": 1099,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-775058",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/adjustable-knee-support/775058"
+  "code": "H145",
+  "slug": "adjustable-knee-support-pair-h145"
  },
  {
-  "id": "adjustable-posture-corrector-belt-black-for-men-women-659604",
+  "id": "H146",
   "title": "Adjustable Posture Corrector Belt Black for Men Women",
   "name": "Posture Corrector Belt",
   "tag": "Sit and stand straight, and ease back strain",
@@ -1396,27 +1351,26 @@
   ],
   "desc": "<p>Stay confident and pain-free with our Portable Posture Corrector Belt – the smart solution for anyone struggling with back pain or poor posture. Perfect for daily wear, office use, or gym sessions, this stylish black belt helps you stand tall without discomfort. Designed for Pakistani customers who value both comfort and durability, it’s made from high-quality, breathable cloth that stays cool even in our hot climate. Whether you’re a student, professional, or fitness enthusiast, this adjustable support ensures a perfect fit for your body type.</p><p>This new arrival is built to last with its strong, flexible construction and easy-to-use straps. It’s not just a support tool – it’s a fashion accessory that blends seamlessly with your everyday outfits. The ergonomic design gently guides your shoulders back, reducing strain and improving your posture naturally. Ideal for long hours at work or during exercise, it offers reliable relief without restricting movement.</p><p>- Adjustable straps for a personalized fit</p><p>- Lightweight and breathable cloth material</p><p>- Durable construction for long-term use</p><p>- Stylish black design that matches any outfit</p><p>- Portable and easy to carry anywhere</p><p>- New arrival with premium quality assurance</p>",
   "images": [
-   "img/p/adjustable-posture-corrector-belt-black-for-men-women-659604-1.webp",
-   "img/p/adjustable-posture-corrector-belt-black-for-men-women-659604-2.webp",
-   "img/p/adjustable-posture-corrector-belt-black-for-men-women-659604-3.webp",
-   "img/p/adjustable-posture-corrector-belt-black-for-men-women-659604-4.webp",
-   "img/p/adjustable-posture-corrector-belt-black-for-men-women-659604-5.webp"
+   "img/p/h146-1.webp",
+   "img/p/h146-2.webp",
+   "img/p/h146-3.webp",
+   "img/p/h146-4.webp",
+   "img/p/h146-5.webp"
   ],
-  "cost": 720.0,
   "price": 999,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-659604",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/adjustable-posture-corrector-belt-black-for-men-women/659604"
+  "code": "H146",
+  "slug": "posture-corrector-belt-h146"
  },
  {
-  "id": "bicep-arm-blaster-for-bodybuilding-weightlifting-775140",
+  "id": "H147",
   "title": "Bicep Arm Blaster for Bodybuilding & Weightlifting",
   "name": "Bicep Arm Blaster",
   "tag": "Isolate your biceps for better gym results",
@@ -1427,26 +1381,25 @@
   ],
   "desc": "<p>Material: Aluminium</p><p>Number Of Pieces: 1 Pc</p><p>Product Feature: Safe, Durable, Lightweight, Adjustable, Non-Slip Grip, Padded</p><p>Color: Black</p><p>Package Includes: 150 x Posture Corrector Belt</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3277200004NURAXA</p>",
   "images": [
-   "img/p/bicep-arm-blaster-for-bodybuilding-weightlifting-775140-1.webp",
-   "img/p/bicep-arm-blaster-for-bodybuilding-weightlifting-775140-2.webp",
-   "img/p/bicep-arm-blaster-for-bodybuilding-weightlifting-775140-3.webp",
-   "img/p/bicep-arm-blaster-for-bodybuilding-weightlifting-775140-4.webp"
+   "img/p/h147-1.webp",
+   "img/p/h147-2.webp",
+   "img/p/h147-3.webp",
+   "img/p/h147-4.webp"
   ],
-  "cost": 1820.0,
   "price": 2499,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-775140",
   "variants": [],
   "masla": [
    "hl"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/bicep-arm-blaster-for-bodybuilding-weightlifting/775140"
+  "code": "H147",
+  "slug": "bicep-arm-blaster-h147"
  },
  {
-  "id": "100-led-solar-motion-sensor-wall-light-787100",
+  "id": "H148",
   "title": "100 LED Solar Motion Sensor Wall Light",
   "name": "100 LED Solar Motion Sensor Wall Light",
   "tag": "100 LEDs that light up when someone comes, powered by sunlight",
@@ -1457,28 +1410,27 @@
   ],
   "desc": "<p>Material: ABS Plastic</p><p>Product Feature: Motion Sensor</p><p>Color: Black</p><p>Package Includes: 1 x Solar Sensor Lamp</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ16300000139WRSR</p>",
   "images": [
-   "img/p/100-led-solar-motion-sensor-wall-light-787100-1.webp",
-   "img/p/100-led-solar-motion-sensor-wall-light-787100-2.webp",
-   "img/p/100-led-solar-motion-sensor-wall-light-787100-3.webp",
-   "img/p/100-led-solar-motion-sensor-wall-light-787100-4.webp",
-   "img/p/100-led-solar-motion-sensor-wall-light-787100-5.webp"
+   "img/p/h148-1.webp",
+   "img/p/h148-2.webp",
+   "img/p/h148-3.webp",
+   "img/p/h148-4.webp",
+   "img/p/h148-5.webp"
   ],
-  "cost": 1120.0,
   "price": 1599,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-787100",
   "variants": [],
   "masla": [
    "ls",
    "kt"
   ],
-  "video": "https://static.markaz.app/pakistan/products/163-116-MZ16300000139WRSR-787100001-product-2.mp4",
+  "video": "vid/h148.mp4",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/100-led-solar-motion-sensor-wall-light/787100"
+  "code": "H148",
+  "slug": "100-led-solar-motion-sensor-wall-light-h148"
  },
  {
-  "id": "3-pec-tap-led-light-with-remote-control-cell-operated-783013",
+  "id": "H149",
   "title": "3 Pec Tap LED Light With Remote Control Cell Operated",
   "name": "Tap LED Lights with Remote (3 Pack)",
   "tag": "Stick-on lights for cupboards, stairs and dark corners",
@@ -1489,14 +1441,12 @@
   ],
   "desc": "<p>Material: Plastic</p><p>Color: White</p><p>Package Includes: 3 x Outdoor LED With Remote</p><p>008 Model Number</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3609200006HZAS</p>",
   "images": [
-   "img/p/3-pec-tap-led-light-with-remote-control-cell-operated-783013-1.webp",
-   "img/p/3-pec-tap-led-light-with-remote-control-cell-operated-783013-2.webp"
+   "img/p/h149-1.webp",
+   "img/p/h149-2.webp"
   ],
-  "cost": 1219.0,
   "price": 1699,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-783013",
   "variants": [],
   "masla": [
    "ls",
@@ -1504,10 +1454,11 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/3-pec-tap-led-light-with-remote-control-cell-operated/783013"
+  "code": "H149",
+  "slug": "tap-led-lights-with-remote-3-pack-h149"
  },
  {
-  "id": "apple-electric-massager-pink-portable-for-muscle-pain-relief-789067",
+  "id": "H150",
   "title": "Apple Electric Massager Pink Portable for Muscle Pain Relief",
   "name": "Mini Body Massager (Pink)",
   "tag": "A pocket massager for neck and shoulder relief",
@@ -1518,15 +1469,13 @@
   ],
   "desc": "<p>•  Material: ABS Plastic</p><p>•  Product Feature: Mini</p><p>•  Color: Multicolor</p><p>•  Package Includes: 1 x Body Massager</p><p>•  Pack Of 1</p><p>•  Discover relaxation on the go with our Compact Mini Body Massager! Made from durable ABS Plastic, this multicolor device is perfect for soothing sore muscles anytime, anywhere. It&#x27;s designed for convenience and effectiveness, ensuring you enjoy a rejuvenating experience. Treat yourself or gift it to a friend for ultimate relaxation!</p><p>•  Note: There might be an error of 1-</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3526200157GECS</p>",
   "images": [
-   "img/p/apple-electric-massager-pink-portable-for-muscle-pain-relief-789067-1.webp",
-   "img/p/apple-electric-massager-pink-portable-for-muscle-pain-relief-789067-2.webp",
-   "img/p/apple-electric-massager-pink-portable-for-muscle-pain-relief-789067-3.webp"
+   "img/p/h150-1.webp",
+   "img/p/h150-2.webp",
+   "img/p/h150-3.webp"
   ],
-  "cost": 670.0,
   "price": 999,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-789067",
   "variants": [],
   "masla": [
    "hl",
@@ -1534,10 +1483,11 @@
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/apple-electric-massager-pink-portable-for-muscle-pain-relief/789067"
+  "code": "H150",
+  "slug": "mini-body-massager-pink-h150"
  },
  {
-  "id": "4-qul-calligraphy-wall-art-paintings-788873",
+  "id": "H151",
   "title": "4 Qul Calligraphy Wall Art & Paintings",
   "name": "4 Qul Calligraphy Wall Art (2 Panels)",
   "tag": "Beautiful 4 Qul calligraphy for your home",
@@ -1548,23 +1498,22 @@
   ],
   "desc": "<p>Material: Canvas</p><p>Length: 20 Inches</p><p>Width: 24 Inches</p><p>Number Of Pieces: 2 Pcs</p><p>Product Design: 4 Qul Calligraphy</p><p>Product Feature: Aesthetic, Cute, Royal Gold, Luxury, Creative, Elegant, Islamic Art, Fancy, Big Size</p><p>Color: Multicolor</p><p>Height: 20</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3733200237ASWS</p>",
   "images": [
-   "img/p/4-qul-calligraphy-wall-art-paintings-788873-1.webp"
+   "img/p/h151-1.webp"
   ],
-  "cost": 2836.0,
   "price": 3899,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-788873",
   "variants": [],
   "masla": [
    "gf"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/4-qul-calligraphy-wall-art-paintings/788873"
+  "code": "H151",
+  "slug": "4-qul-calligraphy-wall-art-2-panels-h151"
  },
  {
-  "id": "ayat-ul-kursi-calligraphy-wall-art-black-frame-home-decor-788842",
+  "id": "H152",
   "title": "Ayat Ul Kursi Calligraphy Wall Art Black Frame Home Decor",
   "name": "Ayat ul Kursi Calligraphy Frame",
   "tag": "Ayat ul Kursi calligraphy in a black frame",
@@ -1575,20 +1524,19 @@
   ],
   "desc": "<p>Material: Canvas</p><p>Length: 24 Inches</p><p>Width: 18 Inches</p><p>Number Of Pieces: 1 Pc</p><p>Product Design: Islamic Verse Design</p><p>Product Feature: Aesthetic, Creative, Elegant, Luxury, Trendy, Islamic Art, Cute, Fancy, Big Size</p><p>Color: Multicolor</p><p>Height: 24</p><p>Note: There might be an error of 1-3 cm due to manual measurement, and slight color differences may occur as a result of varying lighting and monitor effects.</p><p>Product Code: MZ3733200215ASWS</p>",
   "images": [
-   "img/p/ayat-ul-kursi-calligraphy-wall-art-black-frame-home-decor-788842-1.webp",
-   "img/p/ayat-ul-kursi-calligraphy-wall-art-black-frame-home-decor-788842-2.webp"
+   "img/p/h152-1.webp",
+   "img/p/h152-2.webp"
   ],
-  "cost": 2825.0,
   "price": 3899,
   "autoPrice": true,
   "compare": 0,
-  "sku": "MKZ-788842",
   "variants": [],
   "masla": [
    "gf"
   ],
   "video": "",
   "featured": false,
-  "source": "https://www.markaz.app/shop/product/ayat-ul-kursi-calligraphy-wall-art-black-frame-home-decor/788842"
+  "code": "H152",
+  "slug": "ayat-ul-kursi-calligraphy-frame-h152"
  }
 ]

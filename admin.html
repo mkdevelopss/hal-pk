@@ -103,7 +103,14 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border
 <div class="g2" style="margin-top:12px"><label>Caption language<select id="mkL"><option value="ur">Roman Urdu</option><option value="en">English</option></select></label><label>Your store link<input id="mkU"></label></div></div>
 <div class="card"><h3>Ready-to-post captions</h3><div id="mkList"></div></div>
 </section>
+<section data-tab="reviews" hidden>
+<div class="card"><h2>Customer reviews</h2><p class="mut" style="margin-top:0">Add only <b>real</b> reviews from your buyers (WhatsApp messages, voice notes, photos). Fake reviews break trust and are illegal in many places. Reviews show on the home page and on the product's page.</p>
+<form id="revF" class="g2" style="align-items:end"><label>Customer first name<input name="name" required></label><label>City<input name="city"></label><label>Product<select name="pid" id="revP"></select></label><label>Stars<select name="stars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label style="grid-column:1/-1">What they said<textarea name="text" rows="2" required></textarea></label><label>Photo link (optional, https://…)<input name="photo"></label><button class="btn f">Add review</button></form></div>
+<div class="card"><div id="revL"></div></div>
+</section>
 <section data-tab="settings" hidden>
+<div class="card"><h3>Deal of the week</h3><p class="mut" style="margin-top:0">Pick one product, a lower price and an end date. The store shows a real countdown and the price goes back to normal by itself after the end date.</p>
+<div class="g2"><label>Product<select id="dlP"></select></label><label>Deal price (Rs)<input id="dlR" type="number"></label><label>Ends on<input id="dlU" type="date"></label></div><p class="mut" id="dlM" style="margin:8px 0 0;font-size:13px"></p></div>
 <div class="card"><h2>Store settings</h2><div class="g2" id="setG"></div></div>
 <div class="card"><h3>Discount codes</h3><p class="mut" style="margin-top:0">One per line: <code>CODE, percent, minimum order</code>. Add <code>, promo</code> to show it in the store's top bar.</p><textarea id="codes" rows="4" placeholder="PEHLA10, 10, 0, promo"></textarea></div>
 <div class="card"><h3>Visitor stats (free)</h3><p class="mut" style="margin:0">1) Sign up free at <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com</a> and choose a code, e.g. <b>halpk</b>. 2) Put that code in "Visitor stats" above and Publish. 3) See visitors, product views and orders at <b>halpk.goatcounter.com</b>.</p></div>
@@ -116,12 +123,18 @@ nav.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border
 
 <section data-tab="orders" hidden>
 <style>table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}.scroll{overflow-x:auto}pre{background:var(--bg);padding:12px;border-radius:12px;overflow-x:auto;font-size:12px;max-height:260px}</style>
+<div class="card" style="border:3px solid var(--fl)"><h2>Order helper</h2><p class="mut" style="margin-top:0">Paste the WhatsApp order message here. You'll see the private Markaz SKU, your cost and your profit for each item, plus a link to order it on Markaz. Customers only ever see your own codes (like H105).</p>
+<textarea id="ohIn" rows="5" placeholder="Paste the order message…"></textarea><div id="ohOut" style="margin-top:10px"></div></div>
 <div class="card"><h2>Orders inbox</h2><p class="mut" style="margin-top:0">Every order is sent to WhatsApp. If you connect a free Google Sheet, orders are also saved there and listed here.</p>
 <div class="g2"><label>Admin key (the KEY in your Google script)<input id="okey" type="password" autocomplete="off"></label></div>
 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn f" id="oLoad">Load orders</button><span class="mut" id="oMsg" style="align-self:center"></span></div>
+<div class="g2" id="oDash" style="margin-top:12px"></div>
 <div class="scroll" style="margin-top:12px"><table id="oT"></table></div></div>
+<div class="card"><h3>Unfinished checkouts</h3><p class="mut" style="margin-top:0">People who typed their number at checkout but didn't send the order. A friendly WhatsApp message brings many of them back.</p><div id="leadL" class="mut">Load orders above to see them.</div></div>
 <details class="card"><summary style="font-weight:800;cursor:pointer">Set up the free Google Sheet (5 minutes, once)</summary>
-<ol><li>Create a new Google Sheet, then open <b>Extensions → Apps Script</b>.</li><li>Delete what's there, paste the code below and change <code>KEY</code> to your own secret word.</li><li>Click <b>Deploy → New deployment → Web app</b>. Set "Execute as: Me" and "Who has access: Anyone", then Deploy and allow access.</li><li>Copy the web app URL into <b>Settings → Google Sheet URL</b> and publish.</li></ol>
+<ol><li>Create a new Google Sheet, then open <b>Extensions → Apps Script</b>.</li><li>Delete what's there, paste the code below and change <code>KEY</code> to your own secret word.</li><li>Click <b>Deploy → New deployment → Web app</b>. Set "Execute as: Me" and "Who has access: Anyone", then Deploy and allow access.</li><li>Copy the web app URL into <b>Settings → Google Sheet URL</b> and publish.</li>
+<li><b>Instant WhatsApp alerts (optional, free):</b> open <a href="https://www.callmebot.com/blog/free-api-whatsapp-messages/" target="_blank" rel="noopener">CallMeBot's WhatsApp page</a>, save their bot number and send it the activation message they show. Put the apikey it sends you, and your own number, at the top of the script, then <b>Deploy → Manage deployments → Edit → New version</b>.</li></ol>
+<p class="note">Once this is set up, customers don't need to send anything. Each order comes to you on WhatsApp (and email) with a <b>"Tap to confirm"</b> link that opens a chat with the customer and a ready confirmation message.</p>
 <button class="btn s o" id="cpS">Copy code</button><pre id="gs"></pre></details>
 </section>
 
@@ -141,17 +154,20 @@ const MAS=[["ls","Load-shedding"],["th","Thand"],["rd","Ride"],["kt","Kitchen"],
 const $=s=>document.getElementById(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem("haladm_"+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem("haladm_"+k,JSON.stringify(v))}catch(_){}}};
-let P=[],C={},imp=[],dirty=false;
-const TABS=[["import","Import"],["products","Products"],["marketing","Get customers"],["settings","Settings"],["orders","Orders"],["publish","Publish"]];
+let PRIV_OK=false,P=[],C={},R2=[],imp=[],dirty=false;
+const TABS=[["import","Import"],["products","Products"],["marketing","Get customers"],["reviews","Reviews"],["settings","Settings"],["orders","Orders"],["publish","Publish"]];
 $("tabs").innerHTML=TABS.map(([k,n],i)=>`<button role="tab" data-t="${k}" aria-selected="${!i}">${n}</button>`).join("");
-function tab(k){document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==k));document.querySelectorAll("section[data-tab]").forEach(s=>s.hidden=s.dataset.tab!=k);if(k=="products")renderP();if(k=="settings")renderS();if(k=="marketing")renderMk()}
+function tab(k){document.querySelectorAll("[data-t]").forEach(b=>b.setAttribute("aria-selected",b.dataset.t==k));document.querySelectorAll("section[data-tab]").forEach(s=>s.hidden=s.dataset.tab!=k);if(k=="products")renderP();if(k=="settings")renderS();if(k=="marketing")renderMk();if(k=="reviews")renderRev();if(k=="orders"&&C.sheetUrl&&$("okey").value)loadO()}
 $("tabs").onclick=e=>{const b=e.target.closest("[data-t]");b&&tab(b.dataset.t)};
-const mark=()=>{dirty=true;$("dirty").hidden=false;ls.set("draftP",P);ls.set("draftC",C)};
+const mark=()=>{dirty=true;$("dirty").hidden=false;ls.set("draftP",P);ls.set("draftC",C);ls.set("draftR",R2)};
 
 async function boot(){const dP=ls.get("draftP",null),dC=ls.get("draftC",null);
  try{P=dP||await (await fetch("products.json",{cache:"no-store"})).json()}catch(_){P=dP||[]}
  try{C=dC||await (await fetch("config.json",{cache:"no-store"})).json()}catch(_){C=dC||{}}
  C={store:"Hal.pk",whatsapp:"",freeOver:2400,delivery:199,advance:{enabled:false,discountPct:5,methods:[]},sheetUrl:"",pixel:"",...C};
+ const g0=ls.get("gh",{});if(g0.o&&g0.r&&g0.t&&!dP)try{const r=await fetch(`https://api.github.com/repos/${g0.o}/${g0.r}/contents/_private/products-private.json?ref=${g0.b||"main"}`,{headers:{Authorization:`Bearer ${g0.t}`,Accept:"application/vnd.github.raw+json"}});if(r.ok){const pv=await r.json();P.forEach(p=>Object.assign(p,pv[p.code]||{}));PRIV_OK=true}}catch(_){}
+ if(dP)PRIV_OK=P.some(p=>p.sku||p.cost);
+ try{R2=ls.get("draftR",null)||await (await fetch("reviews.json",{cache:"no-store"})).json()}catch(_){R2=[]}
  if(dP||dC){dirty=true;$("dirty").hidden=false}
  const g=ls.get("gh",{});$("gO").value=g.o||"";$("gR").value=g.r||"";$("gB").value=g.b||"main";$("gT").value=g.t||"";$("okey").value=ls.get("okey","");
 }
@@ -197,11 +213,11 @@ $("impGo").onclick=()=>{const sel=imp.filter(p=>p._sel).map(({_sel,...p})=>({...
 
 // products list
 function renderP(){const q=($("pq").value||"").toLowerCase();$("pc").textContent=`(${P.length})`;
- $("plist").innerHTML=P.map((p,i)=>({p,i})).filter(({p})=>!q||p.title.toLowerCase().includes(q)).map(({p,i})=>`<div class="prow" data-i="${i}"><img src="${esc((p.images||[])[0]||"")}" alt="">
+ $("plist").innerHTML=P.map((p,i)=>({p,i})).filter(({p})=>!q||(p.title+" "+(p.name||"")+" "+(p.code||"")+" "+(p.sku||"")).toLowerCase().includes(q)).map(({p,i})=>`<div class="prow" data-i="${i}"><img src="${esc((p.images||[])[0]||"")}" alt="">
  <div><div class="f"><label>Title<input data-k="title" value="${esc(p.title)}"></label><label>Price (Rs)<input data-k="price" type="number" value="${p.price}"></label><label>Compare-at<input data-k="compare" type="number" value="${p.compare||""}"></label></div>
  <label style="margin-top:6px">Video link (YouTube / TikTok / .mp4)<input data-k="video" value="${esc(p.video||"")}" placeholder="https://youtube.com/shorts/…"></label>
  <div class="mc">${MAS.map(([k,n])=>`<button data-ms="${k}" aria-pressed="${(p.masla||[]).includes(k)}">${n}</button>`).join("")}</div>
- <div class="tgl"><label><input type="checkbox" data-b="featured" ${p.featured?"checked":""}> Featured</label><label><input type="checkbox" data-b="hidden" ${p.hidden?"checked":""}> Hidden</label>${p.sku?`<span class="mut">SKU ${esc(p.sku)}</span>`:""}${p.hiddenReason?`<span style="color:#d32f2f;font-weight:700">Auto-hidden: ${esc(p.hiddenReason)}</span>`:""}${p.cost?`<span class="mut">Markaz cost Rs ${p.cost} · profit Rs ${p.price-p.cost}</span>`:""}<button class="btn o s" data-del style="margin-left:auto">Delete</button></div></div></div>`).join("")||'<p class="mut">No products yet. Import some first.</p>'}
+ <div class="tgl"><label><input type="checkbox" data-b="featured" ${p.featured?"checked":""}> Featured</label><label><input type="checkbox" data-b="hidden" ${p.hidden?"checked":""}> Hidden</label>${p.code?`<b style="color:var(--fl)">${esc(p.code)}</b>`:""}${p.sku?`<span class="mut">Markaz SKU ${esc(p.sku)}</span>`:""}${p.source?`<a class="mut" href="${esc(p.source)}" target="_blank" rel="noopener">Open on Markaz ↗</a>`:""}${p.hiddenReason?`<span style="color:#d32f2f;font-weight:700">Auto-hidden: ${esc(p.hiddenReason)}</span>`:""}${p.cost?`<span class="mut">Markaz cost Rs ${p.cost} · profit Rs ${p.price-p.cost}</span>`:""}<button class="btn o s" data-del style="margin-left:auto">Delete</button></div></div></div>`).join("")||'<p class="mut">No products yet. Import some first.</p>'}
 $("pq").oninput=renderP;
 $("plist").addEventListener("change",e=>{const row=e.target.closest(".prow");if(!row)return;const p=P[row.dataset.i];
  if(e.target.dataset.k){const k=e.target.dataset.k;if(k=="price")p.autoPrice=false;p[k]=["price","compare"].includes(k)?+e.target.value||0:e.target.value.trim()}
@@ -217,7 +233,7 @@ $("manD").addEventListener("close",()=>{if($("manD").returnValue!="ok")return;co
 
 // settings
 const SET=[["store","Store name"],["whatsapp","WhatsApp number (92 + number, no 0, e.g. 923001234567)"],["freeOver","Free delivery over (Rs)","number"],["delivery","Delivery fee below that (Rs)","number"],["sheetUrl","Google Sheet URL (orders inbox, optional)"],["pixel","Meta Pixel ID (optional, for ads)"],["goatcounter","Visitor stats: your GoatCounter code (e.g. halpk)"]];
-function renderS(){$("setG").innerHTML=SET.map(([k,n,t])=>`<label>${n}<input data-s="${k}" ${t?`type="${t}"`:""} value="${esc(C[k]??"")}"></label>`).join("");
+function renderS(){renderDealS();$("setG").innerHTML=SET.map(([k,n,t])=>`<label>${n}<input data-s="${k}" ${t?`type="${t}"`:""} value="${esc(C[k]??"")}"></label>`).join("");
  $("codes").value=(C.codes||[]).map(c=>[c.code,c.pct,c.min||0].concat(c.promo?["promo"]:[]).join(", ")).join("\n");
  const a=C.advance||(C.advance={enabled:false,discountPct:5,methods:[]});$("advOn").checked=!!a.enabled;$("advD").value=a.discountPct||0;
  while(a.methods.length<3)a.methods.push({name:["JazzCash","Easypaisa","Bank / Raast"][a.methods.length],title:"",number:""});
@@ -228,25 +244,62 @@ $("advOn").onchange=e=>{C.advance.enabled=e.target.checked;mark()};$("advD").onc
 $("advM").addEventListener("change",e=>{const r=e.target.closest("[data-mi]");if(r){C.advance.methods[r.dataset.mi][e.target.dataset.mf]=e.target.value.trim();mark()}});
 
 // orders
-const GS=`const KEY = 'change-this-secret';
-function sheet(){const s=SpreadsheetApp.getActive();let sh=s.getSheetByName('Orders');if(!sh){sh=s.insertSheet('Orders');sh.appendRow(['id','date','name','phone','city','address','items','total','payment','gift','note','status'])}return sh}
-function doPost(e){const d=JSON.parse(e.postData.contents);if(!d.id||!d.phone)return ContentService.createTextOutput('bad');
-  sheet().appendRow([d.id,d.date,d.name,"'"+d.phone,d.city,d.address,d.items,d.total,d.payment,d.gift,d.note,'New']);return ContentService.createTextOutput('ok')}
-function doGet(e){const out=o=>ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
-  if(e.parameter.key!==KEY)return out({error:'Wrong key'});const sh=sheet();const v=sh.getDataRange().getValues();const h=v.shift();
-  if(e.parameter.set){const i=v.findIndex(r=>r[0]==e.parameter.set);if(i>-1)sh.getRange(i+2,12).setValue(e.parameter.status);return out({ok:true})}
-  return out(v.reverse().slice(0,500).map(r=>Object.fromEntries(h.map((k,i)=>[k,r[i]]))))}`;
+const GS=`const KEY = 'change-this-secret';      // your admin password for the Orders tab
+const MY_WHATSAPP = '';                         // e.g. +923239949645 (optional: instant WhatsApp alerts via CallMeBot)
+const CALLMEBOT_KEY = '';                       // the apikey CallMeBot sends you
+const EMAIL_ALERTS = true;                      // also email every order to your Gmail
+const SHEET_ID = '';                            // leave empty if you opened this from your sheet (Extensions → Apps Script)
+const OH=['id','date','name','phone','city','address','items','ids','total','payment','gift','note','status','tracking','cost'];
+const LH=['date','phone','name','city','items','total'];
+function book(){return SHEET_ID?SpreadsheetApp.openById(SHEET_ID):SpreadsheetApp.getActive()}
+function sheet(n,h){const s=book();let sh=s.getSheetByName(n);if(!sh){sh=s.insertSheet(n);sh.appendRow(h)}
+  const cur=sh.getRange(1,1,1,Math.max(1,sh.getLastColumn())).getValues()[0].filter(String);h.forEach(k=>{if(cur.indexOf(k)<0){cur.push(k);sh.getRange(1,cur.length).setValue(k)}});return [sh,cur]}
+function add(n,h,o){const [sh,cur]=sheet(n,h);sh.appendRow(cur.map(k=>o[k]===undefined?'':o[k]))}
+function rows(n,h){const [sh,cur]=sheet(n,h);const v=sh.getDataRange().getValues();v.shift();return [sh,cur,v]}
+const out=o=>ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+function waNum(p){p=String(p).replace(/\\D/g,'');return p.startsWith('0')?'92'+p.slice(1):p}
+function notify(d){
+  const confirm='Assalam o Alaikum '+d.name+'! Hal.pk se aap ka order '+d.id+' mila hai:\\n'+d.items+'\\nTotal: Rs '+d.total+' ('+d.payment+')\\nAddress: '+d.address+', '+d.city+'\\n\\nConfirm karne ke liye YES likh dein. Shukriya!';
+  const msg='🛒 *New order '+d.id+'* · Rs '+d.total+' · '+d.payment+'\\n\\n'+String(d.items).split('; ').join('\\n')+'\\n\\n👤 '+d.name+' · '+d.phone+'\\n📍 '+d.address+', '+d.city+(d.gift?'\\n🎁 Gift: '+d.gift:'')+(d.note?'\\n📝 '+d.note:'')+'\\n\\n👉 Tap to confirm with customer:\\nhttps://wa.me/'+waNum(d.phone)+'?text='+encodeURIComponent(confirm);
+  if(MY_WHATSAPP&&CALLMEBOT_KEY)try{UrlFetchApp.fetch('https://api.callmebot.com/whatsapp.php?phone='+encodeURIComponent(MY_WHATSAPP)+'&apikey='+CALLMEBOT_KEY+'&text='+encodeURIComponent(msg),{muteHttpExceptions:true})}catch(_){}
+  if(EMAIL_ALERTS)try{MailApp.sendEmail(Session.getEffectiveUser().getEmail(),'New order '+d.id+' · Rs '+d.total,msg.replace(/\\*/g,''))}catch(_){}}
+function doPost(e){const d=JSON.parse(e.postData.contents);
+  if(d.type==='lead'){if(!d.phone)return out('bad');add('Leads',LH,{date:new Date(),phone:"'"+d.phone,name:d.name,city:d.city,items:d.items,total:d.total});return out('ok')}
+  if(!d.id||!d.phone)return out('bad');add('Orders',OH,Object.assign({},d,{phone:"'"+d.phone,status:'New'}));notify(d);return out('ok')}
+function doGet(e){const p=e.parameter;const [sh,cur,v]=rows('Orders',OH);const col=k=>cur.indexOf(k);
+  if(p.track){const r=v.find(r=>r[col('id')]==p.track&&String(r[col('phone')]).slice(-4)==p.ph);return out(r?{status:r[col('status')],tracking:r[col('tracking')]}:{})}
+  if(p.key!==KEY)return out({error:'Wrong key'});
+  if(p.set){const i=v.findIndex(r=>r[col('id')]==p.set);if(i>-1){if(p.status)sh.getRange(i+2,col('status')+1).setValue(p.status);if(p.tracking!==undefined)sh.getRange(i+2,col('tracking')+1).setValue(p.tracking)}return out({ok:true})}
+  if(p.leads){const [,lc,lv]=rows('Leads',LH);return out(lv.reverse().slice(0,300).map(r=>Object.fromEntries(lc.map((k,i)=>[k,r[i]]))))}
+  return out(v.reverse().slice(0,500).map(r=>Object.fromEntries(cur.map((k,i)=>[k,r[i]]))))}`;
 $("gs").textContent=GS;$("cpS").onclick=async()=>{try{await navigator.clipboard.writeText(GS);$("cpS").textContent="Copied ✓"}catch(_){$("cpS").textContent="Select the code and copy it"}};
 async function loadO(){const u=C.sheetUrl,k=$("okey").value.trim();ls.set("okey",k);if(!u){$("oMsg").textContent="Add your Google Sheet URL in Settings first.";return}
  $("oMsg").textContent="Loading…";try{const d=await (await fetch(`${u}?key=${encodeURIComponent(k)}`)).json();if(d.error)throw new Error(d.error);
   $("oMsg").textContent=`${d.length} orders`;const ST=["New","Confirmed","Dispatched","Delivered","Returned","Cancelled"];
-  $("oT").innerHTML=`<tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr>`+d.map(o=>`<tr><td><b>${esc(o.id)}</b><br><span class="mut">${esc(String(o.date).slice(0,10))}</span><br>${esc(o.payment)}</td><td>${esc(o.name)}<br><a href="https://wa.me/${esc(String(o.phone).replace(/^0/,"92").replace(/\D/g,""))}" target="_blank" rel="noopener">${esc(o.phone)}</a><br>${esc(o.city)}: ${esc(o.address)}${o.gift?`<br>Gift: ${esc(o.gift)}`:""}</td><td>${esc(o.items)}${o.note?`<br><i>${esc(o.note)}</i>`:""}</td><td>Rs ${esc(o.total)}</td><td><select data-oid="${esc(o.id)}">${ST.map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")}
+  const since=days=>d.filter(o=>new Date(o.date)>Date.now()-days*864e5);const sum=(l,f)=>l.reduce((s,o)=>s+(+f(o)||0),0);
+  const del=d.filter(o=>o.status=="Delivered"),ret=d.filter(o=>o.status=="Returned"),done=del.length+ret.length;
+  const card=(t,v,s)=>`<div style="background:var(--bg);border-radius:14px;padding:14px"><span class="mut" style="font-size:13px">${t}</span><b style="display:block;font:900 26px Archivo">${v}</b><span class="mut" style="font-size:12px">${s||""}</span></div>`;
+  $("oDash").innerHTML=card("Orders, last 7 days",since(7).length,`${since(30).length} in 30 days`)+card("Delivered sales","Rs "+sum(del,o=>o.total).toLocaleString(),`${del.length} orders`)+card("Profit on delivered","Rs "+sum(del,o=>(+o.total)-(+o.cost||0)).toLocaleString(),"before courier/COD fees")+card("Return rate",done?Math.round(ret.length/done*100)+"%":"–",`${ret.length} returned`);
+  $("oT").innerHTML=`<tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status & tracking</th></tr>`+d.map(o=>`<tr><td><b>${esc(o.id)}</b><br><span class="mut">${esc(String(o.date).slice(0,10))}</span><br>${esc(o.payment)}</td><td>${esc(o.name)}<br><a href="https://wa.me/${esc(String(o.phone).replace(/^'/,"").replace(/^0/,"92").replace(/\D/g,""))}" target="_blank" rel="noopener">${esc(o.phone)}</a><br>${esc(o.city)}: ${esc(o.address)}${o.gift?`<br>Gift: ${esc(o.gift)}`:""}</td><td>${esc(o.items)}${o.note?`<br><i>${esc(o.note)}</i>`:""}</td><td>Rs ${esc(o.total)}${o.cost?`<br><span class="mut">profit Rs ${o.total-o.cost}</span>`:""}</td><td><select data-oid="${esc(o.id)}">${ST.map(s=>`<option ${s==o.status?"selected":""}>${s}</option>`).join("")}</select><input data-tid="${esc(o.id)}" value="${esc(o.tracking||"")}" placeholder="Courier + tracking no." style="margin-top:6px"></td></tr>`).join("");
+  try{const L=await (await fetch(`${u}?key=${encodeURIComponent(k)}&leads=1`)).json();const phones=new Set(d.map(o=>String(o.phone).replace(/\D/g,"").slice(-10)));
+   const open=(Array.isArray(L)?L:[]).filter(l=>!phones.has(String(l.phone).replace(/\D/g,"").slice(-10)));
+   $("leadL").innerHTML=open.length?open.slice(0,100).map(l=>{const ph=String(l.phone).replace(/\D/g,"").replace(/^0/,"92");const m=`Assalam o Alaikum${l.name?" "+l.name:""}! You were ordering ${l.items||"from Hal.pk"} but didn't finish. Shall I place it for you? Cash on delivery, and we deliver in 2–5 days.`;
+    return `<div class="prow" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(l.name||"No name")}</b> · ${esc(l.phone)} · ${esc(l.city||"")}<br><span class="mut">${esc(l.items)} · Rs ${esc(l.total)} · ${esc(String(l.date).slice(0,10))}</span></div><a class="btn s f" target="_blank" rel="noopener" href="https://wa.me/${ph}?text=${encodeURIComponent(m)}">Message</a></div>`}).join(""):"No unfinished checkouts. 👍"}catch(_){$("leadL").textContent="Couldn't load unfinished checkouts. Update your Google script to the newest code below."}}
  catch(e){$("oMsg").textContent="Couldn't load: "+e.message}}
 $("oLoad").onclick=loadO;
-$("oT").addEventListener("change",async e=>{const id=e.target.dataset.oid;if(!id)return;try{await fetch(`${C.sheetUrl}?key=${encodeURIComponent($("okey").value)}&set=${encodeURIComponent(id)}&status=${encodeURIComponent(e.target.value)}`);$("oMsg").textContent=`${id}: ${e.target.value}`}catch(_){$("oMsg").textContent="Status not saved"}});
+$("ohIn").oninput=()=>{const t=$("ohIn").value;const rows=[...t.matchAll(/(\d+)×\s*(.*?)\s*\[(H\d+)\]:\s*Rs\s*([\d,]+)/g)];
+ if(!PRIV_OK&&t.trim()){$("ohOut").innerHTML='<p class="note">To see Markaz SKUs and costs, fill in your GitHub details in the Publish tab once, then reload this page. They\'re kept private, not on your website.</p>';return}
+ if(!rows.length){$("ohOut").innerHTML=t.trim()?'<p class="mut">No product codes found. Paste the full order message.</p>':"";return}
+ let cost=0,sale=0;const html=rows.map(([,q,n,code,amt])=>{const p=P.find(x=>x.code==code);const a=+amt.replace(/,/g,"");sale+=a;if(p&&p.cost)cost+=p.cost*+q;
+  return `<div class="prow"><img src="${esc(p?(p.images||[])[0]:"")}" alt=""><div><b>${esc(code)} · ${q}× ${esc(p?(p.name||p.title):n)}</b><br>${p?`Markaz SKU <b>${esc(p.sku||"–")}</b> · cost Rs ${p.cost||"?"} each · you sell Rs ${a.toLocaleString()}${p.source?` · <a href="${esc(p.source)}" target="_blank" rel="noopener">Order on Markaz ↗</a>`:""}`:'<span style="color:#d32f2f">Code not found in your catalogue</span>'}</div></div>`}).join("");
+ const tot=(t.match(/Total[^\d]*([\d,]+)/)||[])[1];
+ $("ohOut").innerHTML=html+`<p style="font-weight:700;margin:10px 0 0">Items Rs ${sale.toLocaleString()} − Markaz cost Rs ${cost.toLocaleString()} = profit Rs ${(sale-cost).toLocaleString()} <span class="mut" style="font-weight:500">(before discounts and delivery)${tot?` · customer pays Rs ${tot}: enter this as the customer price on Markaz`:""}</span></p>`};
+$("oT").addEventListener("change",async e=>{const id=e.target.dataset.oid||e.target.dataset.tid;if(!id)return;const q=e.target.dataset.oid?`status=${encodeURIComponent(e.target.value)}`:`tracking=${encodeURIComponent(e.target.value)}`;try{await fetch(`${C.sheetUrl}?key=${encodeURIComponent($("okey").value)}&set=${encodeURIComponent(id)}&${q}`);$("oMsg").textContent=`${id}: ${e.target.value}`}catch(_){$("oMsg").textContent="Status not saved"}});
 
 // publish
-const out=()=>({p:JSON.stringify(P.map(({_i,_m,...p})=>p),null,1),c:JSON.stringify(C,null,1)});
+const out=()=>{const pub=P.map(({_i,_m,sku,cost,source,...p})=>({...p,id:p.code||p.id,variants:(p.variants||[]).map(({sku,...v})=>v)}));
+ const priv=Object.fromEntries(P.filter(p=>p.code).map(p=>[p.code,{id:p.id,sku:p.sku,cost:p.cost,source:p.source}]));
+ return{p:JSON.stringify(pub,null,1),c:JSON.stringify(C,null,1),v:JSON.stringify(priv,null,1)}};
 function dl(name,txt){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=name;a.click()}
 $("dl1").onclick=()=>dl("products.json",out().p);$("dl2").onclick=()=>dl("config.json",out().c);
 const b64=s=>{const b=new TextEncoder().encode(s);let x="";for(let i=0;i<b.length;i+=0x8000)x+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(x)};
@@ -256,7 +309,7 @@ async function put(g,path,content){const api=`https://api.github.com/repos/${g.o
  if(!r.ok)throw new Error(`GitHub said ${r.status} saving ${path}: ${(await r.json()).message||""}`)}
 $("pub").onclick=async()=>{const g={o:$("gO").value.trim(),r:$("gR").value.trim(),b:$("gB").value.trim()||"main",t:$("gT").value.trim()};ls.set("gh",g);
  if(!g.o||!g.r||!g.t){$("pubMsg").textContent="Fill in user, repository and token first.";return}
- $("pubMsg").textContent="Publishing…";try{try{const r=await fetch(`https://api.github.com/repos/${g.o}/${g.r}/contents/products.json?ref=${g.b}`,{headers:{Authorization:`Bearer ${g.t}`,Accept:"application/vnd.github.raw+json"}});if(r.ok){const rem=await r.json(),del=ls.get("deleted",[]);rem.forEach(x=>{if(!P.some(p=>p.id==x.id)&&!del.includes(x.id))P.push(x)})}}catch(_){}const o=out();await put(g,"products.json",o.p);await put(g,"config.json",o.c);dirty=false;$("dirty").hidden=true;localStorage.removeItem("haladm_draftP");localStorage.removeItem("haladm_draftC");
+ $("pubMsg").textContent="Publishing…";try{try{const r=await fetch(`https://api.github.com/repos/${g.o}/${g.r}/contents/products.json?ref=${g.b}`,{headers:{Authorization:`Bearer ${g.t}`,Accept:"application/vnd.github.raw+json"}});if(r.ok){const rem=await r.json(),del=ls.get("deleted",[]);rem.forEach(x=>{if(!P.some(p=>p.id==x.id)&&!del.includes(x.id))P.push(x)})}}catch(_){}const o=out();await put(g,"products.json",o.p);if(PRIV_OK)await put(g,"_private/products-private.json",o.v);await put(g,"config.json",o.c);await put(g,"reviews.json",JSON.stringify(R2,null,1));localStorage.removeItem("haladm_draftR");dirty=false;$("dirty").hidden=true;localStorage.removeItem("haladm_draftP");localStorage.removeItem("haladm_draftC");
   $("pubMsg").textContent=`Published ✓ ${P.length} products. Your store updates in about a minute.`}catch(e){$("pubMsg").textContent=e.message}};
 $("lkGo").onclick=async()=>{const g=ls.get("gh",{});const links=$("lk").value.split(/\s+/).filter(u=>/^https:\/\/(www\.)?markaz\.app\//.test(u));
  if(!links.length){$("lkMsg").textContent="Paste at least one markaz.app link.";return}
@@ -265,13 +318,19 @@ $("lkGo").onclick=async()=>{const g=ls.get("gh",{});const links=$("lk").value.sp
  localStorage.removeItem("haladm_draftP");$("lkMsg").textContent=`Import started for ${links.length} link(s). In about 2 minutes, reload this page and the store.`;$("lkRuns").href=`https://github.com/${g.o}/${g.r}/actions`}catch(e){$("lkMsg").textContent=e.message}};
 {const g=ls.get("gh",{});if(g.o&&g.r)$("lkRuns").href=`https://github.com/${g.o}/${g.r}/actions`}
 
-function cap(p,u){const n=p.name||p.title,link=u+"#p-"+encodeURIComponent(p.id),hl=(p.hl||[]).slice(0,3),pr="Rs "+Number(p.price).toLocaleString("en-PK"),wa=C.whatsapp;
+function cap(p,u){const n=p.name||p.title,link=u+"p/"+encodeURIComponent(p.slug||p.id)+"/",hl=(p.hl||[]).slice(0,3),pr="Rs "+Number(p.price).toLocaleString("en-PK"),wa=C.whatsapp;
  return $("mkL").value=="ur"?`${n} 🔥\n${p.tag||""}\n\n${hl.map(h=>"✅ "+h).join("\n")}\n\n💰 Sirf ${pr}\n🚚 Cash on Delivery: poore Pakistan mein\n🔁 7 din replacement agar kharab nikle\n\nOrder karein 👉 ${link}\nYa WhatsApp karein: +${wa}`
  :`${n} 🔥\n${p.tag||""}\n\n${hl.map(h=>"✅ "+h).join("\n")}\n\n💰 Only ${pr}\n🚚 Cash on Delivery all over Pakistan\n🔁 7-day replacement if faulty\n\nOrder here 👉 ${link}\nOr WhatsApp: +${wa}`}
 function renderMk(){const u=$("mkU").value.trim()||new URL("./",location.href).href;
- $("mkList").innerHTML=P.filter(p=>!p.hidden).map((p,i)=>{const t=cap(p,u),link=u+"#p-"+encodeURIComponent(p.id);return `<div class="mk"><img src="${esc((p.images||[])[0]||"")}" alt=""><div><b>${esc(p.name||p.title)}</b><pre id="cp${i}">${esc(t)}</pre><div class="b"><button class="btn s f" data-cp="${i}">Copy caption</button><a class="btn s o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Share on WhatsApp</a><a class="btn s o" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}">Share on Facebook</a><a class="btn s o" href="${esc((p.images||[])[0]||"")}" download>Save photo</a></div></div></div>`}).join("")}
+ $("mkList").innerHTML=P.filter(p=>!p.hidden).map((p,i)=>{const t=cap(p,u),link=u+"p/"+encodeURIComponent(p.slug||p.id)+"/";return `<div class="mk"><img src="${esc((p.images||[])[0]||"")}" alt=""><div><b>${esc(p.name||p.title)}</b><pre id="cp${i}">${esc(t)}</pre><div class="b"><button class="btn s f" data-cp="${i}">Copy caption</button><a class="btn s o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(t)}">Share on WhatsApp</a><a class="btn s o" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}">Share on Facebook</a><a class="btn s o" href="${esc((p.images||[])[0]||"")}" download>Save photo</a></div></div></div>`}).join("")}
 $("mkL").onchange=renderMk;$("mkU").oninput=renderMk;
 $("mkList").addEventListener("click",async e=>{const b=e.target.closest("[data-cp]");if(!b)return;const t=$("cp"+b.dataset.cp).textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copied ✓"}catch(_){const r=document.createRange();r.selectNodeContents($("cp"+b.dataset.cp));getSelection().removeAllRanges();getSelection().addRange(r);b.textContent="Selected: copy it"}});
+const pOpts=sel=>[`<option value="">Choose…</option>`,...P.filter(p=>!p.hidden).map(p=>`<option value="${esc(p.code||p.id)}" ${(p.code||p.id)==sel?"selected":""}>${esc((p.name||p.title).slice(0,60))} (Rs ${p.price})</option>`)].join("");
+function renderRev(){$("revP").innerHTML=pOpts("");$("revL").innerHTML=R2.length?R2.map((r,i)=>`<div class="prow" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${"★".repeat(+r.stars)} ${esc(r.name)}${r.city?", "+esc(r.city):""}</b><br>${esc(r.text)}<br><span class="mut">${esc((P.find(p=>(p.code||p.id)==r.pid)||{}).name||"")}</span></div><button class="btn o s" data-rd="${i}">Delete</button></div>`).join(""):'<p class="mut">No reviews yet. After your first deliveries, ask buyers for a short message or voice note.</p>'}
+$("revF").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);R2.unshift({name:f.get("name").trim(),city:f.get("city").trim(),pid:f.get("pid"),stars:+f.get("stars"),text:f.get("text").trim(),photo:/^https:\/\//.test(f.get("photo"))?f.get("photo").trim():"",date:new Date().toISOString().slice(0,10)});e.target.reset();mark();renderRev()};
+$("revL").onclick=e=>{const b=e.target.closest("[data-rd]");if(b){R2.splice(+b.dataset.rd,1);mark();renderRev()}};
+function renderDealS(){const d=C.deal||{};$("dlP").innerHTML=pOpts(d.id);$("dlR").value=d.price||"";$("dlU").value=d.until||"";const p=P.find(x=>(x.code||x.id)==d.id);$("dlM").textContent=p&&d.price?`Normal Rs ${p.price} → deal Rs ${d.price}${p.cost?` · your profit Rs ${d.price-p.cost}`:""}`:"No deal running."}
+["dlP","dlR","dlU"].forEach(id=>$(id).onchange=()=>{C.deal={id:$("dlP").value,price:+$("dlR").value||0,until:$("dlU").value};mark();renderDealS()});
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
 boot();
 }

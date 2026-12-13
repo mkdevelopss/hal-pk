@@ -1,31 +1,30 @@
-name: Deploy store
+name: Build product pages
 on:
   push:
     branches: [main]
+    paths-ignore: ["p/**", "sitemap.xml", "robots.txt", "catalog.csv"]
   workflow_run:
     workflows: ["Import Markaz products"]
     types: [completed]
   workflow_dispatch:
 permissions:
-  contents: read
-  pages: write
-  id-token: write
+  contents: write
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: build-pages
+  cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - id: d
-        uses: actions/deploy-pages@v4
+        with: { ref: main }
+      - run: pip install pillow
+      - run: rm -rf p && python3 scripts/build_pages.py
+      - name: Commit generated pages
+        run: |
+          git config user.name "hal-build-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A p img/t sitemap.xml robots.txt catalog.csv
+          git diff --cached --quiet || git commit -m "Rebuild product pages, sitemap and catalogue"
+          git pull --rebase
+          git push
