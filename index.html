@@ -72,7 +72,7 @@ nav.mn{display:flex;gap:4px;margin-left:12px}nav.mn a{padding:8px 12px;border-ra
 <div class="ann" aria-label="Store promises"><div id="ann"></div></div>
 <header><div class="w">
 <a class="logo" href="#" data-home aria-label="Hal.pk home"><em>h</em><span>hal<b>.</b>pk</span></a>
-<nav class="mn"><a href="#shop">Shop all</a><a href="#categories">By problem</a><a href="#saved">Saved</a><a href="#reels" data-jump="reels" id="navReels">Videos</a><a href="#" id="trackL">Track order</a></nav>
+<nav class="mn"><a href="#shop">Shop all</a><a href="#categories">By problem</a><a href="#saved">Saved</a><a href="#track">Track order</a><a href="#reels" data-jump="reels" id="navReels">Videos</a></nav>
 <div class="srch"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search lights, fans, massagers…" aria-label="Search products" autocomplete="off" aria-controls="sres"></label><button class="ib" id="srchX" aria-label="Close search">✕</button><div class="sq" id="sq"></div><div class="sres" id="sres" hidden></div></div>
 <div class="hd">
 <button class="ib" id="srchB" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
@@ -275,6 +275,15 @@ details.ac>div{padding:0 0 16px;line-height:1.65}
 <div class="grid" id="grid" style="margin-top:14px"></div>
 <div style="display:flex;justify-content:center;margin-top:22px"><button class="btn o" id="moreB" hidden>Show more</button></div>
 </div></section></main>
+<main id="trkV" class="page" hidden><section class="sec" style="padding-top:20px"><div class="w" style="max-width:640px">
+<span class="eyebrow">Order tracking</span><h1 style="font-size:clamp(30px,5vw,44px)">Where's my order?</h1>
+<p style="color:var(--mut);margin-top:0">Enter your order number (it starts with HAL-) and the last 4 digits of your mobile number.</p>
+<form id="trkF" class="tk"><label class="fld">Order number<input id="tkId" placeholder="HAL-XXXXXX" autocomplete="off" style="text-transform:uppercase"></label>
+<label class="fld">Last 4 digits of mobile<input id="tkPh" inputmode="numeric" maxlength="4" placeholder="4567"></label>
+<button class="btn f">Track order</button></form>
+<div id="tkOut"></div>
+<div id="tkMine"></div>
+</div></section></main>
 <main id="pv" hidden><div class="w" id="pvW"></div></main>
 <div class="sticky" id="pSticky"><img id="psI" alt=""><div><b id="psP"></b><small>Cash on Delivery</small></div><button class="btn f" id="psB">Add to cart</button></div>
 
@@ -290,7 +299,7 @@ body.pv .wa{display:none}
 <footer><div class="w">
 <div><a class="logo" href="#" data-home style="color:var(--bg)"><em>h</em><span>hal<b>.</b>pk</span></a><p style="max-width:26em;margin-top:10px">Gadgets that fix everyday problems in Pakistan. Cash on delivery to every city, and every order is confirmed on WhatsApp.</p></div>
 <div><h4>Shop</h4><a href="#categories">Shop by problem</a><a href="#shop">All products</a><a href="#reels" data-jump="reels">Product videos</a></div>
-<div><h4>Help</h4><a id="ftWa" target="_blank" rel="noopener"></a><a href="#" id="trackL2">Track my order</a><p>10am – 10pm, every day</p></div>
+<div><h4>Help</h4><a id="ftWa" target="_blank" rel="noopener"></a><a href="#track">Track my order</a><p>10am – 10pm, every day</p></div>
 <div><h4>Policies</h4><p id="polD"></p><p>7-day replacement if an item arrives faulty or damaged.</p></div>
 </div></footer>
 <a class="wa" id="waF" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.7-.4z"/></svg></a>
@@ -463,6 +472,22 @@ details.ac{background:var(--sf2)}.eta,.mini div,.fbt{background:var(--sf2)}
 .sugs{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
 .aif{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);max-width:720px;width:100%;margin:auto}
 .aif input{flex:1;min-height:50px;border-radius:999px;border:1.5px solid var(--line);background:var(--sf2);padding:0 18px;font-size:16px}.aif .btn{width:50px;padding:0;font-size:18px}
+
+.tk{display:grid;grid-template-columns:1fr 160px auto;gap:10px;align-items:end;margin:16px 0}
+@media(max-width:600px){.tk{grid-template-columns:1fr 1fr}.tk .btn{grid-column:1/-1}}
+.tl{list-style:none;padding:0;margin:18px 0;position:relative}
+.tl li{position:relative;padding:0 0 22px 44px;color:var(--mut)}
+.tl li::before{content:"";position:absolute;left:13px;top:30px;bottom:-2px;width:2px;background:var(--line)}.tl li:last-child::before{display:none}
+.tl li i{position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:14px}
+.tl li.done{color:var(--ink)}.tl li.done i{background:var(--ok);border-color:var(--ok);color:#fff}.tl li.done::before{background:var(--ok)}
+.tl li.now i{background:var(--fl);border-color:var(--fl);color:#fff;box-shadow:0 0 0 6px var(--fl2);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px transparent}}
+.tl b{display:block;font:800 16px Archivo,sans-serif;color:inherit}.tl small{font-size:13px}
+.tkcard{border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:10px;animation:pin .35s ease-out}
+.inst{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:29;background:var(--ink);color:var(--bg);border-radius:20px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 40px #0006;animation:up .35s ease-out;max-width:520px;margin:auto}
+.inst img{width:46px;height:46px;border-radius:12px}.inst div{flex:1;font-size:14px;line-height:1.35}.inst b{display:block;font:800 16px Archivo,sans-serif}
+.inst svg{width:18px;height:18px;vertical-align:-3px}.inst button{background:none;border:0;color:inherit;font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.inst .btn{background:var(--fl);color:#fff;min-height:40px;padding:0 14px;font-size:14px}
 /* ===== v5: header, island nav, motion, perf ===== */
 .qty .qin{width:44px;border:0;background:none;text-align:center;font:700 16px Inter,sans-serif;-moz-appearance:textfield;padding:0}
 .qty .qin::-webkit-inner-spin-button,.qty .qin::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
@@ -633,11 +658,12 @@ $("sort").onchange=renderGrid;$("moreB").onclick=()=>{shown+=20;renderGrid()};
 
 function go(h){if(h)location.hash=h;else{try{history.pushState(null,"",location.pathname+location.search)}catch(_){}route()}}
 let curView="";
-function view(v){["home","catV","shopV","pv"].forEach(id=>$(id).hidden=id!=v);document.body.classList.toggle("pv",v=="pv");if(v!="pv"){$("pSticky").classList.remove("on");document.querySelectorAll("#pv video").forEach(x=>x.pause())}
+function view(v){["home","catV","shopV","trkV","pv"].forEach(id=>$(id).hidden=id!=v);document.body.classList.toggle("pv",v=="pv");if(v!="pv"){$("pSticky").classList.remove("on");document.querySelectorAll("#pv video").forEach(x=>x.pause())}
  if(curView!=v||v=="shopV")scrollTo(0,0);curView=v;
  const nav=v=="catV"?"cats":v=="shopV"&&fW?"saved":v=="home"?"home":"";document.querySelectorAll(".bnav [data-nav]").forEach(a=>a.classList.toggle("on",a.dataset.nav==nav))}
 function route(){const h=decodeURIComponent(location.hash);
  if(h.startsWith("#p-")&&bySlug(h.slice(3))){view("pv");showP(bySlug(h.slice(3)));return}
+ if(h=="#track"||h.startsWith("#track-")){view("trkV");document.title="Track your order | Hal.pk";renderTrackMine();const id=h.slice(7);if(id){$("tkId").value=id;const o=orders.find(x=>x.id==id);if(o&&o.ph){$("tkPh").value=String(o.ph).slice(-4);doTrack()}}return}
  if(h=="#categories"||h=="#masla"){view("catV");document.title="Shop by problem | Hal.pk";return}
  if(h=="#saved"){fW=true;fM="all";fB=-1;shown=20;document.querySelectorAll("[data-m],[data-b]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m=="all"));$("shopT").textContent="Saved products";$("shopE").textContent=wl.length?`${wl.length} saved`:"Tap ♥ on any product to save it";document.title="Saved | Hal.pk";renderGrid();view("shopV");return}
  if(h=="#shop"||h.startsWith("#c-")){const id=h=="#shop"?"all":h.slice(3);if(!$("q").value||id!="all")setM(id);else renderGrid();view("shopV");return}
@@ -666,7 +692,7 @@ function showP(p){cur=p;curV=0;curQ=1;$("sres").hidden=true;rv=[p.id,...rv.filte
  <div class="qrow"><div class="qty"><button data-pq="-1" aria-label="Less">−</button><input class="qin" id="pQ" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Quantity"><button data-pq="1" aria-label="More">+</button></div><button class="btn f" id="pAdd">Add to cart</button></div>
  <button class="btn" id="pBuy">Buy now · Pay on delivery</button>
  <div class="mini"><div><b>COD</b>Pay at door</div><div><b>7 days</b>Replacement</div><div><b>Confirmed</b>On WhatsApp</div></div>
- ${(()=>{const w=P.filter(x=>x.id!=p.id&&x._m.some(m=>p._m.includes(m))&&x.price<=p.price).sort((a,b)=>a.price-b.price)[0];if(!w)return"";const tot=Math.round((p.price+w.price)*.95);return `<div class="fbt"><b style="font:800 17px Archivo">Buy together, save 5%</b><div class="it"><img src="${esc(img0(p))}" alt=""><div><b>${esc(nm(p))}</b>${rs(p.price)}</div></div><div class="plus">+</div><a class="it" href="#p-${encodeURIComponent(w.slug||w.id)}" style="text-decoration:none"><img src="${esc(img0(w))}" alt=""><div><b>${esc(nm(w))}</b>${rs(w.price)}</div></a><button class="btn f" id="fbtAdd" data-with="${esc(w.id)}">Add both · ${rs(tot)}</button></div>`})()}
+ ${(()=>{const w=P.filter(x=>x.id!=p.id&&x._m.some(m=>p._m.includes(m))&&x.price<=p.price).sort((a,b)=>a.price-b.price)[0];if(!w)return"";const tot=Math.round((p.price+w.price)*.95);return `<div class="fbt"><b style="font:800 17px Archivo,sans-serif">Buy together, save 5%</b><div class="it"><img src="${esc(img0(p))}" alt=""><div><b>${esc(nm(p))}</b>${rs(p.price)}</div></div><div class="plus">+</div><a class="it" href="#p-${encodeURIComponent(w.slug||w.id)}" style="text-decoration:none"><img src="${esc(img0(w))}" alt=""><div><b>${esc(nm(w))}</b>${rs(w.price)}</div></a><button class="btn f" id="fbtAdd" data-with="${esc(w.id)}">Add both · ${rs(tot)}</button></div>`})()}
  <div class="stock">In stock · ready to ship</div>
  <div class="eta">Delivery to <select id="pCity" aria-label="Your city">${CITIES.map(c=>`<option ${c==(form.c||"Lahore")?"selected":""}>${c}</option>`).join("")}</select><b id="pEta">Arrives ${etaDates(form.c||"Lahore")}</b></div>
  <details class="ac" open><summary>Description</summary><div>${D.text.length?D.text.map(t=>`<p style="margin:0 0 8px">${esc(t)}</p>`).join(""):`<p style="margin:0 0 8px">${esc(p.tag||nm(p))}</p>`}${specs.length?`<table class="specs">${specs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`:""}</div></details>
@@ -789,7 +815,7 @@ function place(){saveForm();const v=id=>$(id)?$(id).value.trim():"",gp=v("gP").r
  else{okWa(id,total,url,adv,meth);try{window.open(url,"_blank")}catch(_){}}
 }
 function finish(id,total,url,adv,meth,ls,s){
- leadSent="";store.set("leadSent","");orders.unshift({id,ph:form.p,d:new Date().toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"}),total,items:ls.map(l=>`${l.q}× ${l.n}`)});store.set("orders",orders.slice(0,20));
+ setTimeout(maybeInstall,4000);leadSent="";store.set("leadSent","");orders.unshift({id,ph:form.p,d:new Date().toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"}),total,items:ls.map(l=>`${l.q}× ${l.n}`)});store.set("orders",orders.slice(0,20));
  ev("Purchase",{value:total,currency:"PKR"});gc("/order");bundles=[];store.set("bundles",[]);coupon="";store.set("coupon","");cart={};store.set("cart2",cart);gift=false;sync();step="done";$("cartT").textContent="Order placed";
  $("coB").innerHTML='<div><div class="ok" style="margin-top:20px"></div></div>';$("coF").innerHTML=`<div><button class="btn o" style="width:100%" id="coDone">Continue shopping</button></div>`;$("coDone").onclick=()=>{closeCo();go("");scrollTo(0,0)};$("coB").scrollTop=0;
 }
@@ -797,7 +823,7 @@ const payNote=(total,adv,meth)=>adv?`<p style="margin:0">Pay <b>${rs(total)}</b>
 function markSent(id){try{localStorage.removeItem("hal_pend_"+id)}catch(_){}}
 function retryPending(){if(!CFG.sheetUrl)return;try{Object.keys(localStorage).filter(k=>k.startsWith("hal_pend_")).forEach(k=>{const p=JSON.parse(localStorage.getItem(k));fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(p)}).then(r=>r.text()).then(t=>{if(/ok/.test(t))localStorage.removeItem(k)}).catch(()=>{})})}catch(_){}}
 function okDirect(id,total,adv,meth){const ph=String(form.p||"").replace(/^(\+?92)/,"0");
- $("coB").querySelector(".ok").innerHTML=`<h3 style="margin:0">Order placed! ✅</h3><p style="margin:0">Your order number is <b>${id}</b>. We'll WhatsApp you on <b>${esc(ph)}</b> to confirm it, usually within a few hours (10am – 10pm). <b>No advance payment needed.</b></p>${payNote(total,adv,meth)}<a class="btn o" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, I just placed order "+id+" on Hal.pk")}" target="_blank" rel="noopener">Chat with us now (optional)</a>`}
+ $("coB").querySelector(".ok").innerHTML=`<h3 style="margin:0">Order placed! ✅</h3><p style="margin:0">Your order number is <b>${id}</b>. We'll WhatsApp you on <b>${esc(ph)}</b> to confirm it, usually within a few hours (10am – 10pm). <b>No advance payment needed.</b></p><a class="btn" href="#track-${id}" onclick="document.getElementById('coDone').click()">Track this order</a>${payNote(total,adv,meth)}<a class="btn o" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, I just placed order "+id+" on Hal.pk")}" target="_blank" rel="noopener">Chat with us now (optional)</a>`}
 function okWa(id,total,url,adv,meth){$("coB").querySelector(".ok").innerHTML=`<h3 style="margin:0">Almost done! ✅</h3><p style="margin:0">Your order <b>${id}</b> is ready. Tap below to send it to us on WhatsApp, and we'll confirm it and dispatch.</p>${payNote(total,adv,meth)}<a class="btn g" href="${url}" target="_blank" rel="noopener">Send order on WhatsApp</a><p style="font-size:13px;margin:0;color:var(--mut)">If WhatsApp doesn't open, message +${CFG.whatsapp} with your order number.</p>`}
 function renderOrders(){$("ordsB").innerHTML=orders.length?orders.map(o=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.id)}</b><small>${esc(o.d)} · ${esc(o.items.join(", "))}</small><br>${CFG.sheetUrl&&o.ph?`<button class="chip" style="margin-top:8px" data-trk="${esc(o.id)}" data-ph="${esc(String(o.ph).slice(-4))}">Check status</button> `:""}<a class="chip" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, what's the status of my order "+o.id+"?")}">Ask on WhatsApp</a><div class="trk" id="trk-${esc(o.id)}" style="font-size:14px;margin-top:6px"></div></div><b>${rs(o.total)}</b></div>`).join(""):`<p style="color:var(--mut)">You haven't placed an order on this phone yet. For any order, message us on WhatsApp with your name and number.</p>`}
 function openD(id){document.querySelectorAll(".dr.on").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");$("ov").classList.add("on");document.body.classList.add("lock")}
@@ -835,13 +861,37 @@ $("aiF").onsubmit=e=>{e.preventDefault();const q=$("aiQ").value;$("aiQ").value="
 document.addEventListener("click",e=>{const a=e.target.closest("[data-aiadd]");if(a){add(a.dataset.aiadd,0,1,true);a.textContent="✓";a.style.background="var(--ok)";toast("✓ Added to cart");return}
  const q=e.target.closest("[data-aiq]");if(q){q.parentElement.remove();aiAsk(q.dataset.aiq);return}
  if(e.target.closest("[data-aiclose]"))closeAi()});
+// ===== order tracking =====
+const STEPS=[["New","Order received","We've got your order"],["Confirmed","Confirmed","Confirmed with you on WhatsApp"],["Dispatched","Dispatched","Handed to the courier"],["Delivered","Delivered","Paid and delivered. Enjoy!"]];
+function renderTrackMine(){$("tkMine").innerHTML=orders.length?`<h3 style="margin-top:28px">Orders on this phone</h3>`+orders.map(o=>`<button class="tkcard" style="width:100%;text-align:left;background:var(--sf);cursor:pointer;display:flex;justify-content:space-between;gap:10px" data-tk="${esc(o.id)}"><span><b>${esc(o.id)}</b><br><small style="color:var(--mut)">${esc(o.d)} · ${esc(o.items.join(", "))}</small></span><b>${rs(o.total)}</b></button>`).join(""):""}
+function tlHtml(st,trk){if(/Cancel|Return/i.test(st))return `<div class="tkcard"><b style="font:800 18px Archivo,sans-serif">Order ${esc(st.toLowerCase())}</b><p style="color:var(--mut);margin:6px 0 0">Questions? <a href="https://wa.me/${CFG.whatsapp}" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p></div>`;
+ const k=Math.max(0,STEPS.findIndex(x=>x[0]==st));return `<ol class="tl">${STEPS.map((x,i)=>`<li class="${i<k||st=="Delivered"&&i==k?"done":i==k?"now":""}"><i>${i<k||st=="Delivered"?"✓":i+1}</i><b>${x[1]}</b><small>${x[2]}${i==2&&trk?` · Tracking: <b style="display:inline">${esc(trk)}</b>`:""}</small></li>`).join("")}</ol>`}
+async function doTrack(){const id=$("tkId").value.trim().toUpperCase(),ph=$("tkPh").value.trim();const out=$("tkOut");
+ if(!/^HAL-\w{4,}$/.test(id)||!/^\d{4}$/.test(ph)){out.innerHTML='<p class="err">Enter an order number like HAL-AB12CD and the last 4 digits of your mobile.</p>';return}
+ if(!CFG.sheetUrl){out.innerHTML=`<p>Live tracking isn't switched on yet. <a href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, status of my order "+id+"?")}" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>`;return}
+ out.innerHTML='<div class="tkcard"><span class="typing"><i></i><i></i><i></i></span> Checking…</div>';
+ try{const d=await (await fetch(`${CFG.sheetUrl}?track=${encodeURIComponent(id)}&ph=${ph}`)).json();
+  out.innerHTML=d.status?`<div class="tkcard"><b style="font:900 20px Archivo,sans-serif">${esc(id)}</b>${tlHtml(d.status,d.tracking)}<a class="chip" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, about my order "+id)}">Need help? WhatsApp us</a></div>`
+   :`<div class="tkcard"><b>We couldn't find that order yet.</b><p style="color:var(--mut);margin:6px 0 0">Check the number and digits. New orders can take a minute to appear. Or <a href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, status of my order "+id+"?")}" target="_blank" rel="noopener">ask us on WhatsApp</a>.</p></div>`}
+ catch(_){out.innerHTML=`<div class="tkcard">Couldn't check right now. <a href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, status of my order "+id+"?")}" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</div>`}}
+$("trkF").onsubmit=e=>{e.preventDefault();doTrack()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tk]");if(b){const o=orders.find(x=>x.id==b.dataset.tk);$("tkId").value=o.id;$("tkPh").value=String(o.ph||"").slice(-4);doTrack();scrollTo({top:0,behavior:"smooth"})}});
+// ===== install prompt (iPhone + Android) =====
+let bip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e});
+function maybeInstall(){try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||store.get("instSeen",0)>Date.now()-7*864e5||$("instB"))return}catch(_){return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);if(!ios&&!bip)return;
+ const d=document.createElement("div");d.className="inst";d.id="instB";d.setAttribute("role","dialog");
+ d.innerHTML=`<img src="icon-192.png" alt=""><div><b>Get the Hal.pk app</b>${ios?`Tap <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 8l5-5 5 5"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg> Share, then <b style="display:inline;font:inherit;font-weight:800">Add to Home Screen</b>`:"One tap, opens like an app, works on slow internet"}</div>${ios?"":'<button class="btn" id="instGo">Install</button>'}<button id="instX" aria-label="Dismiss">✕</button>`;
+ document.body.appendChild(d);store.set("instSeen",Date.now());
+ $("instX").onclick=()=>d.remove();const g=$("instGo");if(g)g.onclick=async()=>{d.remove();bip.prompt();bip=null};setTimeout(()=>d.isConnected&&d.remove(),20000)}
+setTimeout(maybeInstall,25000);
 let undo=null;
 document.addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(d){const k=d.dataset.del;undo=[k,cart[k]];setQ(k,0);const t=$("toast");t.innerHTML=`Removed <button id="undoB" style="margin-left:10px;background:none;border:0;color:var(--fl);font-weight:800;pointer-events:auto;cursor:pointer">UNDO</button>`;t.style.pointerEvents="auto";t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>{t.classList.remove("on");t.style.pointerEvents="none"},4000);return}
  if(e.target.id=="undoB"&&undo){setQ(undo[0],undo[1]);undo=null;$("toast").classList.remove("on")}});
 document.addEventListener("change",e=>{const i=e.target.closest("[data-qi]");if(i)setQ(i.dataset.qi,i.value);const pq=e.target.id=="pQ"?e.target:null;if(pq){curQ=Math.min(99,Math.max(1,Math.floor(+pq.value||1)));$("pvW")._sync()}});
 document.addEventListener("focusin",e=>{if(e.target.matches(".qin,#pQ"))e.target.select()});
 $("coBack").onclick=()=>{saveForm();closeCo();if(step!="done")openCart()};
-[$("ordB"),$("trackL"),$("trackL2")].forEach(b=>b.onclick=e=>{e.preventDefault();renderOrders();openD("ords")});
+$("ordB").onclick=e=>{e.preventDefault();location.hash="#track"};
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){hideAdded();closeAll()}if(!$("pv").hidden&&$("gR")&&(e.key=="ArrowLeft"||e.key=="ArrowRight")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const b=document.querySelector(`[data-gs="${e.key=="ArrowLeft"?-1:1}"]`);b&&b.click()}});
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-trk]");if(!b)return;const out=document.getElementById("trk-"+b.dataset.trk);out.textContent="Checking…";
  try{const d=await (await fetch(`${CFG.sheetUrl}?track=${encodeURIComponent(b.dataset.trk)}&ph=${b.dataset.ph}`)).json();out.innerHTML=d.status?`Status: <b>${esc(d.status)}</b>${d.tracking?` · Tracking: <b>${esc(d.tracking)}</b>`:""}`:"We haven't confirmed this order yet. Please send it on WhatsApp."}catch(_){out.textContent="Couldn't check right now. Ask us on WhatsApp."}});
