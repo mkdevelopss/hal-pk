@@ -42,6 +42,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hrt svg{width:20px;height:20px}.hrt[aria-pressed=true] svg{fill:var(--fl);stroke:var(--fl)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+#freeOnly{border:1px solid currentColor;border-radius:24px;font-size:14px;min-height:44px;padding:8px 15px;font-weight:700}
+#freeOnly[aria-pressed=true]{background:#124f45;color:white}
+@media(prefers-reduced-motion:no-preference){#freeOnly{transition:background-color .2s,color .2s}.catalogue-summary:has(#freeOnly[aria-pressed=true]) ~ #grid .card:nth-child(-n+6){animation:product-in .26s ease-out}@keyframes product-in{from{transform:translateY(8px);opacity:.4}}}
+.catalogue-summary{display:flex;flex-wrap:wrap;margin-block:10px;justify-content:space-between;align-items:center;min-height:44px;gap:12px;font-size:.9rem}
+#resetFilters{min-height:44px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#resetFilters[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -174,6 +180,8 @@ select.s{min-height:42px;border-radius:999px;border:1.5px solid var(--line);back
 <div class="bar2"><div><span class="eyebrow">Full catalogue</span><h2 id="shopT" style="margin:0">All products</h2></div><select class="s" id="sort" aria-label="Sort"><option value="pop">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="new">Newest</option></select></div>
 <div class="chips" id="chips"></div>
 <div class="chips" id="budget" style="margin-top:4px"></div>
+<div class="catalogue-summary"><button type="button" id="freeOnly" aria-pressed="false">Free delivery</button><label style="display:flex;align-items:center;gap:6px">Max total <input aria-label="Maximum including delivery in rupees" placeholder="Rs" id="maxTotal" inputmode="numeric" style="width:100px;min-height:44px;border:1px solid;border-radius:14px;padding:8px"></label><output id="resultCount" aria-live="polite"></output>
+<button type="button" id="resetFilters" hidden>Clear filters</button></div>
 <div class="grid" id="grid" style="margin-top:14px"></div>
 <div style="display:flex;justify-content:center;margin-top:22px"><button class="btn o" id="moreB" hidden>Show more</button></div>
 </div></section>
@@ -463,10 +471,16 @@ function card(p){const i2=p.images[1];const free=p.price>=CFG.freeOver;
  <div class="im"><img src="${esc(img0(p))}" alt="${esc(nm(p))}" loading="lazy">${i2?`<img src="${esc(i2)}" alt="" loading="lazy">`:""}${isVid(p.video)||ytId(p.video)?'<span class="vid">▶ Video</span>':""}</div>
  <div class="bd"><h3>${esc(nm(p))}</h3>${p.tag?`<span class="tg">${esc(p.tag)}</span>`:""}<div class="tags"><span>COD</span>${free?"<span>Free delivery</span>":""}</div><div class="pr"><b>${rs(p.price)}</b></div></div></a>
  <button class="qa" data-add="${esc(p.id)}" aria-label="Add ${esc(nm(p))} to cart">${addIco}</button></article>`}
+const freeOnly=$("freeOnly");
+freeOnly.onclick=()=>{ freeOnly.setAttribute("aria-pressed",String(freeOnly.getAttribute("aria-pressed")!=="true")); shown=20; renderGrid() };
+const maxTotal=$("maxTotal");
+maxTotal.oninput=()=>{maxTotal.value=maxTotal.value.replace(/[^0-9]/g,"").slice(0,8);shown=20;renderGrid()};
 function list(){const q=$("q").value.trim().toLowerCase();
- let l=P.filter(p=>(!fW||wl.includes(p.id))&&(fM=="all"||p._m.includes(fM))&&(fB<0||(p.price>=BUD[fB][0]&&p.price<BUD[fB][1]))&&(!q||(nm(p)+" "+p.title+" "+(p.tag||"")+" "+(p.hl||[]).join(" ")).toLowerCase().includes(q)));
+ let l=P.filter(p=>(!maxTotal.value||p.price+(p.price>=CFG.freeOver?0:Number(CFG.delivery))<=Number(maxTotal.value))&&(freeOnly.getAttribute("aria-pressed")!=="true" || p.price>=CFG.freeOver)&&(!fW||wl.includes(p.id))&&(fM=="all"||p._m.includes(fM))&&(fB<0||(p.price>=BUD[fB][0]&&p.price<BUD[fB][1]))&&(!q||(nm(p)+" "+p.title+" "+(p.tag||"")+" "+(p.hl||[]).join(" ")).toLowerCase().includes(q)));
  const s=$("sort").value;l.sort((a,b)=>s=="lo"?a.price-b.price:s=="hi"?b.price-a.price:s=="new"?b._i-a._i:(b.featured-a.featured)||a._i-b._i);return l}
 function renderGrid(){const l=list();
+ $("resultCount").textContent=l.length ? `Showing ${Math.min(shown,l.length)} of ${l.length} ${l.length===1?"product":"products"}` : "0 products";
+ $("resetFilters").hidden=!(maxTotal.value||freeOnly.getAttribute("aria-pressed")==="true"||fW||fM!=="all"||fB>=0||$("q").value||$("sort").selectedIndex>0);
  $("grid").innerHTML=l.length?l.slice(0,shown).map(card).join(""):`<p class="empty">${P.length?"Nothing matches that. Try another word, or clear the filters.":"New stock is being added. Check back soon, or ask us on WhatsApp."}</p>`;
  $("moreB").hidden=l.length<=shown;$("moreB").textContent=`Show more (${l.length-shown} more)`}
 function setM(id,scroll){fW=false;fM=id;scroll=scroll||(document.activeElement&&document.activeElement.classList.contains("story"));shown=20;document.querySelectorAll("[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==id));
@@ -477,6 +491,13 @@ $("q").addEventListener("input",()=>{const q=$("q").value.trim().toLowerCase();i
  const l=P.filter(p=>(nm(p)+" "+p.title+" "+(p.tag||"")).toLowerCase().includes(q)).slice(0,6);
  $("sres").innerHTML=l.length?l.map(p=>`<a href="#p-${encodeURIComponent(p.id)}"><img src="${esc(img0(p))}" alt=""><div><b>${esc(nm(p))}</b><span>${rs(p.price)}</span></div></a>`).join("")+`<a href="#shop" data-jump="shop" style="justify-content:center;font-weight:700">See all results</a>`:`<p>No match. Try "light", "fan" or "massager".</p>`;$("sres").hidden=false});
 document.addEventListener("click",e=>{if(!e.target.closest(".srch"))$("sres").hidden=true});
+$("resetFilters").onclick=()=>{
+ maxTotal.value="";freeOnly.setAttribute("aria-pressed","false");
+ fB=-1;$("q").value="";$("sort").selectedIndex=0;$("sres").hidden=true;
+ document.querySelectorAll("[data-b]").forEach(b=>b.setAttribute("aria-pressed","false"));
+ setM("all",false);
+ $("shopT").tabIndex=-1;$("shopT").focus({preventScroll:true});
+};
 $("sort").onchange=renderGrid;$("moreB").onclick=()=>{shown+=20;renderGrid()};
 
 function go(h){if(h)location.hash=h;else{try{history.pushState(null,"",location.pathname+location.search)}catch(_){}route()}}
