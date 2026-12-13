@@ -18,12 +18,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
+      - run: pip install pillow
       - run: rm -rf p && python3 scripts/build_pages.py
       - name: Commit generated pages
         run: |
           git config user.name "hal-build-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A p sitemap.xml robots.txt catalog.csv
+          git add -A p img/t sitemap.xml robots.txt catalog.csv
           git diff --cached --quiet || git commit -m "Rebuild product pages, sitemap and catalogue"
           git pull --rebase
           git push

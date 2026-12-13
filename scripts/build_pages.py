@@ -68,6 +68,17 @@ table{{width:100%;border-collapse:collapse;font-size:15px}}td{{padding:7px 0;bor
 </body></html>"""
 
 os.makedirs("p", exist_ok=True)
+try:
+    from PIL import Image
+    os.makedirs("img/t", exist_ok=True)
+    for f in os.listdir("img/p"):
+        t = "img/t/" + f
+        if not os.path.exists(t):
+            im = Image.open("img/p/" + f); im.thumbnail((480, 480)); im.save(t, "WEBP", quality=72, method=4)
+    for f in os.listdir("img/t"):
+        if not os.path.exists("img/p/" + f): os.remove("img/t/" + f)
+except ImportError:
+    pass
 urls = [SITE]
 for p in P:
     name = p.get("name") or p["title"]
