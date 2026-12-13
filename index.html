@@ -11,6 +11,7 @@
 <meta property="og:image" content="https://mkdevelopss.github.io/hal-pk/img/p/smart-fascia-massage-gun-jy-760-deep-tissue-muscle-mas-790382-1.webp">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f0531c">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f0531c'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='900' font-size='34' text-anchor='middle' fill='white'%3Eh%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -152,6 +153,18 @@ nav.mn{display:flex;gap:4px;margin-left:12px}nav.mn a{padding:8px 12px;border-ra
 select.s{min-height:42px;border-radius:999px;border:1.5px solid var(--line);background:var(--sf);padding:0 14px;font-size:15px;font-weight:600}
 .empty{padding:40px;text-align:center;color:var(--mut);grid-column:1/-1}
 </style>
+<style>
+.deal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:linear-gradient(120deg,#f0531c,#ff8a3d);color:#fff;border-radius:24px;overflow:hidden;text-decoration:none}
+.deal img{width:100%;height:100%;object-fit:cover;aspect-ratio:1;max-height:340px}
+.deal>div{padding:clamp(18px,4vw,40px);display:flex;flex-direction:column;gap:10px;justify-content:center}
+.deal h3{font-size:clamp(24px,3.4vw,38px);margin:0}.deal .pr{font:900 30px Archivo,sans-serif}.deal s{font:600 17px Inter;opacity:.75;margin-left:8px}
+.cd{display:flex;gap:8px}.cd span{background:#0003;border-radius:10px;padding:6px 10px;font:800 18px Archivo,sans-serif;min-width:52px;text-align:center}.cd small{display:block;font:600 10px Inter;opacity:.85}
+.revs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.rev{border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--sf)}
+.rev .st{color:#f5a400;letter-spacing:2px}.rev p{margin:0}.rev small{color:var(--mut)}.rev img{width:100%;border-radius:12px;aspect-ratio:1.3;object-fit:cover}
+@media(max-width:640px){.deal{grid-template-columns:1fr}.deal img{max-height:240px;aspect-ratio:1.6}}
+</style>
+<section class="sec" id="dealS" hidden style="padding-top:8px"><div class="w"><a class="deal" id="deal"></a></div></section>
 <section class="sec" style="padding-top:0"><div class="w">
 <div class="sechd"><div><span class="eyebrow">Best sellers</span><h2>People are buying these</h2></div><div class="arrows"><button class="ib" data-scr="best" data-d="-1" aria-label="Scroll left">‹</button><button class="ib" data-scr="best" data-d="1" aria-label="Scroll right">›</button></div></div>
 <div class="hscroll" id="best"></div>
@@ -178,6 +191,7 @@ select.s{min-height:42px;border-radius:999px;border:1.5px solid var(--line);back
 <div style="display:flex;justify-content:center;margin-top:22px"><button class="btn o" id="moreB" hidden>Show more</button></div>
 </div></section>
 
+<section class="sec" id="revS" hidden style="padding-top:0"><div class="w"><div class="sechd"><div><span class="eyebrow">Real buyers</span><h2>What customers say</h2></div></div><div class="revs" id="revG"></div></div></section>
 <section class="sec" id="rvS" hidden style="padding-top:0"><div class="w"><div class="sechd"><div><span class="eyebrow">Continue shopping</span><h2>You looked at</h2></div></div><div class="hscroll" id="rvR"></div></div></section>
 <style>
 .how{background:var(--sf)}
@@ -245,7 +259,7 @@ details.ac>div{padding:0 0 16px;line-height:1.65}
 .lb button{position:absolute;top:14px;right:14px;background:#fff;color:#000}
 .fbt{background:var(--sf);border-radius:18px;padding:16px;display:grid;gap:12px}
 .fbt .it{display:flex;gap:10px;align-items:center}.fbt img{width:58px;height:58px;border-radius:12px;object-fit:cover}.fbt .it div{flex:1;font-size:14px;line-height:1.3}.fbt .it b{display:block}
-.fbt .plus{font:900 20px Archivo;color:var(--mut);text-align:center;margin:-6px 0}
+.fbt .plus{font:900 20px Archivo,sans-serif;color:var(--mut);text-align:center;margin:-6px 0}
 .coup{display:flex;gap:8px;margin:10px 0 4px}.coup input{flex:1;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px;text-transform:uppercase}.coup button{min-height:44px;padding:0 16px;font-size:14px}
 .cmsg{font-size:13px;font-weight:600;margin:0 0 6px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--sf);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:10px;align-items:center;box-shadow:0 -8px 24px #0000001a}
@@ -390,7 +404,7 @@ const $=s=>document.getElementById(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"Rs "+Math.round(n).toLocaleString("en-PK");
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("hal_"+k))??d}catch(_){return d}},set(k,v){try{localStorage.setItem("hal_"+k,JSON.stringify(v))}catch(_){}}};
-let CFG={},P=[],cart=store.get("cart2",{}),orders=store.get("orders",[]),form=store.get("form",{}),wl=store.get("wl",[]),rv=store.get("rv",[]),coupon=store.get("coupon","");
+let DEAL=null,REV=[],CFG={},P=[],cart=store.get("cart2",{}),orders=store.get("orders",[]),form=store.get("form",{}),wl=store.get("wl",[]),rv=store.get("rv",[]),coupon=store.get("coupon","");
 let fW=false,fM="all",fB=-1,shown=20,step="cart",gift=false,cur=null,curV=0,curQ=1,slideI=0,slideT;
 const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1900)};
 const ev=(n,d)=>{try{window.fbq&&fbq("track",n,d)}catch(_){}};
@@ -415,9 +429,13 @@ async function load(){
  $("grid").innerHTML=Array(8).fill('<div class="sk" style="aspect-ratio:.72"></div>').join("");$("slides").innerHTML='<div class="sk" style="height:min(560px,70vh);border-radius:30px"></div>';
  try{CFG=await (await fetch("config.json",{cache:"no-store"})).json()}catch(_){CFG={}}
  try{P=await (await fetch("products.json",{cache:"no-store"})).json()}catch(_){P=[]}
+ try{REV=await (await fetch("reviews.json",{cache:"no-store"})).json()}catch(_){REV=[]}
+ try{"serviceWorker" in navigator&&navigator.serviceWorker.register("sw.js")}catch(_){}
  CFG={store:"Hal.pk",whatsapp:"923001234567",freeOver:2400,delivery:199,advance:{enabled:false},...CFG};
  if(CFG.advance){CFG.advance.methods=(CFG.advance.methods||[]).filter(m=>m.number&&!/X{3}|IBAN or/i.test(m.number));CFG.advance.enabled=CFG.advance.enabled&&CFG.advance.methods.length>0}
  P=P.filter(p=>p&&p.id&&p.title&&!p.hidden&&p.images&&p.images.length);P.forEach((p,i)=>{p._i=i;p._m=maslaOf(p)});
+ const dl=CFG.deal||{},today=new Date().toLocaleDateString("en-CA");DEAL=null;
+ if(dl.id&&dl.price&&String(dl.until||"")>=today){const p=byId(dl.id);if(p&&+dl.price<p.price){p._was=p.price;p.price=+dl.price;DEAL={p,until:dl.until}}}
  if(CFG.pixel)try{!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',CFG.pixel);fbq('track','PageView')}catch(_){}
  if(CFG.goatcounter)try{const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter=`https://${CFG.goatcounter}.goatcounter.com/count`;g.dataset.goatcounterSettings='{"no_onload":true}';g.onload=()=>gc(location.hash.startsWith('#p-')?'/p/'+location.hash.slice(3):'/');document.head.appendChild(g)}catch(_){}
  init();
@@ -455,13 +473,19 @@ function init(){
  ["What if something arrives broken?","Send us a photo or video on WhatsApp within 7 days and we'll replace it."],
  ["Can I send a gift to someone?","Yes. Turn on 'Send as a gift' at checkout and add their name and number."],
  ["Do you take cards, Apple Pay or Google Pay?","Not yet. For now it's cash on delivery"+(adv?" or a mobile-wallet transfer.":".")]].map(f=>`<details class="fq"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
-  renderRV();renderGrid();sync();route();
+  renderDeal();renderRevs();renderRV();renderGrid();sync();route();
 }
+const stars=n=>"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);
+const revHtml=r=>`<div class="rev">${r.photo?`<img src="${esc(r.photo)}" alt="Photo from ${esc(r.name)}" loading="lazy">`:""}<span class="st" aria-label="${r.stars} out of 5">${stars(+r.stars||5)}</span><p>${esc(r.text)}</p><small><b>${esc(r.name)}</b>${r.city?", "+esc(r.city):""}${byId(r.pid)?` · bought <a href="#p-${encodeURIComponent(r.pid)}">${esc(nm(byId(r.pid)))}</a>`:""}</small></div>`;
+function renderRevs(){$("revS").hidden=!REV.length;$("revG").innerHTML=REV.slice(0,6).map(revHtml).join("")}
+let dealT;function renderDeal(){if(!DEAL){$("dealS").hidden=true;return}const p=DEAL.p,off=Math.round((1-p.price/p._was)*100);$("dealS").hidden=false;$("deal").href="#p-"+encodeURIComponent(p.id);
+ $("deal").innerHTML=`<img src="${esc(img0(p))}" alt="${esc(nm(p))}"><div><span style="font-weight:800">🔥 Deal of the week · ${off}% off</span><h3>${esc(nm(p))}</h3><div class="pr">${rs(p.price)}<s>${rs(p._was)}</s></div><div class="cd" id="cd"></div><span class="btn w2" style="align-self:flex-start">Grab the deal</span></div>`;
+ const end=new Date(DEAL.until+"T23:59:59");const tick=()=>{let t=Math.max(0,end-new Date())/1000;const u=[[86400,"days"],[3600,"hrs"],[60,"min"],[1,"sec"]].map(([k,l])=>{const v=Math.floor(t/k);t-=v*k;return `<span>${v}<small>${l}</small></span>`});if($("cd"))$("cd").innerHTML=u.join("")};tick();clearInterval(dealT);dealT=setInterval(tick,1000)}
 function renderRV(){const l=rv.map(byId).filter(Boolean);$("rvS").hidden=!l.length;$("rvR").innerHTML=l.map(card).join("")}
 function card(p){const i2=p.images[1];const free=p.price>=CFG.freeOver;
- return `<article class="card"><button class="hrt" data-wl="${esc(p.id)}" aria-pressed="${wl.includes(p.id)}" aria-label="Save ${esc(nm(p))}">${heart}</button>${p.featured?`<span class="badge">Top pick</span>`:""}<a href="#p-${encodeURIComponent(p.id)}">
+ return `<article class="card"><button class="hrt" data-wl="${esc(p.id)}" aria-pressed="${wl.includes(p.id)}" aria-label="Save ${esc(nm(p))}">${heart}</button>${p._was?`<span class="badge">Deal −${Math.round((1-p.price/p._was)*100)}%</span>`:p.featured?`<span class="badge">Top pick</span>`:""}<a href="#p-${encodeURIComponent(p.id)}">
  <div class="im"><img src="${esc(img0(p))}" alt="${esc(nm(p))}" loading="lazy">${i2?`<img src="${esc(i2)}" alt="" loading="lazy">`:""}${isVid(p.video)||ytId(p.video)?'<span class="vid">▶ Video</span>':""}</div>
- <div class="bd"><h3>${esc(nm(p))}</h3>${p.tag?`<span class="tg">${esc(p.tag)}</span>`:""}<div class="tags"><span>COD</span>${free?"<span>Free delivery</span>":""}</div><div class="pr"><b>${rs(p.price)}</b></div></div></a>
+ <div class="bd"><h3>${esc(nm(p))}</h3>${p.tag?`<span class="tg">${esc(p.tag)}</span>`:""}<div class="tags"><span>COD</span>${free?"<span>Free delivery</span>":""}</div><div class="pr"><b>${rs(p.price)}</b>${p._was?`<s style="color:var(--mut);font-size:13px;margin-right:auto">${rs(p._was)}</s>`:""}</div></div></a>
  <button class="qa" data-add="${esc(p.id)}" aria-label="Add ${esc(nm(p))} to cart">${addIco}</button></article>`}
 function list(){const q=$("q").value.trim().toLowerCase();
  let l=P.filter(p=>(!fW||wl.includes(p.id))&&(fM=="all"||p._m.includes(fM))&&(fB<0||(p.price>=BUD[fB][0]&&p.price<BUD[fB][1]))&&(!q||(nm(p)+" "+p.title+" "+(p.tag||"")+" "+(p.hl||[]).join(" ")).toLowerCase().includes(q)));
@@ -502,7 +526,7 @@ function showP(p){cur=p;curV=0;curQ=1;$("sres").hidden=true;rv=[p.id,...rv.filte
  ${media.length>1?`<div class="thumbs" id="gT">${media.map((m,i)=>`<button data-g="${i}" aria-label="Show ${m.t=="v"?"video":"photo "+(i+1)}" aria-current="${!i}">${m.t=="i"?`<img src="${esc(m.u)}" alt="" loading="lazy">`:"▶ Video"}</button>`).join("")}</div>`:""}</div>
  <div class="pin"><div class="share">${mN.map(m=>`<a class="chip" href="#shop" data-m2="${m.id}">${m.n}</a>`).join("")}</div>
  <h1>${esc(nm(p))}</h1>${p.tag?`<p class="tagl">${esc(p.tag)}</p>`:""}
- <div class="price"><b id="pP">${rs(vPrice(p))}</b><span>Cash on Delivery</span>${free?"<span>Free delivery</span>":""}</div>
+ <div class="price"><b id="pP">${rs(vPrice(p))}</b>${p._was?`<s style="color:var(--mut);font:600 18px Inter">${rs(p._was)}</s><span style="background:var(--fl2);color:var(--fl)">Deal of the week</span>`:""}<span>Cash on Delivery</span>${free?"<span>Free delivery</span>":""}</div>
  ${p.hl&&p.hl.length?`<ul class="hl">${p.hl.map(h=>`<li>${esc(h)}</li>`).join("")}</ul>`:""}
  ${p.variants&&p.variants.length>1?`<div><div style="font-weight:700;margin-bottom:6px">${esc(p.optName||"Option")}</div><div class="vars" id="pV">${p.variants.map((v,i)=>`<button data-v="${i}" aria-pressed="${!i}">${esc(v.name)}</button>`).join("")}</div></div>`:""}
  <div class="qrow"><div class="qty"><button data-pq="-1" aria-label="Less">−</button><span id="pQ">1</span><button data-pq="1" aria-label="More">+</button></div><button class="btn f" id="pAdd">Add to cart</button></div>
@@ -512,6 +536,7 @@ function showP(p){cur=p;curV=0;curQ=1;$("sres").hidden=true;rv=[p.id,...rv.filte
  <div class="eta">Delivery to <select id="pCity" aria-label="Your city">${CITIES.map(c=>`<option ${c==(form.c||"Lahore")?"selected":""}>${c}</option>`).join("")}</select><b id="pEta">${eta(form.c||"Lahore")}</b></div>
  <details class="ac" open><summary>Description</summary><div>${D.text.length?D.text.map(t=>`<p style="margin:0 0 8px">${esc(t)}</p>`).join(""):`<p style="margin:0 0 8px">${esc(p.tag||nm(p))}</p>`}${specs.length?`<table class="specs">${specs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`:""}</div></details>
  ${box?`<details class="ac"><summary>In the box</summary><div>${esc(box)}</div></details>`:""}
+ ${REV.some(r=>r.pid==p.id)?`<details class="ac" open><summary>Reviews (${REV.filter(r=>r.pid==p.id).length})</summary><div class="revs">${REV.filter(r=>r.pid==p.id).map(revHtml).join("")}</div></details>`:""}
  <details class="ac"><summary>Delivery & returns</summary><div>Delivery anywhere in Pakistan in 2–5 working days. ${free?"Free delivery on this item.":`Free over ${rs(CFG.freeOver)}, otherwise ${rs(CFG.delivery)}.`} If it arrives faulty or damaged, message us within 7 days with a photo or video and we'll replace it.</div></details>
  <details class="ac"><summary>Payment</summary><div>Cash on delivery: pay the rider when your parcel arrives.${adv?` Or pay in advance by ${CFG.advance.methods.map(m=>esc(m.name)).join(", ")} and get ${CFG.advance.discountPct}% off.`:""}</div></details>
  <div class="share"><a class="chip" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, I have a question about: "+nm(p)+"\n"+location.href)}">Ask on WhatsApp</a><button class="chip" id="pShare">Share with a friend</button><button class="chip" id="pWl" aria-pressed="${wl.includes(p.id)}">${heart} ${wl.includes(p.id)?"Saved":"Save"}</button></div>
@@ -523,7 +548,7 @@ function showP(p){cur=p;curV=0;curQ=1;$("sres").hidden=true;rv=[p.id,...rv.filte
  $("pCity").onchange=e=>{$("pEta").textContent=eta(e.target.value)};
  $("pAdd").onclick=$("psB").onclick=()=>add(p.id,curV,curQ);
  $("pBuy").onclick=()=>{add(p.id,curV,curQ,true);step="form";openCart(true)};
- $("pShare").onclick=async()=>{const u=location.href;try{if(navigator.share){await navigator.share({title:nm(p),text:p.tag||"",url:u});return}}catch(_){return}location.href="https://wa.me/?text="+encodeURIComponent(nm(p)+" – "+rs(p.price)+", cash on delivery\n"+u)};
+ $("pShare").onclick=async()=>{const u=(CFG.siteUrl||location.href.split("#")[0])+"p/"+encodeURIComponent(p.id)+"/";try{if(navigator.share){await navigator.share({title:nm(p),text:p.tag||"",url:u});return}}catch(_){return}location.href="https://wa.me/?text="+encodeURIComponent(nm(p)+" – "+rs(p.price)+", cash on delivery\n"+u)};
  ev("ViewContent",{value:p.price,currency:"PKR"});gc("/p/"+p.id);
  $("gR").addEventListener("click",e=>{const im=e.target.closest("img");if(!im)return;const imgs=p.images;$("lbR").innerHTML=imgs.map(u=>`<img src="${esc(u)}" alt="">`).join("");$("lb").hidden=false;const i=[...$("gR").children].indexOf(im);requestAnimationFrame(()=>$("lbR").scrollTo({left:$("lbR").clientWidth*i}))});
  $("pWl").onclick=()=>{toggleWl(p.id);$("pWl").setAttribute("aria-pressed",wl.includes(p.id));$("pWl").lastChild.textContent=wl.includes(p.id)?" Saved":" Save"};
@@ -574,6 +599,10 @@ function renderCart(){if(step=="done")return;const ls=lines(),s=sub(),del=delOf(
   document.querySelectorAll("input[name=pay]").forEach(r=>r.onchange=()=>{saveForm();form.pay=r.value;renderCart()});
  }
 }
+let leadSent=store.get("leadSent","");
+function sendLead(){if(!CFG.sheetUrl||!$("fP"))return;const ph=$("fP").value.replace(/[\s-]/g,"");if(!/^(\+?92|0)?3\d{9}$/.test(ph)||leadSent==ph)return;leadSent=ph;store.set("leadSent",ph);
+ try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({type:"lead",phone:ph,name:$("fN").value.trim(),city:$("fC").value,items:lines().map(l=>`${l.q}x ${l.n}`).join("; "),total:sub()})})}catch(_){}}
+document.addEventListener("change",e=>{if(e.target.id=="fP"||e.target.id=="fN")sendLead()});
 function saveForm(){const v=id=>$(id)?$(id).value.trim():"";if($("fN"))form={...form,n:v("fN"),p:v("fP").replace(/[\s-]/g,""),c:v("fC"),a:v("fA")};store.set("form",form)}
 function place(){saveForm();const v=id=>$(id)?$(id).value.trim():"",gp=v("gP").replace(/[\s-]/g,""),okP=x=>/^(\+?92|0)?3\d{9}$/.test(x);
  let m="";if((form.n||"").length<2)m="Please enter your name.";else if(!okP(form.p||""))m="Please enter a valid mobile number, e.g. 0300 1234567.";else if((form.a||"").length<10)m="Please enter your full address so the rider can find you.";else if(gift&&(v("gN").length<2||!okP(gp)))m="Please add the gift receiver's name and mobile.";
@@ -583,20 +612,22 @@ function place(){saveForm();const v=id=>$(id)?$(id).value.trim():"",gp=v("gP").r
  const t=[`*New order ${id}*`,"",...ls.map(l=>`• ${l.q}× ${l.n}${l.vn?" ("+l.vn+")":""}${l.sku?" [SKU "+l.sku+"]":""}: ${rs(l.unit*l.q)}`),"",`Subtotal: ${rs(s)}`,bo?`Bundle saving: -${rs(bo)}`:null,co?`Code ${codeOf(coupon).code}: -${rs(co)}`:null,disc?`Advance discount: -${rs(disc)}`:null,`Delivery: ${del?rs(del):"FREE"}`,`*Total: ${rs(total)}*`,`Payment: ${adv?meth.name+" (advance, I'll send the screenshot)":"Cash on Delivery"}`,"",`Name: ${form.n}`,`Mobile: ${form.p}`,`City: ${form.c}`,`Address: ${form.a}`];
  if(gift)t.push("",`GIFT for: ${v("gN")} (${gp})`,v("gM")?`Message: ${v("gM")}`:null);if(v("fNt"))t.push(`Note: ${v("fNt")}`);
  const url=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t.filter(x=>x!=null).join("\n"))}`;
- if(CFG.sheetUrl)try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({id,date:new Date().toISOString(),name:form.n,phone:form.p,city:form.c,address:form.a,items:ls.map(l=>`${l.q}x ${l.n}${l.vn?" ("+l.vn+")":""}${l.sku?" ["+l.sku+"]":""}`).join("; "),total,payment:adv?meth.name:"COD",gift:gift?`${v("gN")} ${gp} ${v("gM")}`:"",note:v("fNt")})})}catch(_){}
- orders.unshift({id,d:new Date().toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"}),total,items:ls.map(l=>`${l.q}× ${l.n}`)});store.set("orders",orders.slice(0,20));
+ if(CFG.sheetUrl)try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({id,date:new Date().toISOString(),name:form.n,phone:form.p,city:form.c,address:form.a,items:ls.map(l=>`${l.q}x ${l.n}${l.vn?" ("+l.vn+")":""}${l.sku?" ["+l.sku+"]":""}`).join("; "),ids:ls.map(l=>`${l.p.id}:${l.q}`).join(","),cost:ls.reduce((c,l)=>c+(l.p.cost||0)*l.q,0),total,payment:adv?meth.name:"COD",gift:gift?`${v("gN")} ${gp} ${v("gM")}`:"",note:v("fNt")})})}catch(_){}
+ leadSent="";store.set("leadSent","");orders.unshift({id,ph:form.p,d:new Date().toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"}),total,items:ls.map(l=>`${l.q}× ${l.n}`)});store.set("orders",orders.slice(0,20));
  ev("Purchase",{value:total,currency:"PKR"});gc("/order");bundles=[];store.set("bundles",[]);coupon="";store.set("coupon","");cart={};store.set("cart2",cart);gift=false;sync();step="done";$("cartT").textContent="Order placed";
  $("cartBd").innerHTML=`<div class="ok"><h3 style="margin:0">Almost done! ✅</h3><p style="margin:0">Your order <b>${id}</b> is ready. Tap below to send it to us on WhatsApp, and we'll confirm it and dispatch.</p>${adv?`<p style="margin:0">Pay <b>${rs(total)}</b> to ${esc(meth.name)}: <b>${esc(meth.number)}</b> (${esc(meth.title)}), then send the screenshot in the same chat.</p>`:""}<a class="btn g" href="${url}" target="_blank" rel="noopener">Send order on WhatsApp</a><p style="font-size:13px;margin:0;color:var(--mut)">If WhatsApp doesn't open, message +${CFG.whatsapp} with your order number.</p></div>`;
  $("cartF").innerHTML=`<button class="btn o" style="width:100%" data-close>Continue shopping</button>`;
  try{window.open(url,"_blank")}catch(_){}
 }
-function renderOrders(){$("ordsB").innerHTML=orders.length?orders.map(o=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.id)}</b><small>${esc(o.d)} · ${esc(o.items.join(", "))}</small><br><a class="chip" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, what's the status of my order "+o.id+"?")}">Ask status on WhatsApp</a></div><b>${rs(o.total)}</b></div>`).join(""):`<p style="color:var(--mut)">You haven't placed an order on this phone yet. For any order, message us on WhatsApp with your name and number.</p>`}
+function renderOrders(){$("ordsB").innerHTML=orders.length?orders.map(o=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.id)}</b><small>${esc(o.d)} · ${esc(o.items.join(", "))}</small><br>${CFG.sheetUrl&&o.ph?`<button class="chip" style="margin-top:8px" data-trk="${esc(o.id)}" data-ph="${esc(String(o.ph).slice(-4))}">Check status</button> `:""}<a class="chip" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, what's the status of my order "+o.id+"?")}">Ask on WhatsApp</a><div class="trk" id="trk-${esc(o.id)}" style="font-size:14px;margin-top:6px"></div></div><b>${rs(o.total)}</b></div>`).join(""):`<p style="color:var(--mut)">You haven't placed an order on this phone yet. For any order, message us on WhatsApp with your name and number.</p>`}
 function openD(id){document.querySelectorAll(".dr.on").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");$("ov").classList.add("on")}
 function closeAll(){document.querySelectorAll(".dr.on").forEach(d=>d.classList.remove("on"));$("ov").classList.remove("on");if(step=="done")step="cart"}
 function openCart(keep){if(!keep)step="cart";renderCart();openD("cart")}
 $("cartB").onclick=()=>openCart();$("ov").onclick=closeAll;
 [$("ordB"),$("trackL"),$("trackL2")].forEach(b=>b.onclick=e=>{e.preventDefault();renderOrders();openD("ords")});
 document.addEventListener("keydown",e=>{if(e.key=="Escape")closeAll();if(!$("pv").hidden&&$("gR")&&(e.key=="ArrowLeft"||e.key=="ArrowRight")&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){const b=document.querySelector(`[data-gs="${e.key=="ArrowLeft"?-1:1}"]`);b&&b.click()}});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-trk]");if(!b)return;const out=document.getElementById("trk-"+b.dataset.trk);out.textContent="Checking…";
+ try{const d=await (await fetch(`${CFG.sheetUrl}?track=${encodeURIComponent(b.dataset.trk)}&ph=${b.dataset.ph}`)).json();out.innerHTML=d.status?`Status: <b>${esc(d.status)}</b>${d.tracking?` · Tracking: <b>${esc(d.tracking)}</b>`:""}`:"We haven't confirmed this order yet. Please send it on WhatsApp."}catch(_){out.textContent="Couldn't check right now. Ask us on WhatsApp."}});
 $("bnC").onclick=()=>openCart();$("bnW").onclick=()=>$("wlB").click();$("bnS").onclick=()=>{scrollTo({top:0,behavior:"smooth"});setTimeout(()=>$("q").focus(),300)};
 $("lbX").onclick=()=>{$("lb").hidden=true};
 $("wlB").onclick=()=>{fW=true;fM="all";fB=-1;document.querySelectorAll("[data-m],[data-b]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m=="all"));$("shopT").textContent=wl.length?"Saved products":"Saved products (tap ♥ to save)";if(!$("pv").hidden)go("");renderGrid();setTimeout(()=>$("shop").scrollIntoView({behavior:"smooth"}),0)};
