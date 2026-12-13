@@ -72,7 +72,7 @@ urls = [SITE]
 for p in P:
     name = p.get("name") or p["title"]
     price = deal_price(p)
-    url = f"{SITE}p/{p['id']}/"
+    url = f"{SITE}p/{p['slug']}/"
     urls.append(url)
     lines = text_lines(p.get("desc"))
     specs = [l.split(":", 1) for l in lines if re.match(r"^[A-Za-z][\w /()&-]{1,28}:\s*.{1,90}$", l)]
@@ -81,7 +81,7 @@ for p in P:
     rel = [x for x in P if x["id"] != p["id"] and set(x.get("masla") or []) & set(p.get("masla") or [])][:8]
     desc_meta = f"{name}: {p.get('tag') or ''} Rs {price:,}. Cash on delivery all over Pakistan, 7-day replacement."
     ld = {"@context": "https://schema.org", "@type": "Product", "name": name, "image": imgs_abs, "description": p.get("tag") or name,
-          "sku": p.get("sku") or p["id"], "brand": {"@type": "Brand", "name": STORE},
+          "sku": p.get("code") or p["id"], "brand": {"@type": "Brand", "name": STORE},
           "offers": {"@type": "Offer", "url": url, "priceCurrency": "PKR", "price": price, "availability": "https://schema.org/InStock",
                      "itemCondition": "https://schema.org/NewCondition"}}
     page = TPL.format(
@@ -89,13 +89,13 @@ for p in P:
         img=E(imgs_abs[0]), price=price, ld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"),
         imgs="".join(f'<img src="../../{E(u)}" alt="{E(name)} photo {i+1}"{" loading=lazy" if i else ""}>' for i, u in enumerate(p["images"])),
         n_img=len(p["images"]), was=f"<s>Rs {int(p['price']):,}</s>" if price < int(p["price"]) else "",
-        hl="".join(f"<li>{E(h)}</li>" for h in (p.get("hl") or [])), qid=E(p["id"]), wa=E(WA),
+        hl="".join(f"<li>{E(h)}</li>" for h in (p.get("hl") or [])), qid=E(p["slug"]), wa=E(WA),
         wa_txt=E(__import__("urllib.parse").parse.quote(f"Assalam o Alaikum, I want to order: {name}\n{url}")),
         body="".join(f"<p>{E(t)}</p>" for t in text) or f"<p>{E(p.get('tag') or name)}</p>",
         specs=("<table>" + "".join(f"<tr><td>{E(k.strip())}</td><td>{E(v.strip())}</td></tr>" for k, v in specs) + "</table>") if specs else "",
-        rel="".join(f'<a href="../{E(x["id"])}/"><img src="../../{E(x["images"][0])}" alt="" loading="lazy"><div>{E(x.get("name") or x["title"])}<b>Rs {deal_price(x):,}</b></div></a>' for x in rel))
-    os.makedirs(f"p/{p['id']}", exist_ok=True)
-    open(f"p/{p['id']}/index.html", "w").write(page)
+        rel="".join(f'<a href="../{E(x["slug"])}/"><img src="../../{E(x["images"][0])}" alt="" loading="lazy"><div>{E(x.get("name") or x["title"])}<b>Rs {deal_price(x):,}</b></div></a>' for x in rel))
+    os.makedirs(f"p/{p['slug']}", exist_ok=True)
+    open(f"p/{p['slug']}/index.html", "w").write(page)
 
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
                                "".join(f"<url><loc>{E(u)}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
@@ -108,6 +108,6 @@ with open("catalog.csv", "w", newline="") as f:
         name = p.get("name") or p["title"]
         d = " ".join([p.get("tag") or ""] + (p.get("hl") or [])) or name
         sp = deal_price(p)
-        w.writerow([p["id"][:100], name[:150], d[:5000], "in stock", "new", f"{int(p['price'])} PKR", f"{sp} PKR" if sp < int(p["price"]) else "",
-                    f"{SITE}p/{p['id']}/", SITE + p["images"][0], ",".join(SITE + u for u in p["images"][1:10]), STORE, ""])
+        w.writerow([p.get("code") or p["id"][:100], name[:150], d[:5000], "in stock", "new", f"{int(p['price'])} PKR", f"{sp} PKR" if sp < int(p["price"]) else "",
+                    f"{SITE}p/{p['slug']}/", SITE + p["images"][0], ",".join(SITE + u for u in p["images"][1:10]), STORE, ""])
 print(f"Built {len(P)} product pages, sitemap.xml, robots.txt, catalog.csv")

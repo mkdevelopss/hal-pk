@@ -408,7 +408,8 @@ let DEAL=null,REV=[],CFG={},P=[],cart=store.get("cart2",{}),orders=store.get("or
 let fW=false,fM="all",fB=-1,shown=20,step="cart",gift=false,cur=null,curV=0,curQ=1,slideI=0,slideT;
 const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1900)};
 const ev=(n,d)=>{try{window.fbq&&fbq("track",n,d)}catch(_){}};
-const byId=id=>P.find(p=>p.id==id);
+const byId=id=>P.find(p=>p.id==id||p.code==id);
+const bySlug=k=>P.find(p=>p.slug==k||p.id==k);
 const nm=p=>p.name||p.title;
 const img0=p=>(p.images&&p.images[0])||"";
 const maslaOf=p=>p.masla&&p.masla.length?p.masla:MASLA.filter(m=>m.k.test(p.title+" "+(p.type||""))).map(m=>m.id);
@@ -449,7 +450,7 @@ function init(){
  $("polD").textContent=`Delivery: free over ${rs(CFG.freeOver)}, otherwise ${rs(CFG.delivery)}.`;
  // slider
  const sl=featured().slice(0,4);
- $("slides").innerHTML=sl.map((p,i)=>`<div class="slide ${i?"":"on"}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${sl.length}"><div class="tx"><span class="eyebrow">${esc((MASLA.find(m=>m.id==p._m[0])||{n:"Top pick"}).n)} · Top pick</span><h1>${esc(nm(p))}</h1><p>${esc(p.tag||"")}</p><div class="pr">${rs(p.price)}<small>Cash on Delivery</small></div><div class="cta"><a class="btn f" href="#p-${encodeURIComponent(p.id)}">Shop now</a><button class="btn o" data-add="${esc(p.id)}">Add to cart</button></div></div><div class="ph"><img src="${esc(img0(p))}" alt="${esc(nm(p))}" ${i?'loading="lazy"':'fetchpriority="high"'}></div></div>`).join("")+`<div class="dots">${sl.map((_,i)=>`<button data-sl="${i}" aria-label="Slide ${i+1}" aria-current="${!i}"><i></i></button>`).join("")}</div>`;
+ $("slides").innerHTML=sl.map((p,i)=>`<div class="slide ${i?"":"on"}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${sl.length}"><div class="tx"><span class="eyebrow">${esc((MASLA.find(m=>m.id==p._m[0])||{n:"Top pick"}).n)} · Top pick</span><h1>${esc(nm(p))}</h1><p>${esc(p.tag||"")}</p><div class="pr">${rs(p.price)}<small>Cash on Delivery</small></div><div class="cta"><a class="btn f" href="#p-${encodeURIComponent(p.slug||p.id)}">Shop now</a><button class="btn o" data-add="${esc(p.id)}">Add to cart</button></div></div><div class="ph"><img src="${esc(img0(p))}" alt="${esc(nm(p))}" ${i?'loading="lazy"':'fetchpriority="high"'}></div></div>`).join("")+`<div class="dots">${sl.map((_,i)=>`<button data-sl="${i}" aria-label="Slide ${i+1}" aria-current="${!i}"><i></i></button>`).join("")}</div>`;
  const go2=i=>{slideI=(i+sl.length)%sl.length;document.querySelectorAll(".slide").forEach((s,j)=>s.classList.toggle("on",j==slideI));document.querySelectorAll("[data-sl]").forEach((b,j)=>{b.setAttribute("aria-current",j==slideI);const n=b.firstChild;b.replaceChild(n.cloneNode(),n)});clearTimeout(slideT);if(!matchMedia("(prefers-reduced-motion:reduce)").matches)slideT=setTimeout(()=>go2(slideI+1),6000)};
  $("slides").onclick=e=>{const b=e.target.closest("[data-sl]");if(b)go2(+b.dataset.sl)};
  let sx=0;$("slides").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});$("slides").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go2(slideI+(dx<0?1:-1))});
@@ -462,7 +463,7 @@ function init(){
  $("budget").innerHTML=BUD.map((b,i)=>`<button class="chip" data-b="${i}" aria-pressed="false">${b[2]}</button>`).join("");
  $("best").innerHTML=featured().slice(0,10).map(card).join("");
  const vids=P.filter(p=>isVid(p.video));$("reels").hidden=!vids.length;$("navReels").hidden=!vids.length;
- $("reelR").innerHTML=vids.map(p=>`<div class="reel"><video data-src="${esc(p.video)}" muted loop playsinline preload="none" poster="${esc(img0(p))}" aria-label="${esc(nm(p))} video"></video><div class="ov2"><b>${esc(nm(p))}</b><a class="btn f" href="#p-${encodeURIComponent(p.id)}">${rs(p.price)} · Shop</a></div></div>`).join("");
+ $("reelR").innerHTML=vids.map(p=>`<div class="reel"><video data-src="${esc(p.video)}" muted loop playsinline preload="none" poster="${esc(img0(p))}" aria-label="${esc(nm(p))} video"></video><div class="ov2"><b>${esc(nm(p))}</b><a class="btn f" href="#p-${encodeURIComponent(p.slug||p.id)}">${rs(p.price)} · Shop</a></div></div>`).join("");
  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
  document.querySelectorAll(".reel video").forEach(v=>io.observe(v));
  $("payL").innerHTML=`<b style="margin-right:4px">Pay with:</b>`+["Cash on Delivery",...(adv?CFG.advance.methods.map(m=>m.name):[])].map(x=>`<span>${esc(x)}</span>`).join("");
@@ -476,14 +477,14 @@ function init(){
   renderDeal();renderRevs();renderRV();renderGrid();sync();route();
 }
 const stars=n=>"★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n);
-const revHtml=r=>`<div class="rev">${r.photo?`<img src="${esc(r.photo)}" alt="Photo from ${esc(r.name)}" loading="lazy">`:""}<span class="st" aria-label="${r.stars} out of 5">${stars(+r.stars||5)}</span><p>${esc(r.text)}</p><small><b>${esc(r.name)}</b>${r.city?", "+esc(r.city):""}${byId(r.pid)?` · bought <a href="#p-${encodeURIComponent(r.pid)}">${esc(nm(byId(r.pid)))}</a>`:""}</small></div>`;
+const revHtml=r=>`<div class="rev">${r.photo?`<img src="${esc(r.photo)}" alt="Photo from ${esc(r.name)}" loading="lazy">`:""}<span class="st" aria-label="${r.stars} out of 5">${stars(+r.stars||5)}</span><p>${esc(r.text)}</p><small><b>${esc(r.name)}</b>${r.city?", "+esc(r.city):""}${byId(r.pid)?` · bought <a href="#p-${encodeURIComponent((byId(r.pid)||{}).slug||r.pid)}">${esc(nm(byId(r.pid)))}</a>`:""}</small></div>`;
 function renderRevs(){$("revS").hidden=!REV.length;$("revG").innerHTML=REV.slice(0,6).map(revHtml).join("")}
-let dealT;function renderDeal(){if(!DEAL){$("dealS").hidden=true;return}const p=DEAL.p,off=Math.round((1-p.price/p._was)*100);$("dealS").hidden=false;$("deal").href="#p-"+encodeURIComponent(p.id);
+let dealT;function renderDeal(){if(!DEAL){$("dealS").hidden=true;return}const p=DEAL.p,off=Math.round((1-p.price/p._was)*100);$("dealS").hidden=false;$("deal").href="#p-"+encodeURIComponent(p.slug||p.id);
  $("deal").innerHTML=`<img src="${esc(img0(p))}" alt="${esc(nm(p))}"><div><span style="font-weight:800">🔥 Deal of the week · ${off}% off</span><h3>${esc(nm(p))}</h3><div class="pr">${rs(p.price)}<s>${rs(p._was)}</s></div><div class="cd" id="cd"></div><span class="btn w2" style="align-self:flex-start">Grab the deal</span></div>`;
  const end=new Date(DEAL.until+"T23:59:59");const tick=()=>{let t=Math.max(0,end-new Date())/1000;const u=[[86400,"days"],[3600,"hrs"],[60,"min"],[1,"sec"]].map(([k,l])=>{const v=Math.floor(t/k);t-=v*k;return `<span>${v}<small>${l}</small></span>`});if($("cd"))$("cd").innerHTML=u.join("")};tick();clearInterval(dealT);dealT=setInterval(tick,1000)}
 function renderRV(){const l=rv.map(byId).filter(Boolean);$("rvS").hidden=!l.length;$("rvR").innerHTML=l.map(card).join("")}
 function card(p){const i2=p.images[1];const free=p.price>=CFG.freeOver;
- return `<article class="card"><button class="hrt" data-wl="${esc(p.id)}" aria-pressed="${wl.includes(p.id)}" aria-label="Save ${esc(nm(p))}">${heart}</button>${p._was?`<span class="badge">Deal −${Math.round((1-p.price/p._was)*100)}%</span>`:p.featured?`<span class="badge">Top pick</span>`:""}<a href="#p-${encodeURIComponent(p.id)}">
+ return `<article class="card"><button class="hrt" data-wl="${esc(p.id)}" aria-pressed="${wl.includes(p.id)}" aria-label="Save ${esc(nm(p))}">${heart}</button>${p._was?`<span class="badge">Deal −${Math.round((1-p.price/p._was)*100)}%</span>`:p.featured?`<span class="badge">Top pick</span>`:""}<a href="#p-${encodeURIComponent(p.slug||p.id)}">
  <div class="im"><img src="${esc(img0(p))}" alt="${esc(nm(p))}" loading="lazy">${i2?`<img src="${esc(i2)}" alt="" loading="lazy">`:""}${isVid(p.video)||ytId(p.video)?'<span class="vid">▶ Video</span>':""}</div>
  <div class="bd"><h3>${esc(nm(p))}</h3>${p.tag?`<span class="tg">${esc(p.tag)}</span>`:""}<div class="tags"><span>COD</span>${free?"<span>Free delivery</span>":""}</div><div class="pr"><b>${rs(p.price)}</b>${p._was?`<s style="color:var(--mut);font-size:13px;margin-right:auto">${rs(p._was)}</s>`:""}</div></div></a>
  <button class="qa" data-add="${esc(p.id)}" aria-label="Add ${esc(nm(p))} to cart">${addIco}</button></article>`}
@@ -499,13 +500,13 @@ $("q").addEventListener("input",()=>{fW=false;fM="all";shown=20;document.querySe
 $("q").addEventListener("keydown",e=>{if(e.key=="Enter"){$("sres").hidden=true;$("shop").scrollIntoView({behavior:"smooth"})}if(e.key=="Escape")$("sres").hidden=true});
 $("q").addEventListener("input",()=>{const q=$("q").value.trim().toLowerCase();if(q.length<2){$("sres").hidden=true;return}
  const l=P.filter(p=>(nm(p)+" "+p.title+" "+(p.tag||"")).toLowerCase().includes(q)).slice(0,6);
- $("sres").innerHTML=l.length?l.map(p=>`<a href="#p-${encodeURIComponent(p.id)}"><img src="${esc(img0(p))}" alt=""><div><b>${esc(nm(p))}</b><span>${rs(p.price)}</span></div></a>`).join("")+`<a href="#shop" data-jump="shop" style="justify-content:center;font-weight:700">See all results</a>`:`<p>No match. Try "light", "fan" or "massager".</p>`;$("sres").hidden=false});
+ $("sres").innerHTML=l.length?l.map(p=>`<a href="#p-${encodeURIComponent(p.slug||p.id)}"><img src="${esc(img0(p))}" alt=""><div><b>${esc(nm(p))}</b><span>${rs(p.price)}</span></div></a>`).join("")+`<a href="#shop" data-jump="shop" style="justify-content:center;font-weight:700">See all results</a>`:`<p>No match. Try "light", "fan" or "massager".</p>`;$("sres").hidden=false});
 document.addEventListener("click",e=>{if(!e.target.closest(".srch"))$("sres").hidden=true});
 $("sort").onchange=renderGrid;$("moreB").onclick=()=>{shown+=20;renderGrid()};
 
 function go(h){if(h)location.hash=h;else{try{history.pushState(null,"",location.pathname+location.search)}catch(_){}route()}}
 function route(){const h=decodeURIComponent(location.hash);
- if(h.startsWith("#p-")&&byId(h.slice(3))){showP(byId(h.slice(3)));return}
+ if(h.startsWith("#p-")&&bySlug(h.slice(3))){showP(bySlug(h.slice(3)));return}
  $("pv").hidden=true;$("home").hidden=false;$("pSticky").classList.remove("on");document.body.classList.remove("pv");document.title="Hal.pk: har masle ka hal";
  document.querySelectorAll("#pv video").forEach(v=>v.pause());
  if(["#masla","#shop","#reels"].includes(h))setTimeout(()=>$(h.slice(1)).scrollIntoView(),0)}
@@ -532,7 +533,7 @@ function showP(p){cur=p;curV=0;curQ=1;$("sres").hidden=true;rv=[p.id,...rv.filte
  <div class="qrow"><div class="qty"><button data-pq="-1" aria-label="Less">−</button><span id="pQ">1</span><button data-pq="1" aria-label="More">+</button></div><button class="btn f" id="pAdd">Add to cart</button></div>
  <button class="btn" id="pBuy">Buy now · Pay on delivery</button>
  <div class="mini"><div><b>COD</b>Pay at door</div><div><b>7 days</b>Replacement</div><div><b>Confirmed</b>On WhatsApp</div></div>
- ${(()=>{const w=P.filter(x=>x.id!=p.id&&x._m.some(m=>p._m.includes(m))&&x.price<=p.price).sort((a,b)=>a.price-b.price)[0];if(!w)return"";const tot=Math.round((p.price+w.price)*.95);return `<div class="fbt"><b style="font:800 17px Archivo">Buy together, save 5%</b><div class="it"><img src="${esc(img0(p))}" alt=""><div><b>${esc(nm(p))}</b>${rs(p.price)}</div></div><div class="plus">+</div><a class="it" href="#p-${encodeURIComponent(w.id)}" style="text-decoration:none"><img src="${esc(img0(w))}" alt=""><div><b>${esc(nm(w))}</b>${rs(w.price)}</div></a><button class="btn f" id="fbtAdd" data-with="${esc(w.id)}">Add both · ${rs(tot)}</button></div>`})()}
+ ${(()=>{const w=P.filter(x=>x.id!=p.id&&x._m.some(m=>p._m.includes(m))&&x.price<=p.price).sort((a,b)=>a.price-b.price)[0];if(!w)return"";const tot=Math.round((p.price+w.price)*.95);return `<div class="fbt"><b style="font:800 17px Archivo">Buy together, save 5%</b><div class="it"><img src="${esc(img0(p))}" alt=""><div><b>${esc(nm(p))}</b>${rs(p.price)}</div></div><div class="plus">+</div><a class="it" href="#p-${encodeURIComponent(w.slug||w.id)}" style="text-decoration:none"><img src="${esc(img0(w))}" alt=""><div><b>${esc(nm(w))}</b>${rs(w.price)}</div></a><button class="btn f" id="fbtAdd" data-with="${esc(w.id)}">Add both · ${rs(tot)}</button></div>`})()}
  <div class="eta">Delivery to <select id="pCity" aria-label="Your city">${CITIES.map(c=>`<option ${c==(form.c||"Lahore")?"selected":""}>${c}</option>`).join("")}</select><b id="pEta">${eta(form.c||"Lahore")}</b></div>
  <details class="ac" open><summary>Description</summary><div>${D.text.length?D.text.map(t=>`<p style="margin:0 0 8px">${esc(t)}</p>`).join(""):`<p style="margin:0 0 8px">${esc(p.tag||nm(p))}</p>`}${specs.length?`<table class="specs">${specs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`:""}</div></details>
  ${box?`<details class="ac"><summary>In the box</summary><div>${esc(box)}</div></details>`:""}
@@ -548,8 +549,8 @@ function showP(p){cur=p;curV=0;curQ=1;$("sres").hidden=true;rv=[p.id,...rv.filte
  $("pCity").onchange=e=>{$("pEta").textContent=eta(e.target.value)};
  $("pAdd").onclick=$("psB").onclick=()=>add(p.id,curV,curQ);
  $("pBuy").onclick=()=>{add(p.id,curV,curQ,true);step="form";openCart(true)};
- $("pShare").onclick=async()=>{const u=(CFG.siteUrl||location.href.split("#")[0])+"p/"+encodeURIComponent(p.id)+"/";try{if(navigator.share){await navigator.share({title:nm(p),text:p.tag||"",url:u});return}}catch(_){return}location.href="https://wa.me/?text="+encodeURIComponent(nm(p)+" – "+rs(p.price)+", cash on delivery\n"+u)};
- ev("ViewContent",{value:p.price,currency:"PKR"});gc("/p/"+p.id);
+ $("pShare").onclick=async()=>{const u=(CFG.siteUrl||location.href.split("#")[0])+"p/"+encodeURIComponent(p.slug||p.id)+"/";try{if(navigator.share){await navigator.share({title:nm(p),text:p.tag||"",url:u});return}}catch(_){return}location.href="https://wa.me/?text="+encodeURIComponent(nm(p)+" – "+rs(p.price)+", cash on delivery\n"+u)};
+ ev("ViewContent",{value:p.price,currency:"PKR"});gc("/p/"+(p.slug||p.id));
  $("gR").addEventListener("click",e=>{const im=e.target.closest("img");if(!im)return;const imgs=p.images;$("lbR").innerHTML=imgs.map(u=>`<img src="${esc(u)}" alt="">`).join("");$("lb").hidden=false;const i=[...$("gR").children].indexOf(im);requestAnimationFrame(()=>$("lbR").scrollTo({left:$("lbR").clientWidth*i}))});
  $("pWl").onclick=()=>{toggleWl(p.id);$("pWl").setAttribute("aria-pressed",wl.includes(p.id));$("pWl").lastChild.textContent=wl.includes(p.id)?" Saved":" Save"};
  const fb=$("fbtAdd");if(fb)fb.onclick=()=>{add(p.id,curV,1,true);add(fb.dataset.with,0,1,true);bundles=[...bundles.filter(b=>b.join()!=[p.id,fb.dataset.with].join()),[p.id,fb.dataset.with]];store.set("bundles",bundles);toast("✓ Both added: you save 5%");openCart()};
@@ -557,7 +558,7 @@ function showP(p){cur=p;curV=0;curQ=1;$("sres").hidden=true;rv=[p.id,...rv.filte
 function toggleWl(id){wl=wl.includes(id)?wl.filter(x=>x!=id):[...wl,id];store.set("wl",wl);sync();document.querySelectorAll(`.hrt[data-wl="${CSS.escape(id)}"]`).forEach(b=>b.setAttribute("aria-pressed",wl.includes(id)));toast(wl.includes(id)?"♥ Saved":"Removed from saved")}
 
 const lines=()=>Object.entries(cart).map(([k,q])=>{const [id,vi]=k.split("|"),p=byId(id);if(!p)return null;const v=p.variants&&p.variants[+vi];
- return{k,q,p,n:nm(p),vn:v&&p.variants.length>1?v.name:"",unit:(v&&v.price)||p.price,sku:(v&&v.sku)||p.sku||"",img:img0(p)}}).filter(Boolean);
+ return{k,q,p,n:nm(p),vn:v&&p.variants.length>1?v.name:"",unit:(v&&v.price)||p.price,sku:(v&&v.sku)||p.sku||"",code:p.code||"",img:img0(p)}}).filter(Boolean);
 const sub=()=>lines().reduce((s,l)=>s+l.unit*l.q,0);
 const count=()=>lines().reduce((s,l)=>s+l.q,0);
 let bundles=store.get("bundles",[]);
@@ -609,16 +610,24 @@ function place(){saveForm();const v=id=>$(id)?$(id).value.trim():"",gp=v("gP").r
  $("fE").textContent=m;if(m)return;
  const pv=document.querySelector("input[name=pay]:checked").value,adv=pv!="cod",meth=adv?CFG.advance.methods[+pv.slice(1)]:null;
  const ls=lines(),s=sub(),disc=adv?Math.round(s*CFG.advance.discountPct/100):0,bo=bundleOff(),co=codeOff(s),del=delOf(s),total=s-disc-bo-co+del,id="HAL-"+Date.now().toString(36).slice(-6).toUpperCase();
- const t=[`*New order ${id}*`,"",...ls.map(l=>`• ${l.q}× ${l.n}${l.vn?" ("+l.vn+")":""}${l.sku?" [SKU "+l.sku+"]":""}: ${rs(l.unit*l.q)}`),"",`Subtotal: ${rs(s)}`,bo?`Bundle saving: -${rs(bo)}`:null,co?`Code ${codeOf(coupon).code}: -${rs(co)}`:null,disc?`Advance discount: -${rs(disc)}`:null,`Delivery: ${del?rs(del):"FREE"}`,`*Total: ${rs(total)}*`,`Payment: ${adv?meth.name+" (advance, I'll send the screenshot)":"Cash on Delivery"}`,"",`Name: ${form.n}`,`Mobile: ${form.p}`,`City: ${form.c}`,`Address: ${form.a}`];
+ const t=[`*New order ${id}*`,"",...ls.map(l=>`• ${l.q}× ${l.n}${l.vn?" ("+l.vn+")":""}${l.code?" ["+l.code+"]":""}: ${rs(l.unit*l.q)}`),"",`Subtotal: ${rs(s)}`,bo?`Bundle saving: -${rs(bo)}`:null,co?`Code ${codeOf(coupon).code}: -${rs(co)}`:null,disc?`Advance discount: -${rs(disc)}`:null,`Delivery: ${del?rs(del):"FREE"}`,`*Total: ${rs(total)}*`,`Payment: ${adv?meth.name+" (advance, I'll send the screenshot)":"Cash on Delivery"}`,"",`Name: ${form.n}`,`Mobile: ${form.p}`,`City: ${form.c}`,`Address: ${form.a}`];
  if(gift)t.push("",`GIFT for: ${v("gN")} (${gp})`,v("gM")?`Message: ${v("gM")}`:null);if(v("fNt"))t.push(`Note: ${v("fNt")}`);
  const url=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t.filter(x=>x!=null).join("\n"))}`;
- if(CFG.sheetUrl)try{fetch(CFG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({id,date:new Date().toISOString(),name:form.n,phone:form.p,city:form.c,address:form.a,items:ls.map(l=>`${l.q}x ${l.n}${l.vn?" ("+l.vn+")":""}${l.sku?" ["+l.sku+"]":""}`).join("; "),ids:ls.map(l=>`${l.p.id}:${l.q}`).join(","),cost:ls.reduce((c,l)=>c+(l.p.cost||0)*l.q,0),total,payment:adv?meth.name:"COD",gift:gift?`${v("gN")} ${gp} ${v("gM")}`:"",note:v("fNt")})})}catch(_){}
+ const payload={id,date:new Date().toISOString(),name:form.n,phone:form.p,city:form.c,address:form.a,items:ls.map(l=>`${l.q}x ${l.n}${l.vn?" ("+l.vn+")":""}${l.code?" ["+l.code+"]":""}`).join("; "),ids:ls.map(l=>`${l.p.id}:${l.q}`).join(","),total,payment:adv?meth.name:"COD",gift:gift?`${v("gN")} ${gp} ${v("gM")}`:"",note:v("fNt")};
+ finish(id,total,url,adv,meth,ls,s);
+ if(CFG.sheetUrl){$("cartBd").querySelector(".ok").innerHTML='<h3 style="margin:0">Placing your order…</h3>';
+  fetch(CFG.sheetUrl,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)}).then(r=>r.text()).then(t=>{if(!/ok/.test(t))throw 0;okDirect(id,total,adv,meth)}).catch(()=>okWa(id,total,url,adv,meth))}
+ else{okWa(id,total,url,adv,meth);try{window.open(url,"_blank")}catch(_){}}
+}
+function finish(id,total,url,adv,meth,ls,s){
  leadSent="";store.set("leadSent","");orders.unshift({id,ph:form.p,d:new Date().toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"}),total,items:ls.map(l=>`${l.q}× ${l.n}`)});store.set("orders",orders.slice(0,20));
  ev("Purchase",{value:total,currency:"PKR"});gc("/order");bundles=[];store.set("bundles",[]);coupon="";store.set("coupon","");cart={};store.set("cart2",cart);gift=false;sync();step="done";$("cartT").textContent="Order placed";
- $("cartBd").innerHTML=`<div class="ok"><h3 style="margin:0">Almost done! ✅</h3><p style="margin:0">Your order <b>${id}</b> is ready. Tap below to send it to us on WhatsApp, and we'll confirm it and dispatch.</p>${adv?`<p style="margin:0">Pay <b>${rs(total)}</b> to ${esc(meth.name)}: <b>${esc(meth.number)}</b> (${esc(meth.title)}), then send the screenshot in the same chat.</p>`:""}<a class="btn g" href="${url}" target="_blank" rel="noopener">Send order on WhatsApp</a><p style="font-size:13px;margin:0;color:var(--mut)">If WhatsApp doesn't open, message +${CFG.whatsapp} with your order number.</p></div>`;
- $("cartF").innerHTML=`<button class="btn o" style="width:100%" data-close>Continue shopping</button>`;
- try{window.open(url,"_blank")}catch(_){}
+ $("cartBd").innerHTML='<div class="ok"></div>';$("cartF").innerHTML=`<button class="btn o" style="width:100%" data-close>Continue shopping</button>`;
 }
+const payNote=(total,adv,meth)=>adv?`<p style="margin:0">Pay <b>${rs(total)}</b> to ${esc(meth.name)}: <b>${esc(meth.number)}</b> (${esc(meth.title)}), then send us the screenshot on WhatsApp.</p>`:"";
+function okDirect(id,total,adv,meth){const ph=String(form.p||"").replace(/^(\+?92)/,"0");
+ $("cartBd").querySelector(".ok").innerHTML=`<h3 style="margin:0">Order placed! ✅</h3><p style="margin:0">Your order number is <b>${id}</b>. We'll WhatsApp you on <b>${esc(ph)}</b> to confirm it, usually within a few hours (10am – 10pm). <b>No advance payment needed.</b></p>${payNote(total,adv,meth)}<a class="btn o" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, I just placed order "+id+" on Hal.pk")}" target="_blank" rel="noopener">Chat with us now (optional)</a>`}
+function okWa(id,total,url,adv,meth){$("cartBd").querySelector(".ok").innerHTML=`<h3 style="margin:0">Almost done! ✅</h3><p style="margin:0">Your order <b>${id}</b> is ready. Tap below to send it to us on WhatsApp, and we'll confirm it and dispatch.</p>${payNote(total,adv,meth)}<a class="btn g" href="${url}" target="_blank" rel="noopener">Send order on WhatsApp</a><p style="font-size:13px;margin:0;color:var(--mut)">If WhatsApp doesn't open, message +${CFG.whatsapp} with your order number.</p>`}
 function renderOrders(){$("ordsB").innerHTML=orders.length?orders.map(o=>`<div class="li" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(o.id)}</b><small>${esc(o.d)} · ${esc(o.items.join(", "))}</small><br>${CFG.sheetUrl&&o.ph?`<button class="chip" style="margin-top:8px" data-trk="${esc(o.id)}" data-ph="${esc(String(o.ph).slice(-4))}">Check status</button> `:""}<a class="chip" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, what's the status of my order "+o.id+"?")}">Ask on WhatsApp</a><div class="trk" id="trk-${esc(o.id)}" style="font-size:14px;margin-top:6px"></div></div><b>${rs(o.total)}</b></div>`).join(""):`<p style="color:var(--mut)">You haven't placed an order on this phone yet. For any order, message us on WhatsApp with your name and number.</p>`}
 function openD(id){document.querySelectorAll(".dr.on").forEach(d=>d.classList.remove("on"));$(id).classList.add("on");$("ov").classList.add("on")}
 function closeAll(){document.querySelectorAll(".dr.on").forEach(d=>d.classList.remove("on"));$("ov").classList.remove("on");if(step=="done")step="cart"}

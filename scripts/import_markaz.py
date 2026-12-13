@@ -175,9 +175,48 @@ def dedupe(P):
         if f"img/p/{f}" not in used: os.remove(f"img/p/{f}"); removed += 1
     print(f"Removed {removed} duplicate or unrelated photos.")
 
+PRIV_F = "_private/products-private.json"
+def load_all():
+    P = json.load(open("products.json")) if os.path.exists("products.json") else []
+    priv = json.load(open(PRIV_F)) if os.path.exists(PRIV_F) else {}
+    for p in P: p.update(priv.get(p.get("code"), {}))
+    return P
+
+def localize_videos(P):
+    """Copy supplier videos into vid/ so the store never links to the supplier."""
+    os.makedirs("vid", exist_ok=True)
+    for p in P:
+        v = p.get("video") or ""
+        if not v.startswith("http") or "youtu" in v or not p.get("code"): continue
+        try:
+            r = S.get(v, timeout=60, stream=True)
+            if r.status_code != 200: print("  video failed", p["code"], r.status_code); continue
+            path = f"vid/{p['code'].lower()}.mp4"; size = 0
+            with open(path, "wb") as f:
+                for chunk in r.iter_content(1 << 16):
+                    size += len(chunk)
+                    if size > 30 * 1024 * 1024: break
+                    f.write(chunk)
+            if size > 30 * 1024 * 1024: os.remove(path); p["video"] = ""; print("  video too big, dropped", p["code"]); continue
+            p["video"] = path; print(f"  video saved {path} ({size // 1024} KB)")
+        except Exception as e: print("  video error", p["code"], e)
+
+def save_all(P):
+    localize_videos(P)
+    os.makedirs("_private", exist_ok=True)
+    priv = {p["code"]: {k: p[k] for k in ("id", "sku", "cost", "source") if k in p} for p in P if p.get("code")}
+    json.dump(priv, open(PRIV_F, "w"), ensure_ascii=False, indent=1)
+    pub = []
+    for p in P:
+        q = {k: v for k, v in p.items() if k not in ("sku", "cost", "source")}
+        q["id"] = p.get("code") or p["id"]
+        q["variants"] = [{k: v for k, v in x.items() if k != "sku"} for x in q.get("variants", [])]
+        pub.append(q)
+    json.dump(pub, open("products.json", "w"), ensure_ascii=False, indent=1)
+
 def sync():
     """Daily: refresh cost and stock for every product; reprice auto-priced ones; hide unavailable ones."""
-    P = json.load(open("products.json"))
+    P = load_all()
     changed = 0
     for p in P:
         u = p.get("source")
@@ -195,15 +234,14 @@ def sync():
             if p.get("autoPrice", True): p["price"] = sell(d["cost"])
             elif p["price"] < d["cost"] * 1.1: p["hidden"] = True; p["hiddenReason"] = "Markaz cost rose above your price"
         time.sleep(0.5)
-    json.dump(P, open("products.json", "w"), ensure_ascii=False, indent=1)
+    save_all(P)
     print(f"Sync done: {changed} changes across {len(P)} products.")
 
 def main():
     if os.environ.get("MODE") == "sync": return sync()
     raw = [l.strip() for l in open("import.txt") if l.strip() and not l.startswith("#")]
     lim = int(os.environ.get("LIST_LIMIT", "10")); lo, hi = float(os.environ.get("MIN_COST", "400")), float(os.environ.get("MAX_COST", "6000"))
-    P = json.load(open("products.json")) if os.path.exists("products.json") else []
-    P = [p for p in P if not p.get("demo")]
+    P = [p for p in load_all() if not p.get("demo")]
     by = {p["id"]: p for p in P}
     blocked = set(json.load(open("blocked.json"))) if os.path.exists("blocked.json") else set()
     hashes = []
@@ -239,14 +277,28 @@ def main():
                  "images": imgs, "cost": d["cost"], "price": old.get("price") or sell(d["cost"]), "autoPrice": old.get("autoPrice", True), "compare": old.get("compare", 0),
                  "sku": f'MKZ-{d["pid"]}', "variants": old.get("variants", []), "masla": old.get("masla", []),
                  "video": old.get("video") or d["video"], "featured": old.get("featured", False), "source": u}
-            for k in ("name", "tag", "hl", "specs", "box", "hidden"):
+            for k in ("name", "tag", "hl", "specs", "box", "hidden", "code", "slug"):
                 if k in old: p[k] = old[k]
             if pid in by: P[P.index(by[pid])] = p
             else: P.append(p)
             by[pid] = p; ok += 1; got += 1
             print(f'  ✓ {p["name"]} · cost {d["cost"]} → sell {p["price"]} · {len(imgs)} photos{" · video" if p["video"] else ""}')
     dedupe(P)
-    json.dump(P, open("products.json", "w"), ensure_ascii=False, indent=1)
+    nxt = max([int(p["code"][1:]) for p in P if p.get("code")] or [100])
+    for p in P:
+        if not p.get("code"): nxt += 1; p["code"] = f"H{nxt}"
+        if not p.get("slug"):
+            p["slug"] = re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", (p.get("name") or p["title"]).lower())).strip("-")[:50].rstrip("-") + "-" + p["code"].lower()
+    for p in P:  # photo file names use your own code, never the Markaz id
+        new = []
+        for i, f in enumerate(p.get("images", [])):
+            t = f"img/p/{p['code'].lower()}-{i+1}.webp"
+            if f != t and os.path.exists(f): os.replace(f, t + ".tmp")
+            new.append(t)
+        for t in new:
+            if os.path.exists(t + ".tmp"): os.replace(t + ".tmp", t)
+        p["images"] = new
+    save_all(P)
     print(f"Imported {ok} products. Catalogue now has {len(P)} products.")
 
 if __name__ == "__main__": main()
