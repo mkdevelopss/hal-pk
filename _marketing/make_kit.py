@@ -32,9 +32,9 @@ def combo(codes,fn):
         d.rounded_rectangle((x+14,y+s-170-64,x+44+tw,y+s-170-14),24,fill=INK); d.text((x+29,y+s-170-39),t,font=f,fill="white",anchor="lm")
     d.text((W/2,H-60),"Cash on Delivery  ·  mkdevelopss.github.io/hal-pk",font=F("Bold",38),fill="white",anchor="mm")
     im.save(f"{K}/img/{fn}.jpg",quality=88)
-for code,hook in [("H105","Light gayi? Garmi nahi lagegi."),("H148","Bijli ka bill: zero."),("H137","Pipe ke baghair car wash"),("H106","Khud on, khud off"),("H113","Thakan? 10 minute mein door"),("H108","Ghar pe nazar, phone se")]:
+for code,hook in [("H121","Chai ka paani, minton mein"),("H131","Light gayi? Phone phir bhi on"),("H138","Bike pe thand ab nahi"),("H136","Petrol pump jaane ki zaroorat nahi"),("H114","Gardan ki thakan, ghar pe door"),("H127","Machar ka pakka hal")]:
     post(code,hook,f"day-{code}")
-combo(["H105","H148","H113","H108","H106","H137"],"day7-combo")
+combo(["H121","H131","H138","H136","H114","H127"],"day7-combo")
 import glob,os
 for f in glob.glob("/tmp/halads/out/*.mp4"): shutil.copy(f,f"{K}/vid/{os.path.basename(f)}")
 print(sorted(os.listdir(K+"/img")))

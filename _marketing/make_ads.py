@@ -12,12 +12,12 @@ URL = "mkdevelopss.github.io/hal-pk"
 P = {p["code"]: p for p in json.load(open(f"{ROOT}/products.json"))}
 
 ADS = [
-    ("H105", "Light gayi,\ngarmi aayi?", "Yeh chhota sa fan\nsab handle karta hai"),
-    ("H148", "Ghar ke bahar\nandhera?", "Solar se chalti hai,\nbill zero"),
-    ("H137", "Gaari dhone ke liye\npipe ki zaroorat nahi", "Battery wali\npressure gun"),
-    ("H106", "Seerhiyon pe andhera?", "Aap aaye, light on.\nAap gaye, light off."),
-    ("H113", "Kamar aur gardan\nka dard?", "Ghar pe massage,\n4 alag heads"),
-    ("H108", "Ghar ya dukaan pe\nnazar rakhni hai?", "Phone pe live dekhein,\nkahin se bhi"),
+    ("H121", "Thand mein chai\nka intezar?", "2 litre, minton mein garam.\nChoolha nahi chahiye"),
+    ("H131", "Light gayi,\nphone bhi band?", "Bara power bank,\nfast charging"),
+    ("H138", "Subah bike pe\nthandi hawa?", "Poora chehra covered,\nthand aur dhool se bachao"),
+    ("H136", "Tyre flat,\npump door?", "Ghar pe hawa bharein,\ncar aur bike dono"),
+    ("H114", "Gardan aur chehre\nki thakan?", "Ghar pe massage,\ncordless aur rechargeable"),
+    ("H127", "Raat ko machar\nsone nahi dete?", "Racket bhi, UV trap bhi.\nEk mein do"),
 ]
 
 
