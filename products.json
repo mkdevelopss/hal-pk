@@ -1308,7 +1308,9 @@
   "video": "",
   "featured": false,
   "code": "H144",
-  "slug": "home-fitness-pull-rope-h144"
+  "slug": "home-fitness-pull-rope-h144",
+  "hidden": true,
+  "hiddenReason": "Out of stock on Markaz"
  },
  {
   "id": "H145",
