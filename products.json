@@ -959,7 +959,9 @@
   "video": "",
   "featured": false,
   "code": "H132",
-  "slug": "earbuds-pro-2-anc-wireless-earbuds-h132"
+  "slug": "earbuds-pro-2-anc-wireless-earbuds-h132",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H133",
@@ -1308,9 +1310,7 @@
   "video": "",
   "featured": false,
   "code": "H144",
-  "slug": "home-fitness-pull-rope-h144",
-  "hidden": true,
-  "hiddenReason": "Out of stock on Markaz"
+  "slug": "home-fitness-pull-rope-h144"
  },
  {
   "id": "H145",
