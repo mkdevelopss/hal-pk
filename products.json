@@ -341,7 +341,9 @@
   ],
   "autoPrice": true,
   "code": "H111",
-  "slug": "uv-fake-note-checker-led-torch-h111"
+  "slug": "uv-fake-note-checker-led-torch-h111",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H112",
@@ -433,7 +435,9 @@
   ],
   "autoPrice": true,
   "code": "H114",
-  "slug": "4-in-1-neck-face-massager-h114"
+  "slug": "4-in-1-neck-face-massager-h114",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H115",
@@ -545,7 +549,9 @@
   "video": "",
   "featured": false,
   "code": "H118",
-  "slug": "1-4l-oil-filter-pot-with-strainer-h118"
+  "slug": "1-4l-oil-filter-pot-with-strainer-h118",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H119",
@@ -602,7 +608,9 @@
   "video": "",
   "featured": false,
   "code": "H120",
-  "slug": "2-in-1-samosa-dumpling-maker-h120"
+  "slug": "2-in-1-samosa-dumpling-maker-h120",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H121",
@@ -752,7 +760,9 @@
   "video": "",
   "featured": false,
   "code": "H125",
-  "slug": "400ml-glass-water-bottle-with-sleeve-h125"
+  "slug": "400ml-glass-water-bottle-with-sleeve-h125",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H126",
@@ -782,7 +792,9 @@
   "video": "",
   "featured": false,
   "code": "H126",
-  "slug": "electric-immersion-water-heater-rod-h126"
+  "slug": "electric-immersion-water-heater-rod-h126",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H127",
@@ -814,7 +826,9 @@
   "video": "",
   "featured": true,
   "code": "H127",
-  "slug": "2-in-1-mosquito-racket-with-uv-lamp-h127"
+  "slug": "2-in-1-mosquito-racket-with-uv-lamp-h127",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H128",
@@ -843,7 +857,9 @@
   "video": "",
   "featured": false,
   "code": "H128",
-  "slug": "heating-knee-pad-h128"
+  "slug": "heating-knee-pad-h128",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H129",
@@ -871,7 +887,9 @@
   "video": "",
   "featured": false,
   "code": "H129",
-  "slug": "muscle-strengthener-pad-h129"
+  "slug": "muscle-strengthener-pad-h129",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H130",
