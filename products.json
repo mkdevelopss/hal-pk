@@ -341,9 +341,7 @@
   ],
   "autoPrice": true,
   "code": "H111",
-  "slug": "uv-fake-note-checker-led-torch-h111",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "uv-fake-note-checker-led-torch-h111"
  },
  {
   "id": "H112",
@@ -547,9 +545,7 @@
   "video": "",
   "featured": false,
   "code": "H118",
-  "slug": "1-4l-oil-filter-pot-with-strainer-h118",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "1-4l-oil-filter-pot-with-strainer-h118"
  },
  {
   "id": "H119",
@@ -606,9 +602,7 @@
   "video": "",
   "featured": false,
   "code": "H120",
-  "slug": "2-in-1-samosa-dumpling-maker-h120",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "2-in-1-samosa-dumpling-maker-h120"
  },
  {
   "id": "H121",
@@ -660,7 +654,7 @@
    "img/p/h122-5.webp",
    "img/p/h122-6.webp"
   ],
-  "price": 799,
+  "price": 899,
   "autoPrice": true,
   "compare": 0,
   "variants": [],
@@ -720,7 +714,7 @@
    "img/p/h124-4.webp",
    "img/p/h124-5.webp"
   ],
-  "price": 699,
+  "price": 799,
   "autoPrice": true,
   "compare": 0,
   "variants": [],
@@ -824,9 +818,7 @@
   "video": "",
   "featured": true,
   "code": "H127",
-  "slug": "2-in-1-mosquito-racket-with-uv-lamp-h127",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "2-in-1-mosquito-racket-with-uv-lamp-h127"
  },
  {
   "id": "H128",
