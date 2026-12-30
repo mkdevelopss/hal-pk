@@ -217,7 +217,9 @@
   ],
   "autoPrice": true,
   "code": "H107",
-  "slug": "rechargeable-pen-torch-light-h107"
+  "slug": "rechargeable-pen-torch-light-h107",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H108",
@@ -752,9 +754,7 @@
   "video": "",
   "featured": false,
   "code": "H125",
-  "slug": "400ml-glass-water-bottle-with-sleeve-h125",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "400ml-glass-water-bottle-with-sleeve-h125"
  },
  {
   "id": "H126",
@@ -784,9 +784,7 @@
   "video": "",
   "featured": false,
   "code": "H126",
-  "slug": "electric-immersion-water-heater-rod-h126",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "electric-immersion-water-heater-rod-h126"
  },
  {
   "id": "H127",
@@ -847,9 +845,7 @@
   "video": "",
   "featured": false,
   "code": "H128",
-  "slug": "heating-knee-pad-h128",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "heating-knee-pad-h128"
  },
  {
   "id": "H129",
@@ -877,9 +873,7 @@
   "video": "",
   "featured": false,
   "code": "H129",
-  "slug": "muscle-strengthener-pad-h129",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "muscle-strengthener-pad-h129"
  },
  {
   "id": "H130",
@@ -967,9 +961,7 @@
   "video": "",
   "featured": false,
   "code": "H132",
-  "slug": "earbuds-pro-2-anc-wireless-earbuds-h132",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "earbuds-pro-2-anc-wireless-earbuds-h132"
  },
  {
   "id": "H133",
