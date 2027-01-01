@@ -217,7 +217,9 @@
   ],
   "autoPrice": true,
   "code": "H107",
-  "slug": "rechargeable-pen-torch-light-h107"
+  "slug": "rechargeable-pen-torch-light-h107",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H108",
@@ -887,9 +889,7 @@
   "video": "",
   "featured": false,
   "code": "H129",
-  "slug": "muscle-strengthener-pad-h129",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "muscle-strengthener-pad-h129"
  },
  {
   "id": "H130",
@@ -1530,7 +1530,9 @@
   "video": "",
   "featured": false,
   "code": "H151",
-  "slug": "4-qul-calligraphy-wall-art-2-panels-h151"
+  "slug": "4-qul-calligraphy-wall-art-2-panels-h151",
+  "hidden": true,
+  "hiddenReason": "Out of stock on Markaz"
  },
  {
   "id": "H152",
@@ -1557,6 +1559,8 @@
   "video": "",
   "featured": false,
   "code": "H152",
-  "slug": "ayat-ul-kursi-calligraphy-frame-h152"
+  "slug": "ayat-ul-kursi-calligraphy-frame-h152",
+  "hidden": true,
+  "hiddenReason": "Out of stock on Markaz"
  }
 ]
