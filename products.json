@@ -137,7 +137,7 @@
    "img/p/h105-5.webp",
    "img/p/h105-6.webp"
   ],
-  "price": 4799,
+  "price": 5399,
   "compare": 0,
   "variants": [],
   "masla": [
@@ -437,9 +437,7 @@
   ],
   "autoPrice": true,
   "code": "H114",
-  "slug": "4-in-1-neck-face-massager-h114",
-  "hidden": true,
-  "hiddenReason": "Markaz page not found"
+  "slug": "4-in-1-neck-face-massager-h114"
  },
  {
   "id": "H115",
@@ -505,7 +503,7 @@
    "img/p/h117-2.webp",
    "img/p/h117-3.webp"
   ],
-  "price": 4899,
+  "price": 5499,
   "compare": 0,
   "variants": [],
   "masla": [
@@ -889,7 +887,9 @@
   "video": "",
   "featured": false,
   "code": "H129",
-  "slug": "muscle-strengthener-pad-h129"
+  "slug": "muscle-strengthener-pad-h129",
+  "hidden": true,
+  "hiddenReason": "Markaz page not found"
  },
  {
   "id": "H130",
@@ -918,7 +918,9 @@
   "video": "",
   "featured": false,
   "code": "H130",
-  "slug": "digital-weight-scale-glass-h130"
+  "slug": "digital-weight-scale-glass-h130",
+  "hidden": true,
+  "hiddenReason": "Out of stock on Markaz"
  },
  {
   "id": "H131",
